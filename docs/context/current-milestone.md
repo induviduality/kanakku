@@ -1,3 +1,11 @@
+# Explicit Deploy & Branch Preview Sprint (2026-12-24)
+
+- Isolated, disposable real-API previews with seeded data, per-branch ports and scoped cleanup — DONE
+- Explicit production fast-forward/redeploy wrapper and allowlisted SSH dispatcher — DONE
+- Private GitHub Actions deployment workflow template + one-time Tailscale/SSH setup docs — DONE
+- Bash syntax validation, actionlint and four lifecycle/production-guard tests (actual Compose config, mock Docker execution) — DONE
+- Pending: end-to-end container startup on Pi, configure the private control repo + Tailscale identity/SSH key, and confirm first real preview smoke test. No production deployment performed.
+
 # Earmarks Feature Sprint (2026-09-04) — COMPLETE
 
 ## Completed Tasks

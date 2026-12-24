@@ -81,6 +81,12 @@ See [docs/running.md](docs/running.md#option-3b-deploy-to-cloud-vps).
 
 ---
 
+## Branch previews and manual deployments
+
+Run disposable non-master previews with the real backend and synthetic data, or trigger production/preview deployments explicitly from GitHub over Tailscale. See [the setup guide](docs/preview-deployments.md).
+
+---
+
 ## Backup & Restore
 
 ```bash

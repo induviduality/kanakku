@@ -1,0 +1,89 @@
+# Copy this file to .github/workflows/deploy.yml in YOUR PRIVATE deployment
+# control repository. Do not install a self-hosted runner on the public app repo.
+name: Deploy Kanakku
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Deployment operation
+        type: choice
+        required: true
+        options:
+          - preview-up
+          - preview-down
+          - preview-status
+          - production
+        default: preview-up
+      target:
+        description: "Preview branch, or production scope: all / frontend / backend"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+# Serialize manual deployment jobs; never kill a migration mid-flight.
+concurrency:
+  group: kanakku-pi-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Configure the external OIDC trust to allow ONLY this workflow from
+    # the control repo's default branch, not arbitrary workflow refs.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Validate input
+        env:
+          OPERATION: ${{ inputs.operation }}
+          TARGET: ${{ inputs.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$OPERATION" in
+            production)
+              case "$TARGET" in all|frontend|backend) ;; *) exit 2 ;; esac
+              ;;
+            preview-up|preview-down|preview-status)
+              [[ "$TARGET" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$ ]]
+              [[ "$TARGET" != master && "$TARGET" != main ]]
+              git check-ref-format "refs/heads/$TARGET" >/dev/null
+              ;;
+            *) exit 2 ;;
+          esac
+
+      - name: Join tailnet temporarily
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ vars.TS_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
+          tags: tag:kanakku-ci
+          ping: ${{ vars.PI_HOST }}
+
+      - name: Run restricted deployment on Pi
+        env:
+          OPERATION: ${{ inputs.operation }}
+          TARGET: ${{ inputs.target }}
+          SSH_HOST: ${{ vars.PI_HOST }}
+          SSH_USER: ${{ vars.PI_DEPLOY_USER }}
+          SSH_KEY: ${{ secrets.PI_DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.PI_SSH_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SSH_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+          [[ "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ -n "$SSH_KEY" && -n "$SSH_KNOWN_HOSTS" ]]
+          umask 077
+          dir="$(mktemp -d)"
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$dir/known_hosts"
+          ssh -T -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known_hosts" \
+            -o ConnectTimeout=15 -o ServerAliveInterval=30 \
+            "$SSH_USER@$SSH_HOST" "kanakku-deploy $OPERATION $TARGET"
