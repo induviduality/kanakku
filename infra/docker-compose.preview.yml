@@ -1,0 +1,44 @@
+# Use ONLY alongside the trusted docker-compose.yml via scripts/preview.sh.
+# Project name and generated .env are different for every branch.
+services:
+  db:
+    restart: "no"
+  redis:
+    restart: "no"
+  api:
+    build:
+      context: ${PREVIEW_CHECKOUT:?preview checkout required}/backend
+    restart: "no"
+    environment:
+      DEV_MODE: "false"
+      LLM_BACKEND: none
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8765 --workers 1
+  worker:
+    build:
+      context: ${PREVIEW_CHECKOUT:?preview checkout required}/backend
+    restart: "no"
+    environment:
+      DEV_MODE: "false"
+      LLM_BACKEND: none
+  frontend:
+    build:
+      context: ${PREVIEW_CHECKOUT:?preview checkout required}/frontend
+      args:
+        VITE_DEV_MODE: seeded
+    restart: "no"
+  caddy:
+    restart: "no"
+    ports: !override
+      - "${PREVIEW_BIND:-127.0.0.1}:${PREVIEW_PORT:?preview port required}:8081"
+    environment:
+      CADDY_PORT: "8081"
+    networks: !override
+      - default
+    volumes: !override
+      - ${PREVIEW_CADDYFILE:?preview Caddyfile required}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+# A preview must never join the external reverse-proxy network used by prod.
+networks:
+  proxy-nw: !reset null

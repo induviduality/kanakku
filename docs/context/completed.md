@@ -1,3 +1,10 @@
+# Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
+
+- New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.
+- New production wrapper preserves the existing redeploy script/volumes; only runs after an explicit trigger and clean master fast-forward.
+- Restricted SSH command and GitHub-hosted/Tailscale manual workflow template for a private control repo.
+- Validation: Bash syntax, actionlint, four Python regression tests; Compose v2.39.4 resolved real merged configs. Docker engine and Pi not available in the validation environment; full stack runtime verification remains pending.
+
 # Completed Milestones
 
 ## Fable review 2026-07-12 (01-bugs #17) — block deleting a split-linked transaction (2026-07-31)

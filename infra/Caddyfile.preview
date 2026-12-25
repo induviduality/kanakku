@@ -1,0 +1,10 @@
+# Local previews accept localhost and LAN host headers, without TLS or a domain.
+{
+    admin off
+}
+http://:8081 {
+    encode gzip
+    reverse_proxy /api/* api:8765
+    reverse_proxy /health api:8765
+    reverse_proxy * frontend:80
+}

@@ -1,3 +1,13 @@
+## 2026-12-24 — Disposable branch previews and explicit remote deployment
+
+**Context:** Owner wants to compare non-master designs on the Pi, using real APIs with synthetic data, and deliberately deploy either master or an experimental branch without SSHing manually. Pushing a partial master commit must not deploy it.
+
+**Decision:** Add a trusted Compose preview overlay and branch-specific script. Each `up` builds the requested branch before deleting only its isolated preview volumes, migrates a fresh DB, seeds once, then starts the real API with `DEV_MODE=false` and normal auth. No production env is copied, no reverse proxy network is shared, and the merged project/volume/network model is checked before cleanup. Use one API worker and disable LLM processing for previews. The existing dev startup reseed deletes fixture users and can race across workers; explicit one-shot seeding avoids this and the known missing cascade FKs when starting with a fresh DB.
+
+**Remote control:** A GitHub-hosted, workflow_dispatch-only job in a separate private control repo joins Tailscale temporarily and invokes an allowlisted SSH forced command on the Pi. Do not install a self-hosted runner on the public app repo, expose a public webhook, or poll Git. The production wrapper requires a clean master checkout, an existing Compose stack, and a fast-forward; the unchanged redeploy script retains production volumes.
+
+**Affects:** `infra/scripts/preview.sh`, `deploy.sh`, `deploy-ssh.sh`, `infra/docker-compose.preview.yml`, `infra/Caddyfile.preview`, `infra/github-actions/` and `docs/preview-deployments.md`.
+
 ## 2026-09-04 — Earmarks: declarative soft cash reservations, dashboard available cash, and piggy bank direct funding
 
 **Context:** User requested an "Earmarks" feature allowing specific amounts of money to be earmarked for purposes (e.g. emergency fund, vacation, savings goals) without moving money or recording transactions. Key constraints and rules agreed:
