@@ -6,6 +6,8 @@ import EntityModal from '../components/EntityModal'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { PayeeDrawer } from '../components/drawers/PayeeDrawer'
 import { useToast } from '../lib/toast'
+import { IconButton } from '../ui/atoms/IconButton'
+import { Input } from '../ui/atoms/Input'
 
 export default function Payees() {
   const [search, setSearch] = useState('')
@@ -81,7 +83,8 @@ export default function Payees() {
       </div>
 
       <div className="mb-4">
-        <input
+        <Input
+          variant="unstyled"
           type="search"
           placeholder="Search payees…"
           value={search}
@@ -101,15 +104,15 @@ export default function Payees() {
           emptyMessage="No payees found."
           actions={(p) => (
             <div className="flex gap-1">
-              <button onClick={() => setDrawerPayee(p)} className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors" title="View">
+              <IconButton onClick={() => setDrawerPayee(p)} title="View">
                 <Eye className="w-4 h-4" />
-              </button>
-              <button onClick={() => openEdit(p)} className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors" title="Edit">
+              </IconButton>
+              <IconButton onClick={() => openEdit(p)} title="Edit">
                 <Pencil className="w-4 h-4" />
-              </button>
-              <button onClick={() => setDeleteTarget(p)} className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors" title="Delete">
+              </IconButton>
+              <IconButton onClick={() => setDeleteTarget(p)} tone="destructive" title="Delete">
                 <Trash2 className="w-4 h-4" />
-              </button>
+              </IconButton>
             </div>
           )}
         />

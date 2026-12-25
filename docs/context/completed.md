@@ -2,6 +2,12 @@
 
 - Recorded starting commit, existing build/test/lint outcomes and representative desktop/mobile mock screenshots before any refactor (`docs/plans/classic-ui-baseline.md`). Build passes; existing unit suite has 222 failures and mobile tests have one pre-existing 36px target-height failure. Full real-API and detail fixtures are pending for the Classic approval gate.
 
+## UI overhaul — A1 initial Classic foundation slice
+
+- Introduced typed Classic design registration/provider, extracted the visual shell and backdrop, and moved Classic tokens/body CSS into the design directory while retaining semantic classes and a shared reset.
+- Added native Button/Input/IconButton atoms and migrated Tags, Payees and confirmation/info dialogs where their existing styles match. Added a development-only gallery at `/ui-gallery.html` and corrected the authenticated AppLayout test fixture.
+- Build and changed-file lint pass; full frontend suite 309 passed/221 failed (one baseline failure fixed). Verified mock tag create/delete, confirmation feedback, payee search and drawer. Compared 14 before/after desktop/mobile screenshots; largest pixel change above intensity 8 was 0.051% (dashboard). This is the first slice of A1; remaining atom coverage and full Classic gate are pending.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

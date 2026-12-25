@@ -1,20 +1,17 @@
 /*
  * Kanakku Design System — Dark Theme
  *
- * THIS IS THE ONLY FILE YOU SWAP TO CHANGE THE THEME.
- * All CSS custom properties defined here flow through to Tailwind utilities
+ * Classic's CSS custom properties flow through to Tailwind utilities
  * (bg-surface-1, text-fg, border-border, text-accent, etc.) and component
  * classes (.kk-card, .kk-panel, .kk-btn-primary, etc.).
  *
- * To create a new theme:
- *   1. Copy this file (e.g. theme-light.css, theme-ocean.css)
- *   2. Change the values in :root
- *   3. Update the @import in index.css to point to your new file
+ * Additional designs can supply the same semantic properties in their own
+ * root scope. Classic is the default for documents without a design attribute.
  *
  * Variable naming: --kk-<category>[-variant]
  */
 
-:root {
+:root:where([data-design="classic"], :not([data-design])) {
   /* ── Backgrounds (layered elevation model) ──────────────────────────────
    * Use higher numbers for more elevated / closer-to-user surfaces.
    * bg-0 = page base, bg-1 = card, bg-2 = hover/elevated, bg-3 = input focus,

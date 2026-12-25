@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useCreateTag, useDeleteTag, usePatchTag, useTags, type Tag } from '../api/tags'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { useToast } from '../lib/toast'
+import { Button } from '../ui/atoms/Button'
+import { IconButton } from '../ui/atoms/IconButton'
+import { Input } from '../ui/atoms/Input'
 
 export default function Tags() {
   const { data: tags = [], isLoading } = useTags()
@@ -60,9 +63,9 @@ export default function Tags() {
     <main className="p-4 md:p-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-xl font-bold text-fg">Tags</h1>
-        <button onClick={() => setCreateOpen(true)} className="kk-btn-primary text-sm">
+        <Button onClick={() => setCreateOpen(true)} className="text-sm">
           + Add tag
-        </button>
+        </Button>
       </div>
 
       {isLoading ? (
@@ -74,9 +77,9 @@ export default function Tags() {
       ) : active.length === 0 ? (
         <div className="kk-card py-16 text-center">
           <p className="text-fg-faint text-sm mb-4">No tags yet.</p>
-          <button onClick={() => setCreateOpen(true)} className="kk-btn-primary text-sm">
+          <Button onClick={() => setCreateOpen(true)} className="text-sm">
             Create your first tag
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2.5">
@@ -87,24 +90,25 @@ export default function Tags() {
               )}
               <span className="text-sm font-medium text-fg">{t.name}</span>
               <div className="flex gap-0.5 ml-1">
-                <button
+                <IconButton
                   onClick={() => openEdit(t)}
-                  className="p-1 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+                  size="compact"
                   title="Edit"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                   </svg>
-                </button>
-                <button
+                </IconButton>
+                <IconButton
                   onClick={() => setDeleteTarget(t)}
-                  className="p-1 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
+                  size="compact"
+                  tone="destructive"
                   title="Delete"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
-                </button>
+                </IconButton>
               </div>
             </div>
           ))}
@@ -126,10 +130,10 @@ export default function Tags() {
             <form onSubmit={handleCreate} className="px-5 py-4 space-y-4">
               <TagFields name={name} setName={setName} color={color} setColor={setColor} />
               <div className="flex justify-end gap-2 pt-1">
-                <button type="button" onClick={closeCreate} className="kk-btn-ghost text-sm">Cancel</button>
-                <button type="submit" disabled={createTag.isPending} className="kk-btn-primary text-sm disabled:opacity-50">
+                <Button type="button" onClick={closeCreate} variant="ghost" className="text-sm">Cancel</Button>
+                <Button type="submit" disabled={createTag.isPending} className="text-sm disabled:opacity-50">
                   {createTag.isPending ? 'Adding…' : 'Add'}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
@@ -151,10 +155,10 @@ export default function Tags() {
             <form onSubmit={handleEdit} className="px-5 py-4 space-y-4">
               <TagFields name={editName} setName={setEditName} color={editColor} setColor={setEditColor} />
               <div className="flex justify-end gap-2 pt-1">
-                <button type="button" onClick={() => setEditTarget(null)} className="kk-btn-ghost text-sm">Cancel</button>
-                <button type="submit" disabled={patchTag.isPending} className="kk-btn-primary text-sm disabled:opacity-50">
+                <Button type="button" onClick={() => setEditTarget(null)} variant="ghost" className="text-sm">Cancel</Button>
+                <Button type="submit" disabled={patchTag.isPending} className="text-sm disabled:opacity-50">
                   {patchTag.isPending ? 'Saving…' : 'Save'}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
@@ -192,22 +196,20 @@ function TagFields({
     <>
       <div>
         <label className="block text-sm font-medium text-fg-muted mb-1">Name</label>
-        <input
+        <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
-          className="kk-input"
           placeholder="e.g. weekend, work"
           autoFocus
         />
       </div>
       <div>
         <label className="block text-sm font-medium text-fg-muted mb-1">Color (optional)</label>
-        <input
+        <Input
           value={color}
           onChange={(e) => setColor(e.target.value)}
           placeholder="#6366F1"
-          className="kk-input"
         />
       </div>
     </>

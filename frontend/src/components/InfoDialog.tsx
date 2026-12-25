@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
+import { Button } from '../ui/atoms/Button'
 
 interface Props {
   open: boolean
@@ -19,12 +20,12 @@ export default function InfoDialog({ open, onClose, title, description }: Props)
           <Dialog.Title className="text-lg font-semibold text-gray-900">{title}</Dialog.Title>
           <p id="info-desc" className="mt-2 text-sm text-gray-600">{description}</p>
           <div className="mt-6 flex justify-end">
-            <button
+            <Button
               onClick={onClose}
-              className="rounded-md px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700"
+              variant="solid-primary"
             >
               OK
-            </button>
+            </Button>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

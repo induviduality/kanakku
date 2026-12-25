@@ -1,3 +1,9 @@
+## 2026-12-25 — Classic UI foundation and incremental extraction
+
+**Decision:** Register Classic as the sole active design through a lightweight typed design context. Keep auth, idle logout, period, toast and router orchestration in the existing app shell; extract just the visual layout and backdrop behind the design contract. Apply the Classic token scope on the HTML root so Radix portals inherit it, keeping the previous unscoped root as the fallback for standalone consumers. Move Classic body styles into its design folder and retain the shared CSS reset and existing utility/component cascade. Preserve both legacy solid and existing `kk` button variants while migrating callers to typed atoms, because unifying their appearance now would change Classic.
+
+**Validation:** A0 baseline and A1 checks in `docs/plans/classic-ui-baseline.md`. Future design selection, date-picker changes, broader atom extraction and generalized templates are subsequent work.
+
 ## 2026-12-24 — Disposable branch previews and explicit remote deployment
 
 **Context:** Owner wants to compare non-master designs on the Pi, using real APIs with synthetic data, and deliberately deploy either master or an experimental branch without SSHing manually. Pushing a partial master commit must not deploy it.

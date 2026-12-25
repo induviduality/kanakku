@@ -21,3 +21,11 @@ The visual baseline files are stored locally in the session's `classic-baseline`
 ## Extraction map
 
 Use `ui-overhaul.md` sections 2 and 3 for the route/feature inventory. Begin with the existing Classic CSS tokens and reusable controls; preserve variant classes and markup during extraction. Migrate matching components in small batches and compare against the baseline. Do not treat the pre-existing failures as successful checks; investigate any new or changed failures and fix those attributable to the refactor.
+
+## A1 initial slice verification
+
+- `bun run build`: passes, with the same existing size and Browserslist warnings. Production output excludes the development gallery entry.
+- Changed-file ESLint: passes. Entire frontend suite: 309 passed / 221 failed (one baseline AppLayout failure resolved by authenticating the test fixture); Tags/Payees still need test provider and stale expectation updates as part of feature migration.
+- Desktop and mobile snapshots for dashboard, login, payees, tags, new transaction, tag create and tag confirm (14 comparisons) use the same fixed date, viewport and mock fixtures. Comparing RGB screenshot differences above intensity 8, 12 files are 0.000% changed, login mobile is 0.001%, and dashboard desktop is 0.051%. No structural visual change was identified.
+- Browser smoke test on the mock API: create/delete tag, success feedback, confirmation cancel, payee search, and opening/closing the payee detail drawer all work. Full real-API flows and broader screenshot coverage remain pending.
+- Component gallery: run the existing Vite development server and open `/ui-gallery.html`. It renders native shared controls and the existing confirmation/empty patterns independently of authentication and has no application data dependency.

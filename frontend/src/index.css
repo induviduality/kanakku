@@ -3,8 +3,8 @@
  *
  * Import order matters:
  *  1. Tailwind framework
- *  2. Theme tokens      ← ONLY file to swap when changing themes
- *  3. Base styles       ← global resets, body, scrollbars, atmospheric layers
+ *  2. Classic tokens    ← semantic properties supplied by the active design
+ *  3. Base styles       ← shared reset, then Classic body and decoration
  *  4. Animations        ← keyframes + kk-* utility classes
  *  5. Tailwind @theme   ← maps theme tokens to Tailwind utility names
  *  6. Component layer   ← reusable multi-property component classes
@@ -12,14 +12,15 @@
 
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
-@import "./styles/theme.css";
+@import "./designs/classic/styles/tokens.css";
 @import "./styles/base.css";
+@import "./designs/classic/styles/base.css";
 @import "./styles/animations.css";
 
 /* ── Map theme tokens → Tailwind utilities ────────────────────────────
  *
  * @theme inline keeps values as CSS var() references at runtime so that
- * changing :root variables in theme.css instantly updates all utilities
+ * changing root-level semantic variables instantly updates all utilities
  * without a rebuild. This is what makes themes truly plug-and-play.
  *
  * Token → Utility name mapping:

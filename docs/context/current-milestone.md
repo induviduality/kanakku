@@ -2,7 +2,8 @@
 
 - Working plan: `docs/plans/ui-overhaul.md`; baseline: `docs/plans/classic-ui-baseline.md`.
 - A0 baseline established for build, lint, unit tests, mobile tests and representative mock screenshots. Remaining real-API/detail and state coverage is tracked for the Classic gate.
-- Next: A1 Classic foundations and basic atoms, preserving existing rendering and interaction. No Whimsy integration until Classic approval.
+- A1 initial slice complete: Classic design context/frame, root token scope, shared Button/Input/IconButton, first consumers, and development gallery. Build and changed-file lint pass; full unit suite improves to 309 passed/221 pre-existing failures, and mock flows and representative desktop/mobile comparisons pass.
+- Next: continue A1 atom coverage and token/component extraction, then A2 shared molecules, collections and overlays. No Whimsy integration until Classic approval.
 
 # Explicit Deploy & Branch Preview Sprint (2026-12-24)
 
