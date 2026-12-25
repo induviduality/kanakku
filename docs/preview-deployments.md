@@ -9,27 +9,48 @@ each branch; the production checkout is never switched by preview commands.
 ## Deploy locally on the Pi
 
 Prerequisites: Docker with Compose >= 2.24.4 (override syntax), Git, Python 3,
-openssl and flock. From the reviewed Kanakku checkout:
+openssl and flock. From the reviewed Kanakku checkout, copy the ignored
+settings file once per machine:
 
 ```sh
-# Overrides are optional; defaults bind only localhost and use ports 19090–19119.
-export KANAKKU_PREVIEW_BIND=0.0.0.0
-export KANAKKU_PREVIEW_LAN_HOST=192.168.0.123 # replace with the real LAN IP/name
+cp infra/preview.env.example infra/preview.env
+```
+
+The defaults are loopback-only. For a trusted LAN, edit `infra/preview.env`:
+
+```dotenv
+KANAKKU_PREVIEW_BIND=0.0.0.0
+KANAKKU_PREVIEW_LAN_HOST=raspberrypi.local
+KANAKKU_PREVIEW_PORT_START=19090
+KANAKKU_PREVIEW_PORT_END=19119
+```
+
+Use a stable LAN hostname that your client resolves (e.g. mDNS `raspberrypi.local`
+or a router DNS reservation), rather than a changing DHCP address. Confirm the
+name works on your network first. All-interface binding also publishes to
+other host interfaces; do not port-forward these ports or expose them through
+an external tunnel. Restrict access to trusted devices with firewall/tailnet
+policy as appropriate.
+
+```sh
 bash infra/scripts/preview.sh up feature/design-a
 bash infra/scripts/preview.sh up feature/design-b
 bash infra/scripts/preview.sh status feature/design-a
 bash infra/scripts/preview.sh down feature/design-a
 ```
 
-Use an explicitly trusted LAN or bind to 127.0.0.1 instead. With the all-interface
-binding, do not forward preview ports through your router or an external tunnel;
-a local firewall restricting them to your LAN is recommended. Each branch gets a
-stable available port (printed after deploy) and an independent state directory
-under `~/.local/state/kanakku-previews` by default. Set
-`KANAKKU_PREVIEW_DIR`, `KANAKKU_REPO_URL`, or `KANAKKU_PREVIEW_PORT_START`/
-`KANAKKU_PREVIEW_PORT_END` to override. Bind and port settings are fixed on
-first deployment of a branch; port reservations persist when stopped. The script
-does not read/copy the production .env. It uses a local Docker Unix socket and
+Each branch gets a stable available port (printed after deploy) and an
+independent state directory under `~/.local/state/kanakku-previews` by default.
+The script reads `infra/preview.env` on each `up`; binding and hostname changes
+apply to existing previews without modifying their port reservation or synthetic
+credentials. A failed build leaves the old running preview and configuration
+intact. Explicit environment variables override file settings, and
+`KANAKKU_PREVIEW_CONFIG` can select a different settings file. The file accepts
+only the four preview network keys shown above, with plain KEY=value lines.
+Set `KANAKKU_PREVIEW_DIR` or `KANAKKU_REPO_URL` via environment if needed.
+Port range changes affect only new reservations; stopping a preview preserves
+its reservation. `status` and `down` use the existing saved configuration.
+The script does not read/copy the production .env. It uses a local Docker Unix socket and
 sanitized Compose environment to prevent accidentally inheriting live database URLs.
 
 Every successful `up` builds the latest selected remote branch, then removes

@@ -7,10 +7,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INFRA_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 STATE_ROOT="${KANAKKU_PREVIEW_DIR:-$HOME/.local/state/kanakku-previews}"
 REPO_URL="${KANAKKU_REPO_URL:-https://github.com/induviduality/kanakku.git}"
-BIND="${KANAKKU_PREVIEW_BIND:-127.0.0.1}"
-PORT_START="${KANAKKU_PREVIEW_PORT_START:-19090}"
-PORT_END="${KANAKKU_PREVIEW_PORT_END:-19119}"
-LAN_HOST="${KANAKKU_PREVIEW_LAN_HOST:-}"
 
 die() { printf 'preview: %s\n' "$*" >&2; exit 1; }
 usage() {
@@ -26,12 +22,46 @@ case "$operation" in up|down|status) ;; *) usage ;; esac
 [[ "$branch" =~ ^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,99}$ ]] || die "invalid branch"
 git check-ref-format "refs/heads/$branch" >/dev/null || die "invalid branch ref"
 case "$branch" in master|main) die "production branch is not a preview" ;; esac
-[[ "$BIND" == 127.0.0.1 || "$BIND" == 0.0.0.0 ]] || die "bind must be 127.0.0.1 or 0.0.0.0"
-[[ "$PORT_START" =~ ^[0-9]{4,5}$ && "$PORT_END" =~ ^[0-9]{4,5}$ ]] || die "invalid port range"
-PORT_START=$((10#$PORT_START)); PORT_END=$((10#$PORT_END))
-(( PORT_START >= 1024 && PORT_END <= 65535 && PORT_START <= PORT_END )) || die "invalid port range"
-if [[ -n "$LAN_HOST" ]]; then
-    [[ "$LAN_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || die "invalid LAN hostname"
+# Machine-local settings are not production .env and are never shell-sourced.
+# Explicit environment variables (including the trusted SSH dispatcher) win.
+# Status/down use the existing saved configuration even if the local file changes.
+if [[ "$operation" == up ]]; then
+    config_file="${KANAKKU_PREVIEW_CONFIG:-$INFRA_DIR/preview.env}"
+    if [[ -n "${KANAKKU_PREVIEW_CONFIG:-}" && ! -f "$config_file" ]]; then
+        die "preview configuration file not found: $config_file"
+    fi
+    if [[ -f "$config_file" ]]; then
+        declare -A seen_config=()
+        while IFS= read -r line || [[ -n "$line" ]]; do
+            line="${line%$'\r'}"
+            [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+            [[ "$line" =~ ^([A-Z_]+)=([^[:space:]]*)$ ]] || die "invalid preview configuration entry"
+            key="${BASH_REMATCH[1]}"
+            value="${BASH_REMATCH[2]}"
+            case "$key" in
+                KANAKKU_PREVIEW_BIND|KANAKKU_PREVIEW_LAN_HOST|KANAKKU_PREVIEW_PORT_START|KANAKKU_PREVIEW_PORT_END) ;;
+                *) die "unsupported preview configuration key: $key" ;;
+            esac
+            [[ ! -v 'seen_config[$key]' ]] || die "duplicate preview configuration key: $key"
+            seen_config[$key]=1
+            if [[ ! -v "$key" ]]; then
+                printf -v "$key" '%s' "$value"
+            fi
+        done < "$config_file"
+    fi
+    BIND="${KANAKKU_PREVIEW_BIND:-127.0.0.1}"
+    PORT_START="${KANAKKU_PREVIEW_PORT_START:-19090}"
+    PORT_END="${KANAKKU_PREVIEW_PORT_END:-19119}"
+    LAN_HOST="${KANAKKU_PREVIEW_LAN_HOST:-}"
+    [[ "$BIND" == 127.0.0.1 || "$BIND" == 0.0.0.0 ]] || die "bind must be 127.0.0.1 or 0.0.0.0"
+    [[ "$PORT_START" =~ ^[0-9]{4,5}$ && "$PORT_END" =~ ^[0-9]{4,5}$ ]] || die "invalid port range"
+    PORT_START=$((10#$PORT_START)); PORT_END=$((10#$PORT_END))
+    (( PORT_START >= 1024 && PORT_END <= 65535 && PORT_START <= PORT_END )) || die "invalid port range"
+    if [[ -n "$LAN_HOST" ]]; then
+        [[ "$LAN_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || die "invalid LAN hostname"
+    fi
+    # Loopback-only previews must not publish a LAN URL.
+    if [[ "$BIND" == 127.0.0.1 ]]; then LAN_HOST=""; fi
 fi
 
 # Namespace is deterministic; a hash avoids collisions between foo/bar and foo-bar.
@@ -168,12 +198,44 @@ git -C "$checkout" fetch --no-tags origin "refs/heads/$branch"
 git -C "$checkout" checkout --detach FETCH_HEAD
 
 printf '==> Building %s at %s\n' "$project" "$(git -C "$checkout" rev-parse --short HEAD)"
-# Validate merged paths, network/port overrides and isolation before starting.
+# Preserve the branch's port and synthetic credentials, but apply current
+# network settings and trusted controller paths on every up. Stage the change
+# so a failed build leaves the previous environment and running preview intact.
+saved_env="$env_file"
+next_env="$(mktemp "$state/.env.next.XXXXXX")"
+trap 'rm -f -- "$next_env"' EXIT
+python3 - "$saved_env" "$next_env" "$BIND" "${LAN_HOST:-localhost}" "$port" "$INFRA_DIR/Caddyfile.preview" "$checkout" <<'PYENV'
+from pathlib import Path
+import sys
+
+source, target, bind, host, port, caddyfile, checkout = sys.argv[1:]
+values = {"PREVIEW_BIND": bind, "PUBLIC_BASE_URL": f"http://{host}:{port}",
+          "PREVIEW_CADDYFILE": caddyfile, "PREVIEW_CHECKOUT": checkout}
+seen = set()
+lines = []
+for line in Path(source).read_text().splitlines():
+    key, sep, _ = line.partition("=")
+    if sep and key in values:
+        if key in seen:
+            raise SystemExit("Duplicate preview setting: " + key)
+        seen.add(key)
+        line = f"{key}={values[key]}"
+    lines.append(line)
+if seen != values.keys():
+    raise SystemExit("Missing saved preview network setting")
+Path(target).write_text("\n".join(lines) + "\n")
+PYENV
+
+# Validate the new model and build BEFORE replacing a running preview.
+env_file="$next_env"
 validate_preview
 compose build api worker frontend
 # Recreate THIS preview only after a successful build. Every up gets fresh
 # fixtures; no production volume or other preview is ever targeted.
+env_file="$saved_env"
+validate_preview
 compose down --volumes --remove-orphans
+mv -- "$next_env" "$saved_env"
 compose up -d --wait --wait-timeout 120 db redis
 
 # One seed run after entrypoint migrations. Keep the actual API in production

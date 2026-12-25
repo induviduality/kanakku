@@ -32,11 +32,17 @@ KANAKKU_PROD_DIR=/absolute/path/to/kanakku
 # KANAKKU_PROD_PROJECT=infra
 KANAKKU_REPO_URL=https://github.com/induviduality/kanakku.git
 KANAKKU_PREVIEW_DIR=/absolute/path/to/disposable/kanakku-previews
-KANAKKU_PREVIEW_BIND=0.0.0.0
-KANAKKU_PREVIEW_LAN_HOST=192.168.0.123  # replace with the Pi's actual LAN IPv4/name
-KANAKKU_PREVIEW_PORT_START=19090
-KANAKKU_PREVIEW_PORT_END=19119
+# Reuse the same machine-specific network settings as local preview.sh.
+KANAKKU_PREVIEW_CONFIG=/absolute/path/to/kanakku/infra/preview.env
 ```
+
+Create `infra/preview.env` from `infra/preview.env.example` in the trusted
+production checkout before enabling remote preview commands. Use the same file
+for local and remote preview settings; the controller accepts only whitelisted
+network keys and does not execute it. If you prefer explicit
+`KANAKKU_PREVIEW_BIND`, `KANAKKU_PREVIEW_LAN_HOST` or port-range entries in
+`/etc/kanakku-deploy.conf`, those take precedence over the file. Keep the
+settings restricted to trusted LAN devices.
 
 This file contains deployment paths, not production secrets. Keep your existing
 `infra/.env` untouched. The preview directory must be writable by the deployment
