@@ -4,7 +4,8 @@
 - A0 baseline established for build, lint, unit tests, mobile tests and representative mock screenshots. Remaining real-API/detail and state coverage is tracked for the Classic gate.
 - A1 initial slice complete: Classic design context/frame, root token scope, shared Button/Input/IconButton, first consumers, and development gallery. Build and changed-file lint pass; full unit suite improves to 309 passed/221 pre-existing failures, and mock flows and representative desktop/mobile comparisons pass.
 - A1 atom migration: native Button/Input/Select/Textarea now cover the existing page and feature control markup; retain exact custom classes as compatibility variants. Build passes, full suite has the identical 221 failed test names and 309 passes, and 20 mock/guest comparisons are within 0.153% pixel difference.
-- Next: A2 shared molecules, collections and overlays; continue centralizing icons/financial formatting where exact contracts match. No Whimsy integration until Classic approval.
+- A2: shared Radix dialog frame, detail sections/rows, 77 label-control form fields, four progress ring variants, progress bars, common table/empty/password controls, multi-select, pagination and segmented controls; shared money formatting and calendar chevrons. Build and targeted checks pass; 51 tests passed across ten existing suites, and 16 visual comparisons show at most 0.036% changed pixels.
+- Next: A3 collection/form/guest templates and CRUD consolidation. No Whimsy integration until Classic approval.
 
 # Explicit Deploy & Branch Preview Sprint (2026-12-24)
 

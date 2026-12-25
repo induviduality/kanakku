@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
@@ -34,10 +35,7 @@ export default function Login() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-              Email
-            </label>
+          <FormField label="Email" htmlFor="email">
             <Input variant="unstyled"
               id="email"
               type="email"
@@ -47,12 +45,9 @@ export default function Login() {
               required
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-              Password
-            </label>
+          <FormField label="Password" htmlFor="password">
             <PasswordInput
               id="password"
               placeholder="••••••••"
@@ -62,7 +57,7 @@ export default function Login() {
               className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               wrapperClassName="mt-1"
             />
-          </div>
+          </FormField>
 
           {login.isError && (
             <p role="alert" className="text-sm text-red-600">

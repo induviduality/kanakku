@@ -1,5 +1,6 @@
 import { Input } from '../ui/atoms/Input'
 import type { Transaction } from '../api/transactions'
+import { Money } from '../ui/atoms/Money'
 
 export interface TransactionRowProps {
   transaction: Transaction
@@ -24,10 +25,6 @@ export function TransactionRow({
     day: '2-digit',
     month: 'short',
   })
-  const amount = parseFloat(transaction.amount).toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-  })
-
   let sourceDest: string
   if (transaction.type === 'transfer' && toAccountName) {
     sourceDest = `${accountName} → ${toAccountName}`
@@ -63,7 +60,7 @@ export function TransactionRow({
           <span className="text-sm text-fg truncate flex-1 ml-2">
             {transaction.description ?? '—'}
           </span>
-          <span className="text-sm font-medium text-fg shrink-0 kk-mono">₹{amount}</span>
+          <Money className="text-sm font-medium text-fg shrink-0 kk-mono" prefix="₹" value={parseFloat(transaction.amount)} format={{ minimumFractionDigits: 2 }} />
         </div>
         <p className="text-xs text-fg-muted truncate mt-0.5">{sourceDest}</p>
       </div>

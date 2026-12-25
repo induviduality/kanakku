@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { useState } from 'react'
 import { useCreateTag, useDeleteTag, usePatchTag, useTags, type Tag } from '../api/tags'
 import ConfirmDialog from '../components/ConfirmDialog'
@@ -194,8 +195,7 @@ function TagFields({
 }) {
   return (
     <>
-      <div>
-        <label className="block text-sm font-medium text-fg-muted mb-1">Name</label>
+      <FormField label="Name" labelVariant="muted-spaced">
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -203,15 +203,14 @@ function TagFields({
           placeholder="e.g. weekend, work"
           autoFocus
         />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-fg-muted mb-1">Color (optional)</label>
+      </FormField>
+      <FormField label="Color (optional)" labelVariant="muted-spaced">
         <Input
           value={color}
           onChange={(e) => setColor(e.target.value)}
           placeholder="#6366F1"
         />
-      </div>
+      </FormField>
     </>
   )
 }

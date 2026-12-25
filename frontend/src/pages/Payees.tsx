@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
 import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
@@ -122,8 +123,7 @@ export default function Payees() {
 
       <EntityModal open={createOpen} onClose={() => setCreateOpen(false)} title="Add payee">
         <form onSubmit={handleCreate} className="space-y-4">
-          <div>
-            <label htmlFor="payee-name" className="block text-sm font-medium text-gray-700">Name</label>
+          <FormField label="Name" htmlFor="payee-name">
             <Input variant="unstyled"
               id="payee-name"
               value={name}
@@ -131,9 +131,8 @@ export default function Payees() {
               required
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
-          <div>
-            <label htmlFor="payee-type" className="block text-sm font-medium text-gray-700">Type</label>
+          </FormField>
+          <FormField label="Type" htmlFor="payee-type">
             <Select variant="unstyled"
               id="payee-type"
               value={type}
@@ -145,16 +144,15 @@ export default function Payees() {
               <option value="business">Business</option>
               <option value="other">Other</option>
             </Select>
-          </div>
-          <div>
-            <label htmlFor="payee-notes" className="block text-sm font-medium text-gray-700">Notes</label>
+          </FormField>
+          <FormField label="Notes" htmlFor="payee-notes">
             <Input variant="unstyled"
               id="payee-notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
+          </FormField>
           <div className="flex justify-end gap-2">
             <Button variant="unstyled" type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500">Cancel</Button>
             <Button variant="unstyled"
@@ -170,8 +168,7 @@ export default function Payees() {
 
       <EntityModal open={!!editTarget} onClose={() => setEditTarget(null)} title="Edit payee">
         <form onSubmit={handleEdit} className="space-y-4">
-          <div>
-            <label htmlFor="edit-payee-name" className="block text-sm font-medium text-gray-700">Name</label>
+          <FormField label="Name" htmlFor="edit-payee-name">
             <Input variant="unstyled"
               id="edit-payee-name"
               value={editName}
@@ -179,9 +176,8 @@ export default function Payees() {
               required
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
-          <div>
-            <label htmlFor="edit-payee-type" className="block text-sm font-medium text-gray-700">Type</label>
+          </FormField>
+          <FormField label="Type" htmlFor="edit-payee-type">
             <Select variant="unstyled"
               id="edit-payee-type"
               value={editType}
@@ -193,16 +189,15 @@ export default function Payees() {
               <option value="business">Business</option>
               <option value="other">Other</option>
             </Select>
-          </div>
-          <div>
-            <label htmlFor="edit-payee-notes" className="block text-sm font-medium text-gray-700">Notes</label>
+          </FormField>
+          <FormField label="Notes" htmlFor="edit-payee-notes">
             <Input variant="unstyled"
               id="edit-payee-notes"
               value={editNotes}
               onChange={(e) => setEditNotes(e.target.value)}
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
+          </FormField>
           <div className="flex justify-end gap-2">
             <Button variant="unstyled" type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500">Cancel</Button>
             <Button variant="unstyled"

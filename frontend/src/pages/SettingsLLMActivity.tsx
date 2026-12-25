@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
 import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
@@ -60,10 +61,7 @@ export default function SettingsLLMActivity() {
 
       {/* Filters */}
       <div className="flex gap-4 mb-6">
-        <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor="op-filter">
-            Operation
-          </label>
+        <FormField label="Operation" htmlFor="op-filter" labelVariant="compact">
           <Select variant="unstyled"
             id="op-filter"
             value={operation}
@@ -74,11 +72,8 @@ export default function SettingsLLMActivity() {
               <option key={op} value={op}>{op || 'All'}</option>
             ))}
           </Select>
-        </div>
-        <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor="be-filter">
-            Backend
-          </label>
+        </FormField>
+        <FormField label="Backend" htmlFor="be-filter" labelVariant="compact">
           <Select variant="unstyled"
             id="be-filter"
             value={backend}
@@ -89,7 +84,7 @@ export default function SettingsLLMActivity() {
               <option key={be} value={be}>{be || 'All'}</option>
             ))}
           </Select>
-        </div>
+        </FormField>
       </div>
 
       {isLoading && <p className="text-gray-500">Loading…</p>}

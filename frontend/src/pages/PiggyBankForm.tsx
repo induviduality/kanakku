@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Textarea } from '../ui/atoms/Textarea'
 import { Button } from '../ui/atoms/Button'
@@ -78,10 +79,7 @@ export default function PiggyBankFormPage() {
         {isEdit ? 'Edit savings goal' : 'New savings goal'}
       </h1>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-            Name
-          </label>
+        <FormField label="Name" htmlFor="name">
           <Input variant="unstyled"
             id="name"
             value={name}
@@ -89,12 +87,9 @@ export default function PiggyBankFormPage() {
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="target-amount" className="block text-sm font-medium text-gray-700">
-              Target amount
-            </label>
+          <FormField label="Target amount" htmlFor="target-amount">
             <Input variant="unstyled"
               id="target-amount"
               type="number"
@@ -104,11 +99,8 @@ export default function PiggyBankFormPage() {
               required
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
-          <div>
-            <label htmlFor="currency" className="block text-sm font-medium text-gray-700">
-              Currency
-            </label>
+          </FormField>
+          <FormField label="Currency" htmlFor="currency">
             <Input variant="unstyled"
               id="currency"
               value={currency}
@@ -116,13 +108,10 @@ export default function PiggyBankFormPage() {
               required
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
+          </FormField>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="date-started" className="block text-sm font-medium text-gray-700">
-              Date started (optional)
-            </label>
+          <FormField label="Date started (optional)" htmlFor="date-started">
             <Input variant="unstyled"
               id="date-started"
               type="date"
@@ -130,11 +119,8 @@ export default function PiggyBankFormPage() {
               onChange={(e) => setDateStarted(e.target.value)}
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
-          <div>
-            <label htmlFor="target-date" className="block text-sm font-medium text-gray-700">
-              Target date (optional)
-            </label>
+          </FormField>
+          <FormField label="Target date (optional)" htmlFor="target-date">
             <Input variant="unstyled"
               id="target-date"
               type="date"
@@ -142,12 +128,9 @@ export default function PiggyBankFormPage() {
               onChange={(e) => setTargetDate(e.target.value)}
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
+          </FormField>
         </div>
-        <div>
-          <label htmlFor="notes" className="block text-sm font-medium text-gray-700">
-            Notes (optional)
-          </label>
+        <FormField label="Notes (optional)" htmlFor="notes">
           <Textarea variant="unstyled"
             id="notes"
             value={notes}
@@ -155,7 +138,7 @@ export default function PiggyBankFormPage() {
             rows={3}
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
         <div className="flex justify-end gap-2 pt-2">
           <Link
             to="/piggy-banks"

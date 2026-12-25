@@ -1,40 +1,12 @@
+import { ProgressRing } from '../../ui/atoms/ProgressRing'
 import { Button } from '../../ui/atoms/Button'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Drawer, DrawerSection, DrawerRow } from '../Drawer'
 import { useGetPiggyBank, useGetContributions, useRemoveContribution, useDeletePiggyBank } from '../../api/piggy_banks'
 import ConfirmDialog from '../ConfirmDialog'
 import { useToast } from '../../lib/toast'
 
-function ProgressRing({ pct }: { pct: number }) {
-  const r = 36
-  const circ = 2 * Math.PI * r
-  const clamped = Math.min(100, Math.max(0, pct))
-  const targetOffset = circ * (1 - clamped / 100)
-  const [animOffset, setAnimOffset] = useState(circ)
-  const color = clamped >= 100 ? 'var(--kk-positive)' : clamped >= 70 ? 'var(--kk-warning)' : 'var(--kk-accent)'
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setAnimOffset(targetOffset))
-    return () => cancelAnimationFrame(id)
-  }, [targetOffset])
-
-  return (
-    <svg width="88" height="88" viewBox="0 0 88 88" className="rotate-[-90deg]">
-      <circle cx="44" cy="44" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="8" />
-      <circle
-        cx="44" cy="44" r={r}
-        fill="none"
-        stroke={color}
-        strokeWidth="8"
-        strokeLinecap="round"
-        strokeDasharray={circ}
-        strokeDashoffset={animOffset}
-        style={{ transition: 'stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)' }}
-      />
-    </svg>
-  )
-}
 
 interface Props {
   piggyId: string | null
@@ -61,7 +33,7 @@ export function PiggyBankDrawer({ piggyId, onClose }: Props) {
           {/* Hero */}
           <div className="kk-panel flex items-center gap-5">
             <div className="relative shrink-0">
-              <ProgressRing pct={pig.progress_pct} />
+              <ProgressRing pct={pig.progress_pct} variant="goal-drawer" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="text-xs font-bold text-fg kk-mono">{pig.progress_pct.toFixed(0)}%</span>
               </div>

@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -282,15 +283,14 @@ function CategoryFields({
 }) {
   return (
     <>
-      <div>
-        <label className="block text-sm font-medium text-fg-muted mb-1">Name</label>
+      <FormField label="Name" labelVariant="muted-spaced">
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
           placeholder="e.g. Groceries"
         />
-      </div>
+      </FormField>
       <div className="flex gap-3">
         <div className="flex-1">
           <label className="block text-sm font-medium text-fg-muted mb-1">Icon (emoji)</label>
@@ -309,8 +309,7 @@ function CategoryFields({
           />
         </div>
       </div>
-      <div>
-        <label className="block text-sm font-medium text-fg-muted mb-1">Applies to</label>
+      <FormField label="Applies to" labelVariant="muted-spaced">
         <Select
           value={applicability ?? ''}
           onChange={(e) => setApplicability((e.target.value as Category['applicability']) || null)}
@@ -320,7 +319,7 @@ function CategoryFields({
           <option value="income">Income only</option>
           <option value="both">Both</option>
         </Select>
-      </div>
+      </FormField>
     </>
   )
 }

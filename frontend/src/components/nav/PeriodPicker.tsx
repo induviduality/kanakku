@@ -1,3 +1,4 @@
+import { ChevronIcon } from '../../ui/atoms/ChevronIcon'
 import { Button } from '../../ui/atoms/Button'
 import { Select } from '../../ui/atoms/Select'
 import * as Popover from '@radix-ui/react-popover'
@@ -32,15 +33,11 @@ function YearNav({ year, onPrev, onNext }: { year: number; onPrev: () => void; o
   return (
     <div className="flex items-center justify-between mb-3">
       <Button variant="unstyled" onClick={onPrev} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
+        <ChevronIcon direction="left" />
       </Button>
       <span className="text-sm font-semibold text-fg">{year}</span>
       <Button variant="unstyled" onClick={onNext} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
+        <ChevronIcon direction="right" />
       </Button>
     </div>
   )
@@ -78,15 +75,11 @@ function WeekPicker({ current, onSelect }: { current: PeriodSelection; onSelect:
     <div className="w-64">
       <div className="flex items-center justify-between mb-2">
         <Button variant="unstyled" onClick={prevMonth} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
+          <ChevronIcon direction="left" />
         </Button>
         <span className="text-sm font-semibold text-fg">{MONTHS[viewMonth]} {viewYear}</span>
         <Button variant="unstyled" onClick={nextMonth} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
+          <ChevronIcon direction="right" />
         </Button>
       </div>
       <div className="grid grid-cols-7 mb-1">

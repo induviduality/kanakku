@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
 import { Textarea } from '../ui/atoms/Textarea'
@@ -88,10 +89,7 @@ export default function SubscriptionFormPage() {
         {isEdit ? 'Edit subscription' : 'New subscription'}
       </h1>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-            Name
-          </label>
+        <FormField label="Name" htmlFor="name">
           <Input variant="unstyled"
             id="name"
             value={name}
@@ -99,12 +97,9 @@ export default function SubscriptionFormPage() {
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700">
-              Amount
-            </label>
+          <FormField label="Amount" htmlFor="amount">
             <Input variant="unstyled"
               id="amount"
               type="number"
@@ -114,11 +109,8 @@ export default function SubscriptionFormPage() {
               required
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
-          <div>
-            <label htmlFor="currency" className="block text-sm font-medium text-gray-700">
-              Currency
-            </label>
+          </FormField>
+          <FormField label="Currency" htmlFor="currency">
             <Input variant="unstyled"
               id="currency"
               value={currency}
@@ -126,13 +118,10 @@ export default function SubscriptionFormPage() {
               required
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
+          </FormField>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="billing-cycle" className="block text-sm font-medium text-gray-700">
-              Billing cycle
-            </label>
+          <FormField label="Billing cycle" htmlFor="billing-cycle">
             <Select variant="unstyled"
               id="billing-cycle"
               value={billingCycle}
@@ -143,11 +132,8 @@ export default function SubscriptionFormPage() {
                 <option key={c} value={c}>{c}</option>
               ))}
             </Select>
-          </div>
-          <div>
-            <label htmlFor="billing-day" className="block text-sm font-medium text-gray-700">
-              Billing day
-            </label>
+          </FormField>
+          <FormField label="Billing day" htmlFor="billing-day">
             <Input variant="unstyled"
               id="billing-day"
               type="number"
@@ -157,12 +143,9 @@ export default function SubscriptionFormPage() {
               required
               className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
             />
-          </div>
+          </FormField>
         </div>
-        <div>
-          <label htmlFor="account" className="block text-sm font-medium text-gray-700">
-            Account
-          </label>
+        <FormField label="Account" htmlFor="account">
           <Select variant="unstyled"
             id="account"
             value={accountId}
@@ -175,11 +158,8 @@ export default function SubscriptionFormPage() {
               <option key={a.id} value={a.id}>{a.name}</option>
             ))}
           </Select>
-        </div>
-        <div>
-          <label htmlFor="sub-url" className="block text-sm font-medium text-gray-700">
-            URL (optional)
-          </label>
+        </FormField>
+        <FormField label="URL (optional)" htmlFor="sub-url">
           <Input variant="unstyled"
             id="sub-url"
             type="url"
@@ -187,11 +167,8 @@ export default function SubscriptionFormPage() {
             onChange={(e) => setUrl(e.target.value)}
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
-        <div>
-          <label htmlFor="notes" className="block text-sm font-medium text-gray-700">
-            Notes (optional)
-          </label>
+        </FormField>
+        <FormField label="Notes (optional)" htmlFor="notes">
           <Textarea variant="unstyled"
             id="notes"
             value={notes}
@@ -199,7 +176,7 @@ export default function SubscriptionFormPage() {
             rows={3}
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
         <div className="flex justify-end gap-2 pt-2">
           <Link
             to="/subscriptions"

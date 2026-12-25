@@ -34,3 +34,8 @@ Use `ui-overhaul.md` sections 2 and 3 for the route/feature inventory. Begin wit
 
 - Build passes. Full unit test JSON comparison against the first A1 slice: 309 passed, 221 failed, identical failed test names and no new failures.
 - Desktop/mobile comparisons for login, dashboard, transactions/list and create, accounts, tags, budget/goal/subscription create and upload: 20 screenshots, maximum changed pixels above intensity 8 was 0.153%. Other captured forms and list views are unchanged above this threshold. Screenshots used the same local date, timezone and fixture settings.
+
+## A2 shared components verification
+
+- Production build and targeted ESLint pass. Ten existing test files passed (51 tests), covering Radix confirmations/drawers/entity modals, progress rings/bars, period picker, transaction row, password control, login and setup.
+- Desktop/mobile comparison for dashboard, login, accounts, payees, budgets, goals, transaction and subscription create: 16 screenshots, maximum changed pixels above intensity 8 was 0.036% (desktop dashboard).

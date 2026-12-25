@@ -1,3 +1,4 @@
+import { FormField } from '../../ui/molecules/FormField'
 import { Select } from '../../ui/atoms/Select'
 import { Button } from '../../ui/atoms/Button'
 import { useState, useEffect } from 'react'
@@ -52,10 +53,7 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
-      <div>
-        <label htmlFor="currency" className="block text-sm font-medium text-gray-700">
-          Primary currency
-        </label>
+      <FormField label="Primary currency" htmlFor="currency">
         <Select variant="unstyled"
           id="currency"
           value={currency}
@@ -66,12 +64,9 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
             <option key={c} value={c}>{c}</option>
           ))}
         </Select>
-      </div>
+      </FormField>
 
-      <div>
-        <label htmlFor="timezone" className="block text-sm font-medium text-gray-700">
-          Timezone
-        </label>
+      <FormField label="Timezone" htmlFor="timezone">
         <Select variant="unstyled"
           id="timezone"
           value={timezone}
@@ -82,12 +77,9 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
             <option key={tz} value={tz}>{tz}</option>
           ))}
         </Select>
-      </div>
+      </FormField>
 
-      <div>
-        <label htmlFor="date-format" className="block text-sm font-medium text-gray-700">
-          Date format
-        </label>
+      <FormField label="Date format" htmlFor="date-format">
         <Select variant="unstyled"
           id="date-format"
           value={dateFormat}
@@ -98,12 +90,9 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
             <option key={f} value={f}>{f}</option>
           ))}
         </Select>
-      </div>
+      </FormField>
 
-      <div>
-        <label htmlFor="number-format" className="block text-sm font-medium text-gray-700">
-          Number format
-        </label>
+      <FormField label="Number format" htmlFor="number-format">
         <Select variant="unstyled"
           id="number-format"
           value={numberFormat}
@@ -114,7 +103,7 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
             <option key={f} value={f}>{f}</option>
           ))}
         </Select>
-      </div>
+      </FormField>
 
       <div className="flex items-center gap-3">
         <Button variant="unstyled"

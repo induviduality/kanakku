@@ -1,6 +1,8 @@
+import { FormField } from '../ui/molecules/FormField'
+import { ProgressRing } from '../ui/atoms/ProgressRing'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import {
@@ -15,47 +17,6 @@ import { EmptyState } from '../components/EmptyState'
 import { PiggyBankDrawer } from '../components/drawers/PiggyBankDrawer'
 import { useToast } from '../lib/toast'
 
-function ProgressRing({ pct }: { pct: number }) {
-  const r = 36
-  const circ = 2 * Math.PI * r
-  const clamped = Math.min(100, Math.max(0, pct))
-  const targetOffset = circ * (1 - clamped / 100)
-  const [animOffset, setAnimOffset] = useState(circ)
-  const color = clamped >= 100 ? 'var(--kk-positive)' : 'var(--kk-accent)'
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setAnimOffset(targetOffset))
-    return () => cancelAnimationFrame(id)
-  }, [targetOffset])
-
-  return (
-    <svg
-      width="88"
-      height="88"
-      viewBox="0 0 88 88"
-      role="img"
-      aria-label={`${clamped.toFixed(0)}% progress`}
-    >
-      <circle cx="44" cy="44" r={r} fill="none" stroke="var(--kk-border-strong)" strokeWidth="8" />
-      <circle
-        cx="44"
-        cy="44"
-        r={r}
-        fill="none"
-        stroke={color}
-        strokeWidth="8"
-        strokeDasharray={circ}
-        strokeDashoffset={animOffset}
-        strokeLinecap="round"
-        transform="rotate(-90 44 44)"
-        style={{ transition: 'stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)' }}
-      />
-      <text x="44" y="49" textAnchor="middle" fontSize="14" fontWeight="bold" fill="var(--kk-fg)" fontFamily="var(--kk-font-mono)">
-        {clamped.toFixed(0)}%
-      </text>
-    </svg>
-  )
-}
 
 function PiggyBankForm({
   onSubmit,
@@ -85,10 +46,7 @@ function PiggyBankForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="pig-name" className="block text-sm font-medium text-gray-700">
-          Name
-        </label>
+      <FormField label="Name" htmlFor="pig-name">
         <Input variant="unstyled"
           id="pig-name"
           value={name}
@@ -96,12 +54,9 @@ function PiggyBankForm({
           required
           className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
-      </div>
+      </FormField>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label htmlFor="pig-target" className="block text-sm font-medium text-gray-700">
-            Target amount
-          </label>
+        <FormField label="Target amount" htmlFor="pig-target">
           <Input variant="unstyled"
             id="pig-target"
             type="number"
@@ -111,11 +66,8 @@ function PiggyBankForm({
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
-        <div>
-          <label htmlFor="pig-currency" className="block text-sm font-medium text-gray-700">
-            Currency
-          </label>
+        </FormField>
+        <FormField label="Currency" htmlFor="pig-currency">
           <Input variant="unstyled"
             id="pig-currency"
             value={currency}
@@ -123,13 +75,10 @@ function PiggyBankForm({
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label htmlFor="pig-started" className="block text-sm font-medium text-gray-700">
-            Date started (optional)
-          </label>
+        <FormField label="Date started (optional)" htmlFor="pig-started">
           <Input variant="unstyled"
             id="pig-started"
             type="date"
@@ -137,11 +86,8 @@ function PiggyBankForm({
             onChange={(e) => setDateStarted(e.target.value)}
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
-        <div>
-          <label htmlFor="pig-date" className="block text-sm font-medium text-gray-700">
-            Target date (optional)
-          </label>
+        </FormField>
+        <FormField label="Target date (optional)" htmlFor="pig-date">
           <Input variant="unstyled"
             id="pig-date"
             type="date"
@@ -149,7 +95,7 @@ function PiggyBankForm({
             onChange={(e) => setTargetDate(e.target.value)}
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
       </div>
       <div className="flex justify-end gap-2 pt-2">
         <Button variant="unstyled"

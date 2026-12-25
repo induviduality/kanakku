@@ -1,3 +1,4 @@
+import { FormField } from '../../ui/molecules/FormField'
 import { Button } from '../../ui/atoms/Button'
 import { Input } from '../../ui/atoms/Input'
 import { Select } from '../../ui/atoms/Select'
@@ -169,8 +170,7 @@ export default function TransactionForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {/* Type toggle */}
-      <div>
-        <label className="block text-sm font-medium text-fg-muted mb-1">Type</label>
+      <FormField label="Type" labelVariant="muted-spaced">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Transaction type">
           {TYPE_OPTIONS.map((t) => (
             <Button variant="unstyled"
@@ -195,7 +195,7 @@ export default function TransactionForm({
             Sets the initial balance for a bank or cash account. Not allowed on credit cards or loans.
           </p>
         )}
-      </div>
+      </FormField>
 
       {/* Date/time */}
       <div>
@@ -211,8 +211,7 @@ export default function TransactionForm({
       </div>
 
       {/* Amount */}
-      <div>
-        <label htmlFor="txn-amount" className="block text-sm font-medium text-fg-muted">Amount</label>
+      <FormField label="Amount" htmlFor="txn-amount" labelVariant="muted">
         <div className="mt-1 flex gap-2">
           <Input
             id="txn-amount"
@@ -236,7 +235,7 @@ export default function TransactionForm({
             aria-label="Currency"
           />
         </div>
-      </div>
+      </FormField>
 
       {/* Source account */}
       <div>
@@ -262,8 +261,7 @@ export default function TransactionForm({
 
       {/* To account (transfers only) */}
       {type === 'transfer' && (
-        <div>
-          <label htmlFor="txn-to-account" className="block text-sm font-medium text-fg-muted">To Account</label>
+        <FormField label="To Account" htmlFor="txn-to-account" labelVariant="muted">
           <Select
             id="txn-to-account"
             value={toAccountId}
@@ -276,13 +274,12 @@ export default function TransactionForm({
               <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>
             ))}
           </Select>
-        </div>
+        </FormField>
       )}
 
       {/* Payment method */}
       {type !== 'transfer' && type !== 'opening_balance' && accountId && pmOptions.length > 0 && (
-        <div>
-          <label htmlFor="txn-pm" className="block text-sm font-medium text-fg-muted">Payment Method</label>
+        <FormField label="Payment Method" htmlFor="txn-pm" labelVariant="muted">
           <Autocomplete
             id="txn-pm"
             options={pmOptions}
@@ -290,13 +287,12 @@ export default function TransactionForm({
             onChange={setPaymentMethodId}
             placeholder="Select payment method…"
           />
-        </div>
+        </FormField>
       )}
 
       {/* Payee (not for transfers or opening balance) */}
       {type !== 'transfer' && type !== 'opening_balance' && (
-        <div>
-          <label htmlFor="txn-payee" className="block text-sm font-medium text-fg-muted">Payee</label>
+        <FormField label="Payee" htmlFor="txn-payee" labelVariant="muted">
           <Autocomplete
             id="txn-payee"
             options={payeeOptions}
@@ -308,13 +304,12 @@ export default function TransactionForm({
               return { id: p.id, label: p.name }
             }}
           />
-        </div>
+        </FormField>
       )}
 
       {/* Category (single-select with inline create, not for transfers or opening balance) */}
       {type !== 'transfer' && type !== 'opening_balance' && (
-        <div>
-          <label htmlFor="txn-category" className="block text-sm font-medium text-fg-muted">Category</label>
+        <FormField label="Category" htmlFor="txn-category" labelVariant="muted">
           <div className="mt-1">
             <Autocomplete
               id="txn-category"
@@ -330,12 +325,11 @@ export default function TransactionForm({
               }}
             />
           </div>
-        </div>
+        </FormField>
       )}
 
       {/* Description */}
-      <div>
-        <label htmlFor="txn-desc" className="block text-sm font-medium text-fg-muted">Description</label>
+      <FormField label="Description" htmlFor="txn-desc" labelVariant="muted">
         <Input
           id="txn-desc"
           type="text"
@@ -344,11 +338,10 @@ export default function TransactionForm({
           placeholder="What was this for?"
           className="mt-1"
         />
-      </div>
+      </FormField>
 
       {/* Reference / UTR */}
-      <div>
-        <label htmlFor="txn-ref" className="block text-sm font-medium text-fg-muted">Ref / UTR</label>
+      <FormField label="Ref / UTR" htmlFor="txn-ref" labelVariant="muted">
         <Input
           id="txn-ref"
           type="text"
@@ -357,11 +350,10 @@ export default function TransactionForm({
           placeholder="UPI ref, UTR, cheque no., …"
           className="mt-1"
         />
-      </div>
+      </FormField>
 
       {/* Notes */}
-      <div>
-        <label htmlFor="txn-notes" className="block text-sm font-medium text-fg-muted">Notes</label>
+      <FormField label="Notes" htmlFor="txn-notes" labelVariant="muted">
         <Textarea variant="unstyled"
           id="txn-notes"
           value={notes}
@@ -369,12 +361,11 @@ export default function TransactionForm({
           rows={2}
           className="mt-1 w-full rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-fg focus:outline-none focus:border-accent/50 focus:bg-surface-3 resize-none"
         />
-      </div>
+      </FormField>
 
       {/* Tags — multi-select with inline create (not for opening balance) */}
       {type !== 'opening_balance' && (
-        <div>
-          <label htmlFor="txn-tags" className="block text-sm font-medium text-fg-muted">Tags</label>
+        <FormField label="Tags" htmlFor="txn-tags" labelVariant="muted">
           <div className="mt-1">
             <MultiAutocomplete
               id="txn-tags"
@@ -388,13 +379,12 @@ export default function TransactionForm({
               }}
             />
           </div>
-        </div>
+        </FormField>
       )}
 
       {/* Budget (expense only) */}
       {type === 'expense' && allBudgets.length > 0 && (
-        <div>
-          <label htmlFor="txn-budget" className="block text-sm font-medium text-fg-muted">Budget</label>
+        <FormField label="Budget" htmlFor="txn-budget" labelVariant="muted">
           <div className="mt-1">
             <Autocomplete
               id="txn-budget"
@@ -404,13 +394,12 @@ export default function TransactionForm({
               placeholder="Search budget…"
             />
           </div>
-        </div>
+        </FormField>
       )}
 
       {/* Piggy bank (expense + income only) */}
       {type !== 'transfer' && type !== 'opening_balance' && allPiggyBanks.filter(p => !p.deleted_at && !p.is_completed).length > 0 && (
-        <div>
-          <label htmlFor="txn-piggybank" className="block text-sm font-medium text-fg-muted">Savings Goal</label>
+        <FormField label="Savings Goal" htmlFor="txn-piggybank" labelVariant="muted">
           <div className="mt-1">
             <Autocomplete
               id="txn-piggybank"
@@ -420,15 +409,12 @@ export default function TransactionForm({
               placeholder="Search savings goal…"
             />
           </div>
-        </div>
+        </FormField>
       )}
 
       {/* Spending classification (expense + income only) */}
       {type !== 'transfer' && type !== 'opening_balance' && (
-        <div>
-          <label htmlFor="txn-classification" className="block text-sm font-medium text-fg-muted">
-            Spending Classification
-          </label>
+        <FormField label="Spending Classification" htmlFor="txn-classification" labelVariant="muted">
           <Select
             id="txn-classification"
             value={spendingClassification ?? ''}
@@ -444,7 +430,7 @@ export default function TransactionForm({
               )
             )}
           </Select>
-        </div>
+        </FormField>
       )}
 
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}

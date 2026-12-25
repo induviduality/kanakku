@@ -13,6 +13,11 @@
 - Migrated 320 native controls to typed Button/Input/Select/Textarea atoms across existing screens and components. Existing custom class names, event callbacks, native semantics and refs are preserved; existing `kk` variants use shared styles. No changes to data or period logic.
 - Production build passes. Full test result 309 passed/221 failed, with identical failed test identities to the preceding baseline. Captured 20 mock/guest screenshots; maximum changed pixels at intensity 8 was 0.153% (dashboard/transaction animation areas). Further semantic visual primitives and feature-level consolidation continue in later phases.
 
+## UI overhaul — A2 shared molecules and collections
+
+- Extracted shared Radix dialog frame variants, detail rows/sections, DataTable, EmptyState, PasswordInput, FormField (77 matching fields), progress bars and four ring appearances, money formatting, calendar chevrons, MultiSelect, Pagination and SegmentedControl. Existing public component imports remain compatible; selection, pagination and mutation logic stay with existing owners.
+- Validation: production build and targeted lint pass; 51 existing tests passed across overlay, progress, period, transaction row and authentication suites. Compared 16 representative desktop/mobile screenshots with maximum 0.036% changed pixels above intensity 8.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

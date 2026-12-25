@@ -1,9 +1,11 @@
+import { MultiSelect } from '../ui/components/collections/MultiSelect'
+import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { ChevronDown, ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 import {
   useTransactions,
   useDeleteTransaction,
@@ -25,10 +27,12 @@ import { EmptyState } from '../components/EmptyState'
 import { TransactionDrawer } from '../components/drawers/TransactionDrawer'
 import { useToast } from '../lib/toast'
 import { getErrorDetail } from '../lib/api-client'
+import { formatMoneyAmount } from '../lib/money'
+import { Pagination } from '../ui/components/collections/Pagination'
 
 function formatAmount(t: Transaction): string {
   const sign = t.type === 'expense' ? '-' : t.type === 'transfer' ? '⇄' : '+'
-  return `${sign}${t.currency} ${Number(t.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`
+  return `${sign}${t.currency} ${formatMoneyAmount(Number(t.amount), { minimumFractionDigits: 2 })}`
 }
 
 function formatDate(iso: string): string {
@@ -54,73 +58,6 @@ const EMPTY_FILTERS: FiltersState = {
   type: '', account_id: '', payee_id: '', category_id: '', tag_id: '',
 }
 
-// ── MultiSelect ───────────────────────────────────────────────────────────────
-
-function MultiSelect({
-  label,
-  options,
-  selected,
-  onChange,
-}: {
-  label: string
-  options: { id: string; name: string }[]
-  selected: string[]
-  onChange: (ids: string[]) => void
-}) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    function onOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
-    }
-    if (open) document.addEventListener('mousedown', onOutside)
-    return () => document.removeEventListener('mousedown', onOutside)
-  }, [open])
-
-  function toggle(id: string) {
-    onChange(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id])
-  }
-
-  const buttonLabel =
-    selected.length === 0
-      ? `All ${label}`
-      : selected.length === 1
-        ? (options.find((o) => o.id === selected[0])?.name ?? '1 selected')
-        : `${selected.length} ${label}`
-
-  return (
-    <div ref={ref} className="relative">
-      <Button variant="unstyled"
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className={`w-full flex items-center justify-between rounded border px-2 py-1.5 text-sm text-left ${selected.length > 0 ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-gray-300 text-gray-700 bg-white'}`}
-      >
-        <span className="truncate">{buttonLabel}</span>
-        <ChevronDown className="w-3.5 h-3.5 ml-1 flex-shrink-0" />
-      </Button>
-      {open && (
-        <div className="absolute z-20 mt-1 w-full min-w-[180px] bg-white border border-gray-200 rounded-md shadow-lg max-h-48 overflow-y-auto">
-          {options.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-gray-400">No options</p>
-          ) : (
-            options.map((opt) => (
-              <label key={opt.id} className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 cursor-pointer text-sm select-none">
-                <Input variant="unstyled"
-                  type="checkbox"
-                  checked={selected.includes(opt.id)}
-                  onChange={() => toggle(opt.id)}
-                  className="rounded"
-                />
-                {opt.name}
-              </label>
-            ))
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -395,8 +332,7 @@ export default function Transactions() {
       {showFilters && (
         <div className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">Type</label>
+            <FormField label="Type" labelVariant="compact">
               <Select variant="unstyled"
                 value={pendingFilters.type}
                 onChange={(e) => setPendingFilters((f) => ({ ...f, type: e.target.value as TransactionType | '' }))}
@@ -408,30 +344,27 @@ export default function Transactions() {
                 <option value="income">Income</option>
                 <option value="transfer">Transfer</option>
               </Select>
-            </div>
+            </FormField>
 
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">Account</label>
+            <FormField label="Account" labelVariant="compact">
               <MultiSelect
                 label="accounts"
                 options={activeAccounts.map((a) => ({ id: a.id, name: a.name }))}
                 selected={pendingAccountIds}
                 onChange={(ids) => setPendingFilters((f) => ({ ...f, account_id: ids.join(',') }))}
               />
-            </div>
+            </FormField>
 
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">Payee</label>
+            <FormField label="Payee" labelVariant="compact">
               <MultiSelect
                 label="payees"
                 options={activePayees.map((p) => ({ id: p.id, name: p.name }))}
                 selected={pendingPayeeIds}
                 onChange={(ids) => setPendingFilters((f) => ({ ...f, payee_id: ids.join(',') }))}
               />
-            </div>
+            </FormField>
 
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">Category</label>
+            <FormField label="Category" labelVariant="compact">
               <Select variant="unstyled"
                 value={pendingFilters.category_id}
                 onChange={(e) => setPendingFilters((f) => ({ ...f, category_id: e.target.value }))}
@@ -443,17 +376,16 @@ export default function Transactions() {
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </Select>
-            </div>
+            </FormField>
 
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">Tag</label>
+            <FormField label="Tag" labelVariant="compact">
               <MultiSelect
                 label="tags"
                 options={activeTags.map((t) => ({ id: t.id, name: t.name }))}
                 selected={pendingTagIds}
                 onChange={(ids) => setPendingFilters((f) => ({ ...f, tag_id: ids.join(',') }))}
               />
-            </div>
+            </FormField>
           </div>
 
           <div className="flex gap-2 pt-1">
@@ -700,27 +632,7 @@ export default function Transactions() {
 
           {/* Pagination */}
           {showPagination && (
-            <div className="mt-4 flex items-center justify-center gap-2 text-sm flex-wrap">
-              <Button variant="unstyled"
-                onClick={goPrev}
-                disabled={urlPage <= 1}
-                className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <ChevronLeft className="w-4 h-4" /> Prev
-              </Button>
-
-              <span className="text-gray-500 px-1">
-                Page {urlPage} of {totalPages}
-              </span>
-
-              <Button variant="unstyled"
-                onClick={goNext}
-                disabled={!nextCursor}
-                className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                Next <ChevronRight className="w-4 h-4" />
-              </Button>
-            </div>
+            <Pagination page={urlPage} totalPages={totalPages} hasPrevious={urlPage > 1} hasNext={!!nextCursor} onPrevious={goPrev} onNext={goNext} />
           )}
         </>
       )}

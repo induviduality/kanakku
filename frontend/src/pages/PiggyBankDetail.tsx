@@ -1,7 +1,8 @@
+import { ProgressRing } from '../ui/atoms/ProgressRing'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
 import { Button } from '../ui/atoms/Button'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useParams, Link, useNavigate } from '@tanstack/react-router'
 import {
@@ -16,47 +17,6 @@ import {
 import ConfirmDialog from '../components/ConfirmDialog'
 import { useToast } from '../lib/toast'
 
-function ProgressRing({ pct }: { pct: number }) {
-  const r = 36
-  const circ = 2 * Math.PI * r
-  const clamped = Math.min(100, Math.max(0, pct))
-  const targetOffset = circ * (1 - clamped / 100)
-  const [animOffset, setAnimOffset] = useState(circ)
-  const color = clamped >= 100 ? 'var(--kk-positive)' : 'var(--kk-accent)'
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setAnimOffset(targetOffset))
-    return () => cancelAnimationFrame(id)
-  }, [targetOffset])
-
-  return (
-    <svg
-      width="88"
-      height="88"
-      viewBox="0 0 88 88"
-      role="img"
-      aria-label={`${clamped.toFixed(0)}% progress`}
-    >
-      <circle cx="44" cy="44" r={r} fill="none" stroke="var(--kk-border-strong)" strokeWidth="8" />
-      <circle
-        cx="44"
-        cy="44"
-        r={r}
-        fill="none"
-        stroke={color}
-        strokeWidth="8"
-        strokeDasharray={circ}
-        strokeDashoffset={animOffset}
-        strokeLinecap="round"
-        transform="rotate(-90 44 44)"
-        style={{ transition: 'stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)' }}
-      />
-      <text x="44" y="49" textAnchor="middle" fontSize="14" fontWeight="bold" fill="var(--kk-fg)" fontFamily="var(--kk-font-mono)">
-        {clamped.toFixed(0)}%
-      </text>
-    </svg>
-  )
-}
 
 function AddContributionForm({
   piggyId,

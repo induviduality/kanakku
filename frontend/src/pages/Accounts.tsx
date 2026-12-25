@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -103,8 +104,7 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
 
       <EntityModal open={addOpen} onClose={() => setAddOpen(false)} title="Add payment method">
         <form onSubmit={handleAddPm} className="space-y-4">
-          <div>
-            <label htmlFor="pm-name" className="block text-sm font-medium text-gray-700">Name</label>
+          <FormField label="Name" htmlFor="pm-name">
             <Input variant="unstyled"
               id="pm-name"
               value={pmName}
@@ -112,9 +112,8 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
               required
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
-          <div>
-            <label htmlFor="pm-type" className="block text-sm font-medium text-gray-700">Type</label>
+          </FormField>
+          <FormField label="Type" htmlFor="pm-type">
             <Select variant="unstyled"
               id="pm-type"
               value={pmType}
@@ -125,7 +124,7 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
               <option value="netbanking">Netbanking</option>
               <option value="upi">UPI</option>
             </Select>
-          </div>
+          </FormField>
           {pmType === 'upi' && (
             <div>
               <label htmlFor="pm-upi-app" className="block text-sm font-medium text-gray-700">
@@ -314,8 +313,7 @@ export default function Accounts() {
       {/* Create modal */}
       <EntityModal open={createOpen} onClose={() => setCreateOpen(false)} title="Add account">
         <form onSubmit={handleCreate} className="space-y-4">
-          <div>
-            <label htmlFor="acc-name" className="block text-sm font-medium text-gray-700">Name</label>
+          <FormField label="Name" htmlFor="acc-name">
             <Input variant="unstyled"
               id="acc-name"
               value={name}
@@ -323,9 +321,8 @@ export default function Accounts() {
               required
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
-          <div>
-            <label htmlFor="acc-type" className="block text-sm font-medium text-gray-700">Type</label>
+          </FormField>
+          <FormField label="Type" htmlFor="acc-type">
             <Select variant="unstyled"
               id="acc-type"
               value={type}
@@ -337,16 +334,15 @@ export default function Accounts() {
               <option value="credit_card">Credit card</option>
               <option value="loan">Loan</option>
             </Select>
-          </div>
-          <div>
-            <label htmlFor="acc-currency" className="block text-sm font-medium text-gray-700">Currency</label>
+          </FormField>
+          <FormField label="Currency" htmlFor="acc-currency">
             <Input variant="unstyled"
               id="acc-currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
+          </FormField>
           <div>
             <label htmlFor="acc-opening-balance" className="block text-sm font-medium text-gray-700">
               {type === 'credit_card' || type === 'loan' ? 'Current outstanding' : 'Opening balance'}
@@ -387,8 +383,7 @@ export default function Accounts() {
         title="Edit account"
       >
         <form onSubmit={handleEdit} className="space-y-4">
-          <div>
-            <label htmlFor="edit-acc-name" className="block text-sm font-medium text-gray-700">Name</label>
+          <FormField label="Name" htmlFor="edit-acc-name">
             <Input variant="unstyled"
               id="edit-acc-name"
               value={editName}
@@ -396,7 +391,7 @@ export default function Accounts() {
               required
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-          </div>
+          </FormField>
           <div className="flex items-center gap-2">
             <Input variant="unstyled"
               id="edit-acc-active"

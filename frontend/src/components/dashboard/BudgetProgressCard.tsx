@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { BudgetSummaryItem } from '../../api/dashboard'
+import { ProgressBar } from '../../ui/atoms/ProgressBar'
 
 const STATUS_COLOR: Record<string, string> = {
   over_budget: 'kk-bar-fill--negative',
@@ -33,9 +34,7 @@ export default function BudgetProgressCard({ budget }: { budget: BudgetSummaryIt
           {budget.status === 'over_budget' ? 'Over budget' : budget.status === 'warning' ? 'Warning' : 'On track'}
         </span>
       </div>
-      <div className="kk-bar" aria-label="budget progress bar">
-        <div className={`kk-bar-fill ${barColor}`} style={{ width: `${pct}%` }} />
-      </div>
+      <ProgressBar percent={pct} label="budget progress bar" trackClassName="kk-bar" fillClassName={`kk-bar-fill ${barColor}`} />
       <div className="flex justify-between text-xs text-fg-muted">
         <span>₹{spent.toLocaleString('en-IN')} spent</span>
         <span>₹{amount.toLocaleString('en-IN')}</span>

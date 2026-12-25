@@ -20,6 +20,7 @@ import { useTransaction } from '../api/transactions'
 import { useAccounts, type Account } from '../api/accounts'
 import { useToast } from '../lib/toast'
 import ConfirmDialog from '../components/ConfirmDialog'
+import { SegmentedControl } from '../ui/molecules/SegmentedControl'
 
 const TABS: { status: RecordStatus; label: string }[] = [
   { status: 'pending',   label: 'Pending' },
@@ -619,20 +620,7 @@ export default function ImportReview() {
       </div>
 
       {/* Tabs */}
-      <div className="kk-seg mb-4 self-start inline-flex">
-        {TABS.map(({ status, label }) => (
-          <Button variant="unstyled"
-            key={status}
-            onClick={() => { setActiveTab(status); setSelectedIds(new Set()) }}
-            data-active={activeTab === status}
-            className="kk-seg-btn"
-            aria-selected={activeTab === status}
-            role="tab"
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
+      <SegmentedControl variant="tabs" options={TABS.map(({ status, label }) => ({ value: status, label }))} value={activeTab} onChange={status => { setActiveTab(status); setSelectedIds(new Set()) }} />
 
       {/* Bulk actions */}
       {isPendingTab && records.length > 0 && (

@@ -4,6 +4,8 @@
 
 **Validation:** A0 baseline and A1 checks in `docs/plans/classic-ui-baseline.md`. Future design selection, date-picker changes, broader atom extraction and generalized templates are subsequent work.
 
+**Follow-up (A2):** Shared dialog and meter primitives use explicit Classic variants because the existing overlay sizes, animation timing, meter thresholds and geometry differ. Keep those variants during consolidation. FormField extracts exactly matching markup and labeling; retain special fields and their behaviors at the consuming feature. Shared collection controls accept controlled values and callbacks, leaving URL/query/mutation state at feature level.
+
 ## 2026-12-24 — Disposable branch previews and explicit remote deployment
 
 **Context:** Owner wants to compare non-master designs on the Pi, using real APIs with synthetic data, and deliberately deploy either master or an experimental branch without SSHing manually. Pushing a partial master commit must not deploy it.

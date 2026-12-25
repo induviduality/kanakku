@@ -1,3 +1,4 @@
+import { ProgressRing } from '../../ui/atoms/ProgressRing'
 import { Button } from '../../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -14,31 +15,11 @@ interface Props {
   onClose: () => void
 }
 
-const RING_R = 50
-const RING_CIRC = 2 * Math.PI * RING_R
-
 function RingProgress({ pct }: { pct: number }) {
   const clamped = Math.min(pct, 100)
-  const offset = RING_CIRC * (1 - clamped / 100)
-  const stroke =
-    clamped >= 90 ? 'var(--kk-negative)' :
-    clamped >= 70 ? 'var(--kk-warning)' :
-    'var(--kk-positive)'
-
   return (
     <div className="relative w-28 h-28 shrink-0">
-      <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90" fill="none">
-        <circle cx="60" cy="60" r={RING_R} strokeWidth="9" stroke="rgba(255,255,255,0.06)" />
-        <circle
-          cx="60" cy="60" r={RING_R}
-          strokeWidth="9"
-          stroke={stroke}
-          strokeLinecap="round"
-          strokeDasharray={RING_CIRC}
-          strokeDashoffset={offset}
-          style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.4,0,0.2,1)' }}
-        />
-      </svg>
+      <ProgressRing pct={pct} variant="budget" />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-0.5">
         <span className="text-[18px] font-bold text-fg leading-none kk-mono">{clamped.toFixed(0)}%</span>
         <span className="text-[10px] text-fg-faint leading-none tracking-wide">used</span>

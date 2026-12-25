@@ -1,3 +1,4 @@
+import { SegmentedControl } from '../ui/molecules/SegmentedControl'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
@@ -19,6 +20,7 @@ import EntityModal from '../components/EntityModal'
 import { EmptyState } from '../components/EmptyState'
 import { BudgetDrawer } from '../components/drawers/BudgetDrawer'
 import { useToast } from '../lib/toast'
+import { ProgressBar as ProgressMeter } from '../ui/atoms/ProgressBar'
 
 // ── Rrule helpers ─────────────────────────────────────────────────────────────
 
@@ -40,9 +42,7 @@ function ProgressBar({ spent, amount }: { spent: number; amount: number }) {
   const pct   = amount > 0 ? Math.min(100, (spent / amount) * 100) : 0
   const color = pct >= 90 ? 'bg-red-500' : pct >= 70 ? 'bg-amber-400' : 'bg-green-500'
   return (
-    <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden" aria-label="budget progress">
-      <div className={`h-2 rounded-full ${color}`} style={{ width: `${pct}%` }} />
-    </div>
+    <ProgressMeter percent={pct} label="budget progress" trackClassName="w-full bg-gray-100 rounded-full h-2 overflow-hidden" fillClassName={`h-2 rounded-full ${color}`} />
   )
 }
 
@@ -122,34 +122,6 @@ function DeleteScopeDialog({
 const INPUT_CLS  = 'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500'
 const LABEL_CLS  = 'block text-sm font-medium text-gray-700'
 
-function SegmentedControl<T extends string>({
-  options,
-  value,
-  onChange,
-}: {
-  options: { value: T; label: string }[]
-  value: T
-  onChange: (v: T) => void
-}) {
-  return (
-    <div className="mt-1 inline-flex rounded-lg border border-gray-200 bg-gray-100 p-0.5 gap-0.5">
-      {options.map(o => (
-        <Button variant="unstyled"
-          key={o.value}
-          type="button"
-          onClick={() => onChange(o.value)}
-          className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-            value === o.value
-              ? 'bg-white text-gray-900 shadow-sm'
-              : 'text-gray-500 hover:text-gray-700'
-          }`}
-        >
-          {o.label}
-        </Button>
-      ))}
-    </div>
-  )
-}
 
 // Returns false only when the period filter is active AND the budget's dates
 // are entirely outside it, so newly created budgets appear immediately.

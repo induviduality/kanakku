@@ -1,3 +1,4 @@
+import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
 import { Button } from '../ui/atoms/Button'
@@ -67,10 +68,7 @@ function SubscriptionForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="sub-name" className="block text-sm font-medium text-gray-700">
-          Name
-        </label>
+      <FormField label="Name" htmlFor="sub-name">
         <Input variant="unstyled"
           id="sub-name"
           value={name}
@@ -78,12 +76,9 @@ function SubscriptionForm({
           required
           className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
-      </div>
+      </FormField>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label htmlFor="sub-amount" className="block text-sm font-medium text-gray-700">
-            Amount
-          </label>
+        <FormField label="Amount" htmlFor="sub-amount">
           <Input variant="unstyled"
             id="sub-amount"
             type="number"
@@ -93,11 +88,8 @@ function SubscriptionForm({
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
-        <div>
-          <label htmlFor="sub-currency" className="block text-sm font-medium text-gray-700">
-            Currency
-          </label>
+        </FormField>
+        <FormField label="Currency" htmlFor="sub-currency">
           <Input variant="unstyled"
             id="sub-currency"
             value={currency}
@@ -105,13 +97,10 @@ function SubscriptionForm({
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label htmlFor="sub-cycle" className="block text-sm font-medium text-gray-700">
-            Billing cycle
-          </label>
+        <FormField label="Billing cycle" htmlFor="sub-cycle">
           <Select variant="unstyled"
             id="sub-cycle"
             value={billingCycle}
@@ -122,11 +111,8 @@ function SubscriptionForm({
               <option key={c} value={c}>{c}</option>
             ))}
           </Select>
-        </div>
-        <div>
-          <label htmlFor="sub-day" className="block text-sm font-medium text-gray-700">
-            Billing day
-          </label>
+        </FormField>
+        <FormField label="Billing day" htmlFor="sub-day">
           <Input variant="unstyled"
             id="sub-day"
             type="number"
@@ -136,12 +122,9 @@ function SubscriptionForm({
             required
             className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
       </div>
-      <div>
-        <label htmlFor="sub-account" className="block text-sm font-medium text-gray-700">
-          Account
-        </label>
+      <FormField label="Account" htmlFor="sub-account">
         <Select variant="unstyled"
           id="sub-account"
           value={accountId}
@@ -154,7 +137,7 @@ function SubscriptionForm({
             <option key={a.id} value={a.id}>{a.name}</option>
           ))}
         </Select>
-      </div>
+      </FormField>
       <div className="flex justify-end gap-2 pt-2">
         <Button variant="unstyled"
           type="button"

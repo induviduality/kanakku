@@ -25,8 +25,10 @@ export interface BalanceDisplay {
   tone: BalanceTone
 }
 
+import { formatMoneyAmount } from './money'
+
 const INR = (n: number) =>
-  Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+  formatMoneyAmount(Math.abs(n), { minimumFractionDigits: 0, maximumFractionDigits: 2 })
 
 /**
  * Format an account balance for display. `type` decides whether the

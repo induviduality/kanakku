@@ -1,3 +1,4 @@
+import { FormField } from '../../ui/molecules/FormField'
 import { Button } from '../../ui/atoms/Button'
 import { Input } from '../../ui/atoms/Input'
 import { Select } from '../../ui/atoms/Select'
@@ -201,8 +202,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
 
           {/* Basic info */}
           <div className="space-y-4">
-            <div>
-              <label className="kk-label block mb-1">Name</label>
+            <FormField label="Name" labelVariant="caption">
               <Input
                 type="text"
                 value={name}
@@ -211,11 +211,10 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                 className="w-full"
                 required
               />
-            </div>
+            </FormField>
 
             <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="kk-label block mb-1">Amount</label>
+              <FormField label="Amount" labelVariant="caption">
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-faint kk-mono">
                     ₹
@@ -231,10 +230,9 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                     required
                   />
                 </div>
-              </div>
+              </FormField>
 
-              <div>
-                <label className="kk-label block mb-1">Currency</label>
+              <FormField label="Currency" labelVariant="caption">
                 <Input
                   type="text"
                   value={currency}
@@ -243,7 +241,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                   maxLength={5}
                   required
                 />
-              </div>
+              </FormField>
             </div>
 
             {/* Optional Links */}
@@ -294,8 +292,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
 
             {/* Customization: Icon & Color */}
             <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="kk-label block mb-1">Icon / Emoji</label>
+              <FormField label="Icon / Emoji" labelVariant="caption">
                 <Input
                   type="text"
                   value={icon}
@@ -304,10 +301,9 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                   className="w-full text-center"
                   maxLength={10}
                 />
-              </div>
+              </FormField>
 
-              <div>
-                <label className="kk-label block mb-1">Color Tag</label>
+              <FormField label="Color Tag" labelVariant="caption">
                 <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
                   {PRESET_COLORS.map((c) => (
                     <Button variant="unstyled"
@@ -321,11 +317,10 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                     </Button>
                   ))}
                 </div>
-              </div>
+              </FormField>
             </div>
 
-            <div>
-              <label className="kk-label block mb-1">Notes</label>
+            <FormField label="Notes" labelVariant="caption">
               <Textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -333,7 +328,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                 rows={2}
                 className="w-full resize-none"
               />
-            </div>
+            </FormField>
           </div>
 
           {/* Form buttons */}
