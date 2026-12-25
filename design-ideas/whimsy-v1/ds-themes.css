@@ -1,0 +1,79 @@
+/* ═══ Kanakku themes — the ground changes, the candy hues never do ════
+   Set on <body data-theme="…">. Every theme keeps the six hues so charts,
+   categories and tints stay meaningful; only surfaces, ink, accent and
+   the drifting orbs re-tune.                                     ═══════ */
+
+body[data-theme="night candy"]{
+  --bg:#120E1A;--bg2:#191226;--card:rgba(255,255,255,0.045);--card-solid:#1E1730;
+  --line:rgba(255,255,255,0.09);--line-soft:rgba(255,255,255,0.06);
+  --ink:#F4F0FF;--mut:#A99EC2;--faint:#6E6488;
+  background:
+    radial-gradient(1200px 700px at 75% -10%, rgba(183,156,255,0.07), transparent 60%),
+    radial-gradient(900px 600px at -5% 40%, rgba(95,232,206,0.05), transparent 55%),
+    var(--bg);
+}
+body[data-theme="night candy"] .orb.a{background:#C8F55A}
+body[data-theme="night candy"] .orb.b{background:#B79CFF}
+body[data-theme="night candy"] .orb.c{background:#FF8FD8}
+
+body[data-theme="ultraviolet"]{
+  --bg:#09050F;--bg2:#130B22;--card:rgba(183,156,255,0.062);--card-solid:#1A0F2E;
+  --line:rgba(183,156,255,0.14);--line-soft:rgba(183,156,255,0.085);
+  --ink:#F2ECFF;--mut:#AB9DD4;--faint:#6C5F96;
+  background:
+    radial-gradient(1100px 650px at 78% -12%, rgba(155,123,255,0.16), transparent 60%),
+    radial-gradient(900px 600px at -5% 45%, rgba(255,143,216,0.07), transparent 55%),
+    var(--bg);
+}
+body[data-theme="ultraviolet"] .orb.a{background:#9B7BFF}
+body[data-theme="ultraviolet"] .orb.b{background:#B79CFF}
+body[data-theme="ultraviolet"] .orb.c{background:#FF8FD8}
+
+body[data-theme="deep sea"]{
+  --bg:#04111A;--bg2:#0A1D28;--card:rgba(95,232,206,0.055);--card-solid:#0E2431;
+  --line:rgba(160,255,240,0.115);--line-soft:rgba(160,255,240,0.07);
+  --ink:#E9FBF7;--mut:#93B9B7;--faint:#5C8183;
+  background:
+    radial-gradient(1100px 700px at 80% -10%, rgba(95,232,206,0.10), transparent 60%),
+    radial-gradient(900px 600px at -8% 50%, rgba(183,156,255,0.06), transparent 55%),
+    var(--bg);
+}
+body[data-theme="deep sea"] .orb.a{background:#5FE8CE}
+body[data-theme="deep sea"] .orb.b{background:#4FA8FF}
+body[data-theme="deep sea"] .orb.c{background:#C8F55A}
+
+body[data-theme="espresso"]{
+  --bg:#140F0A;--bg2:#1E1712;--card:rgba(255,216,107,0.055);--card-solid:#251C15;
+  --line:rgba(255,226,180,0.13);--line-soft:rgba(255,226,180,0.075);
+  --ink:#FBF2E4;--mut:#C4AF94;--faint:#8B7761;
+  background:
+    radial-gradient(1100px 650px at 76% -12%, rgba(255,216,107,0.10), transparent 60%),
+    radial-gradient(900px 600px at -5% 45%, rgba(255,110,94,0.07), transparent 55%),
+    var(--bg);
+}
+body[data-theme="espresso"] .orb.a{background:#FFD86B}
+body[data-theme="espresso"] .orb.b{background:#FF6E5E}
+body[data-theme="espresso"] .orb.c{background:#C8F55A}
+
+body[data-theme="bubblegum"]{
+  --bg:#140713;--bg2:#1F0C1D;--card:rgba(255,143,216,0.062);--card-solid:#291228;
+  --line:rgba(255,190,230,0.135);--line-soft:rgba(255,190,230,0.08);
+  --ink:#FCEDF8;--mut:#D2A6C7;--faint:#916788;
+  background:
+    radial-gradient(1100px 650px at 78% -12%, rgba(255,143,216,0.13), transparent 60%),
+    radial-gradient(900px 600px at -6% 46%, rgba(183,156,255,0.08), transparent 55%),
+    var(--bg);
+}
+body[data-theme="bubblegum"] .orb.a{background:#FF8FD8}
+body[data-theme="bubblegum"] .orb.b{background:#B79CFF}
+body[data-theme="bubblegum"] .orb.c{background:#5FE8CE}
+
+/* theme swatch — used in the docs and in settings */
+.theme-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--tc-bg);padding:14px;cursor:pointer;transition:transform .3s var(--bounce),box-shadow .3s,border-color .3s}
+.theme-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px -22px rgba(0,0,0,.8),0 0 34px -12px var(--tc-acc)}
+.theme-card.on{border-color:var(--tc-acc);box-shadow:0 0 0 1.5px var(--tc-acc),0 0 34px -12px var(--tc-acc)}
+.theme-card .tname{font-family:var(--disp);font-weight:500;font-size:13px;color:var(--tc-ink)}
+.theme-card .tuse{font-size:11px;margin-top:3px;color:var(--tc-mut);line-height:1.4}
+.theme-card .tdots{display:flex;gap:5px;margin-top:12px}
+.theme-card .tdots i{width:13px;height:13px;border-radius:50%}
+.theme-card .tbar{height:8px;border-radius:999px;margin-top:11px;background:var(--tc-acc);width:62%;box-shadow:0 0 14px var(--tc-acc)}
