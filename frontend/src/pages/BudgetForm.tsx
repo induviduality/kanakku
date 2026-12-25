@@ -1,7 +1,8 @@
+import { BudgetRecurrenceSelect } from '../features/budgets/BudgetRecurrenceFields'
+import { BudgetCoreFields, BudgetDateFields } from '../features/budgets/BudgetFields'
 import { FormPage } from '../ui/templates/FormPage'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
-import { Select } from '../ui/atoms/Select'
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import {
@@ -16,17 +17,8 @@ import { useCategories } from '../api/categories'
 import EntityModal from '../components/EntityModal'
 import Autocomplete from '../components/Autocomplete'
 
-const INPUT_CLS =
-  'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500'
 const LABEL_CLS = 'block text-sm font-medium text-gray-700'
 
-const RRULE_OPTIONS: { value: string; label: string }[] = [
-  { value: 'FREQ=DAILY',              label: 'Daily' },
-  { value: 'FREQ=WEEKLY',             label: 'Weekly' },
-  { value: 'FREQ=MONTHLY',            label: 'Monthly' },
-  { value: 'FREQ=MONTHLY;INTERVAL=3', label: 'Quarterly' },
-  { value: 'FREQ=YEARLY',             label: 'Yearly' },
-]
 
 function ScopeDialog({
   open,
@@ -176,41 +168,7 @@ export default function BudgetFormPage() {
     >
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="budget-name" className={LABEL_CLS}>Name</label>
-          <Input variant="unstyled"
-            id="budget-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            className={INPUT_CLS}
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="budget-amount" className={LABEL_CLS}>Amount</label>
-            <Input variant="unstyled"
-              id="budget-amount"
-              type="number"
-              min="0.01"
-              step="0.01"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              required
-              className={INPUT_CLS}
-            />
-          </div>
-          <div>
-            <label htmlFor="budget-currency" className={LABEL_CLS}>Currency</label>
-            <Input variant="unstyled"
-              id="budget-currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-              required
-              className={INPUT_CLS}
-            />
-          </div>
-        </div>
+        <BudgetCoreFields name={name} amount={amount} currency={currency} onNameChange={setName} onAmountChange={setAmount} onCurrencyChange={setCurrency} />
 
         {!isEdit && (
           <div>
@@ -232,44 +190,9 @@ export default function BudgetFormPage() {
           </div>
         )}
 
-        {(type === 'recurring' || existing?.type === 'recurring') && (
-          <div>
-            <label htmlFor="budget-rrule" className={LABEL_CLS}>Recurrence</label>
-            <Select variant="unstyled"
-              id="budget-rrule"
-              value={rrule}
-              onChange={(e) => setRrule(e.target.value)}
-              className={INPUT_CLS}
-            >
-              {RRULE_OPTIONS.map(o => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </Select>
-          </div>
-        )}
+        {(type === 'recurring' || existing?.type === 'recurring') && <BudgetRecurrenceSelect rrule={rrule} setRrule={setRrule} />}
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="budget-start" className={LABEL_CLS}>Start date</label>
-            <Input variant="unstyled"
-              id="budget-start"
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              className={INPUT_CLS}
-            />
-          </div>
-          <div>
-            <label htmlFor="budget-end" className={LABEL_CLS}>End date</label>
-            <Input variant="unstyled"
-              id="budget-end"
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className={INPUT_CLS}
-            />
-          </div>
-        </div>
+        <BudgetDateFields startDate={startDate} endDate={endDate} onStartChange={setStartDate} onEndChange={setEndDate} />
 
         {categories.length > 0 && (
           <div>

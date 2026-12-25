@@ -1,13 +1,12 @@
+import { TransactionFilters as TransactionFilterPanel, type FiltersState } from '../features/transactions/TransactionFilters'
+import { TransactionDescription } from '../features/transactions/TransactionDescription'
+import { TransactionActions } from '../features/transactions/TransactionActions'
 import { CollectionPage } from '../ui/templates/CollectionPage'
 import { CollectionHeader } from '../ui/templates/CollectionHeader'
-import { MultiSelect } from '../ui/components/collections/MultiSelect'
-import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
-import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { Pencil, Trash2 } from 'lucide-react'
 import {
   useTransactions,
   useDeleteTransaction,
@@ -48,13 +47,6 @@ const TYPE_COLORS: Record<TransactionType, string> = {
   opening_balance: 'text-accent',
 }
 
-interface FiltersState {
-  type: TransactionType | ''
-  account_id: string   // comma-separated
-  payee_id: string     // comma-separated
-  category_id: string
-  tag_id: string       // comma-separated
-}
 
 const EMPTY_FILTERS: FiltersState = {
   type: '', account_id: '', payee_id: '', category_id: '', tag_id: '',
@@ -215,9 +207,6 @@ export default function Transactions() {
   }
 
   // Pending multi-select arrays (derived from pendingFilters strings)
-  const pendingAccountIds = pendingFilters.account_id ? pendingFilters.account_id.split(',').filter(Boolean) : []
-  const pendingPayeeIds   = pendingFilters.payee_id   ? pendingFilters.payee_id.split(',').filter(Boolean)   : []
-  const pendingTagIds     = pendingFilters.tag_id     ? pendingFilters.tag_id.split(',').filter(Boolean)     : []
 
   function applyFilters() {
     setCursorMap(new Map([[1, undefined]]))
@@ -339,79 +328,7 @@ export default function Transactions() {
 
       {/* Filter panel */}
       {showFilters && (
-        <div className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4 space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            <FormField label="Type" labelVariant="compact">
-              <Select variant="unstyled"
-                value={pendingFilters.type}
-                onChange={(e) => setPendingFilters((f) => ({ ...f, type: e.target.value as TransactionType | '' }))}
-                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
-                aria-label="Filter by type"
-              >
-                <option value="">All types</option>
-                <option value="expense">Expense</option>
-                <option value="income">Income</option>
-                <option value="transfer">Transfer</option>
-              </Select>
-            </FormField>
-
-            <FormField label="Account" labelVariant="compact">
-              <MultiSelect
-                label="accounts"
-                options={activeAccounts.map((a) => ({ id: a.id, name: a.name }))}
-                selected={pendingAccountIds}
-                onChange={(ids) => setPendingFilters((f) => ({ ...f, account_id: ids.join(',') }))}
-              />
-            </FormField>
-
-            <FormField label="Payee" labelVariant="compact">
-              <MultiSelect
-                label="payees"
-                options={activePayees.map((p) => ({ id: p.id, name: p.name }))}
-                selected={pendingPayeeIds}
-                onChange={(ids) => setPendingFilters((f) => ({ ...f, payee_id: ids.join(',') }))}
-              />
-            </FormField>
-
-            <FormField label="Category" labelVariant="compact">
-              <Select variant="unstyled"
-                value={pendingFilters.category_id}
-                onChange={(e) => setPendingFilters((f) => ({ ...f, category_id: e.target.value }))}
-                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
-                aria-label="Filter by category"
-              >
-                <option value="">All categories</option>
-                {activeCategories.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
-                ))}
-              </Select>
-            </FormField>
-
-            <FormField label="Tag" labelVariant="compact">
-              <MultiSelect
-                label="tags"
-                options={activeTags.map((t) => ({ id: t.id, name: t.name }))}
-                selected={pendingTagIds}
-                onChange={(ids) => setPendingFilters((f) => ({ ...f, tag_id: ids.join(',') }))}
-              />
-            </FormField>
-          </div>
-
-          <div className="flex gap-2 pt-1">
-            <Button variant="unstyled"
-              onClick={applyFilters}
-              className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
-              Apply
-            </Button>
-            <Button variant="unstyled"
-              onClick={clearFilters}
-              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50"
-            >
-              Clear
-            </Button>
-          </div>
-        </div>
+        <TransactionFilterPanel pendingFilters={pendingFilters} setPendingFilters={setPendingFilters} activeAccounts={activeAccounts} activePayees={activePayees} activeCategories={activeCategories} activeTags={activeTags} applyFilters={applyFilters} clearFilters={clearFilters} />
       )}
 
 
@@ -473,42 +390,8 @@ export default function Transactions() {
 
                       <td className="px-3 py-2 text-gray-500 whitespace-nowrap">{formatDate(t.transacted_at)}</td>
                       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
-                        {editingDescId === t.id ? (
-                          <Input variant="unstyled"
-                            autoFocus
-                            value={editingDescValue}
-                            onChange={(e) => setEditingDescValue(e.target.value)}
-                            onBlur={() => saveEditDesc(t)}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') { e.preventDefault(); saveEditDesc(t) }
-                              if (e.key === 'Escape') cancelEditDesc()
-                            }}
-                            className="w-full rounded border border-indigo-400 px-2 py-0.5 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-indigo-400"
-                          />
-                        ) : (
-                          <>
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span
-                                className="font-medium text-gray-900 cursor-text"
-                                onDoubleClick={(e) => startEditDesc(t, e)}
-                                title="Double-click to edit"
-                              >
-                                {t.description ?? '—'}
-                              </span>
-                              {t.is_split && (
-                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-accent/15 text-accent shrink-0">
-                                  Split
-                                </span>
-                              )}
-                              {isSplitShare && (
-                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-positive/10 text-positive-dim shrink-0">
-                                  Split Share
-                                </span>
-                              )}
-                            </div>
-                            {payee && <p className="text-xs text-fg-faint">{payee.name}</p>}
-                          </>
-                        )}
+                        <TransactionDescription description={t.description} isSplit={t.is_split} isSplitShare={isSplitShare} editing={editingDescId === t.id} value={editingDescValue} onChange={setEditingDescValue} onSave={() => saveEditDesc(t)} onCancel={cancelEditDesc} onStart={e => startEditDesc(t, e)} />
+                        {editingDescId !== t.id && payee && <p className="text-xs text-fg-faint">{payee.name}</p>}
                       </td>
                       <td className={`px-3 py-2 text-right font-medium whitespace-nowrap ${TYPE_COLORS[t.type]}`}>
                         {formatAmount(t)}
@@ -530,22 +413,7 @@ export default function Transactions() {
                         )}
                       </td>
                       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex gap-1.5">
-                          <Button variant="unstyled"
-                            onClick={() => navigate({ to: '/transactions/new', search: { editId: t.id } })}
-                            className="p-1.5 rounded text-fg-faint hover:text-accent hover:bg-accent/10 transition-colors"
-                            title="Edit"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </Button>
-                          <Button variant="unstyled"
-                            onClick={() => setDeleteTarget(t)}
-                            className="p-1.5 rounded text-fg-faint hover:text-negative-dim hover:bg-negative/10 transition-colors"
-                            title="Delete"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
-                        </div>
+                        <TransactionActions onEdit={() => navigate({ to: '/transactions/new', search: { editId: t.id } })} onDelete={() => setDeleteTarget(t)} />
                       </td>
                     </tr>
                   )
@@ -570,40 +438,7 @@ export default function Transactions() {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-start">
                         <div className="min-w-0 flex-1">
-                          {editingDescId === t.id ? (
-                            <Input variant="unstyled"
-                              autoFocus
-                              value={editingDescValue}
-                              onChange={(e) => setEditingDescValue(e.target.value)}
-                              onBlur={() => saveEditDesc(t)}
-                              onClick={(e) => e.stopPropagation()}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') { e.preventDefault(); saveEditDesc(t) }
-                                if (e.key === 'Escape') cancelEditDesc()
-                              }}
-                              className="w-full rounded border border-indigo-400 px-2 py-0.5 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-indigo-400"
-                            />
-                          ) : (
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span
-                                className="font-medium text-gray-900 truncate cursor-text"
-                                onDoubleClick={(e) => startEditDesc(t, e)}
-                                title="Double-click to edit"
-                              >
-                                {t.description ?? '—'}
-                              </span>
-                              {t.is_split && (
-                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-accent/15 text-accent shrink-0">
-                                  Split
-                                </span>
-                              )}
-                              {isSplitShare && (
-                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-positive/10 text-positive-dim shrink-0">
-                                  Split Share
-                                </span>
-                              )}
-                            </div>
-                          )}
+                          <TransactionDescription mobile description={t.description} isSplit={t.is_split} isSplitShare={isSplitShare} editing={editingDescId === t.id} value={editingDescValue} onChange={setEditingDescValue} onSave={() => saveEditDesc(t)} onCancel={cancelEditDesc} onStart={e => startEditDesc(t, e)} />
                           {payee && <p className="text-xs text-fg-faint">{payee.name}</p>}
                           <p className="text-xs text-fg-faint">
                             {t.type === 'transfer'
@@ -616,22 +451,7 @@ export default function Transactions() {
                           {formatAmount(t)}
                         </p>
                       </div>
-                      <div className="mt-2 flex gap-1.5" onClick={e => e.stopPropagation()}>
-                        <Button variant="unstyled"
-                          onClick={() => navigate({ to: '/transactions/new', search: { editId: t.id } })}
-                          className="p-1.5 rounded text-fg-faint hover:text-accent hover:bg-accent/10 transition-colors"
-                          title="Edit"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </Button>
-                        <Button variant="unstyled"
-                          onClick={() => setDeleteTarget(t)}
-                          className="p-1.5 rounded text-fg-faint hover:text-negative-dim hover:bg-negative/10 transition-colors"
-                          title="Delete"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
-                      </div>
+                      <TransactionActions mobile onEdit={() => navigate({ to: '/transactions/new', search: { editId: t.id } })} onDelete={() => setDeleteTarget(t)} />
                     </div>
                   </div>
                 </div>

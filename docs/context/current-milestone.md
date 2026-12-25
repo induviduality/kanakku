@@ -6,7 +6,8 @@
 - A1 atom migration: native Button/Input/Select/Textarea now cover the existing page and feature control markup; retain exact custom classes as compatibility variants. Build passes, full suite has the identical 221 failed test names and 309 passes, and 20 mock/guest comparisons are within 0.153% pixel difference.
 - A2: shared Radix dialog frame, detail sections/rows, 77 label-control form fields, four progress ring variants, progress bars, common table/empty/password controls, multi-select, pagination and segmented controls; shared money formatting and calendar chevrons. Build and targeted checks pass; 51 tests passed across ten existing suites, and 16 visual comparisons show at most 0.036% changed pixels.
 - A3: shared collection/detail/form/settings/review/guest templates across 33 route files; payee form fields, tag/category fields and payment-method presenters extracted. Classic screenshots match all 24 targeted comparisons. Full suite improved to 435 passed/95 failed with two toast-viewport assertion failures subsequently fixed and both targeted suites passing (13 tests).
-- Next: A4 financial feature consolidation; keep period outputs and all existing Classic interaction. No Whimsy integration until Classic approval.
+- A4: consolidated goal/subscription forms, budget fields and recurrence, shared detail rows, transaction descriptions/actions/filters, split cards/date predicates/settlement and share renderers, and earmark cards/editor. Date picker moved into shared selection module with original React DayPicker behavior. Build passes; full suite 442 passed, 88 failed, zero new failure identities versus A3. Mock financial smoke checks pass; fixture-only splits/earmarks corrections recorded.
+- Next: A5 review/report/dashboard feature consolidation and final A6 validation. No Whimsy integration until Classic approval.
 
 # Explicit Deploy & Branch Preview Sprint (2026-12-24)
 

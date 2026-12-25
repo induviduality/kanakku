@@ -1,12 +1,12 @@
+import { BudgetTransactionList } from '../../features/budgets/BudgetTransactionList'
 import { ProgressRing } from '../../ui/atoms/ProgressRing'
-import { Button } from '../../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
 import { Drawer } from '../Drawer'
 import { TransactionDrawer } from './TransactionDrawer'
-import { useGetBudget, useGetBudgetTransactions, type BudgetTransactionItem } from '../../api/budgets'
-import type { Transaction, TransactionType } from '../../api/transactions'
+import { useGetBudget, useGetBudgetTransactions } from '../../api/budgets'
+import type { Transaction } from '../../api/transactions'
 import { rruleLabel } from '../../lib/rrule'
 import { usePeriod } from '../../lib/period-context'
 
@@ -38,31 +38,6 @@ function fmtShort(dateStr: string | undefined): string {
   return new Date(dateStr).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
 }
 
-function toTransaction(item: BudgetTransactionItem): Transaction {
-  return {
-    ...item,
-    user_id: '',
-    type: item.type as TransactionType,
-    notes: null,
-    external_ref: null,
-    payment_method_id: null,
-    payment_method_name: null,
-    to_account_id: null,
-    to_amount: null,
-    to_currency: null,
-    subscription_id: null,
-    import_record_id: null,
-    split_id: null,
-    is_split: false,
-    spending_classification: null,
-    piggy_bank_id: null,
-    tag_ids: [],
-    budget_ids: [],
-    created_at: item.transacted_at,
-    updated_at: item.transacted_at,
-    deleted_at: null,
-  }
-}
 
 export function BudgetDrawer({ budgetId, onClose }: Props) {
   const { dashboardParams, rangeStart, rangeEnd } = usePeriod()
@@ -182,30 +157,7 @@ export function BudgetDrawer({ budgetId, onClose }: Props) {
                   <p className="text-xs text-fg-faint">No transactions in this period.</p>
                 </div>
               ) : (
-                <div className="kk-panel p-0 overflow-hidden">
-                  {txnsData.items.map((t, i) => (
-                    <Button variant="unstyled"
-                      key={t.id}
-                      type="button"
-                      onClick={() => setSelectedTxn(toTransaction(t))}
-                      className={`w-full flex items-center justify-between px-4 py-3 gap-3 text-left hover:bg-surface-2/60 transition-colors ${i < txnsData.items.length - 1 ? 'border-b border-border' : ''}`}
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-fg truncate">{t.description ?? t.type}</p>
-                        <p className="text-xs text-fg-faint mt-0.5">
-                          {new Date(t.transacted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}
-                          {' · '}
-                          <span className={t.link_type === 'explicit' ? 'text-accent' : 'text-fg-faint'}>
-                            {t.link_type === 'explicit' ? 'explicit' : 'category'}
-                          </span>
-                        </p>
-                      </div>
-                      <span className="text-sm font-semibold text-fg kk-mono shrink-0">
-                        ₹{parseFloat(t.amount).toLocaleString('en-IN')}
-                      </span>
-                    </Button>
-                  ))}
-                </div>
+                <BudgetTransactionList items={txnsData.items} onSelect={setSelectedTxn} variant="drawer" />
               )}
             </div>
 

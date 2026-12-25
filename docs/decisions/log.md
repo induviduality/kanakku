@@ -6,6 +6,8 @@
 
 **Follow-up (A2):** Shared dialog and meter primitives use explicit Classic variants because the existing overlay sizes, animation timing, meter thresholds and geometry differ. Keep those variants during consolidation. FormField extracts exactly matching markup and labeling; retain special fields and their behaviors at the consuming feature. Shared collection controls accept controlled values and callbacks, leaving URL/query/mutation state at feature level.
 
+**Follow-up (A3/A4):** Templates supply header/heading and body slots without adding visual wrappers. Reuse form/controller implementations where payload and interaction contracts match; retain existing inline versus page optional fields and budget recurrence selection differences (including different existing monthly RRULE strings). Preserve the separate split share row layouts and validation behavior while sharing settlement unlink, financial amounts and period scoping. Keep old import paths as forwarding exports while callers and tests transition to shared and feature folders.
+
 ## 2026-12-24 — Disposable branch previews and explicit remote deployment
 
 **Context:** Owner wants to compare non-master designs on the Pi, using real APIs with synthetic data, and deliberately deploy either master or an experimental branch without SSHing manually. Pushing a partial master commit must not deploy it.

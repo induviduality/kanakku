@@ -1,44 +1,12 @@
+import { BudgetTransactionList } from '../features/budgets/BudgetTransactionList'
 import { DetailPage } from '../ui/templates/DetailPage'
 import { useState } from 'react'
 import { useParams, Link } from '@tanstack/react-router'
-import { useGetBudget, useGetBudgetTransactions, type BudgetTransactionItem } from '../api/budgets'
+import { useGetBudget, useGetBudgetTransactions } from '../api/budgets'
 import { TransactionDrawer } from '../components/drawers/TransactionDrawer'
-import type { Transaction, TransactionType } from '../api/transactions'
+import type { Transaction } from '../api/transactions'
 import { usePeriod } from '../lib/period-context'
 
-function toTransaction(item: BudgetTransactionItem): Transaction {
-  return {
-    ...item,
-    user_id: '',
-    type: item.type as TransactionType,
-    notes: null,
-    external_ref: null,
-    payment_method_id: null,
-    payment_method_name: null,
-    to_account_id: null,
-    to_amount: null,
-    to_currency: null,
-    subscription_id: null,
-    import_record_id: null,
-    split_id: null,
-    is_split: false,
-    spending_classification: null,
-    piggy_bank_id: null,
-    tag_ids: [],
-    budget_ids: [],
-    created_at: item.transacted_at,
-    updated_at: item.transacted_at,
-    deleted_at: null,
-  }
-}
-
-function badge(linkType: 'explicit' | 'category_match') {
-  return linkType === 'explicit' ? (
-    <span className="kk-chip kk-chip-accent">explicit</span>
-  ) : (
-    <span className="kk-chip kk-chip-neutral">category match</span>
-  )
-}
 
 export default function BudgetDetail() {
   const { budgetId } = useParams({ from: '/budgets/$budgetId' })
@@ -106,33 +74,7 @@ export default function BudgetDetail() {
       ) : !txnsData || txnsData.items.length === 0 ? (
         <p className="text-gray-400">No transactions linked to this budget.</p>
       ) : (
-        <div className="kk-card p-0 overflow-hidden divide-y divide-border/50">
-          {txnsData.items.map((t) => (
-            <div
-              key={t.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => setSelectedTxn(toTransaction(t))}
-              onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSelectedTxn(toTransaction(t))}
-              className="flex items-center justify-between px-4 py-3 hover:bg-surface-2/50 cursor-pointer transition-colors"
-            >
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-fg truncate">
-                  {t.description ?? t.type}
-                </p>
-                <p className="text-xs text-fg-faint">
-                  {new Date(t.transacted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
-                </p>
-              </div>
-              <div className="flex items-center gap-3 shrink-0">
-                {badge(t.link_type)}
-                <span className="text-sm font-semibold text-fg kk-mono">
-                  ₹{parseFloat(t.amount).toLocaleString('en-IN')}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <BudgetTransactionList items={txnsData.items} onSelect={setSelectedTxn} />
       )}
 
       <TransactionDrawer transaction={selectedTxn} onClose={() => setSelectedTxn(null)} />

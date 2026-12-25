@@ -1,8 +1,7 @@
+import { PiggyBankForm } from '../features/piggy-banks/PiggyBankForm'
 import { CollectionPage } from '../ui/templates/CollectionPage'
 import { CollectionHeader } from '../ui/templates/CollectionHeader'
-import { FormField } from '../ui/molecules/FormField'
 import { ProgressRing } from '../ui/atoms/ProgressRing'
-import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
@@ -12,112 +11,12 @@ import {
   useCreatePiggyBank,
   useDeletePiggyBank,
   type PiggyBank,
-  type PiggyBankCreate,
 } from '../api/piggy_banks'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { PiggyBankDrawer } from '../components/drawers/PiggyBankDrawer'
 import { useToast } from '../lib/toast'
 
-
-function PiggyBankForm({
-  onSubmit,
-  onCancel,
-  isLoading,
-}: {
-  onSubmit: (data: PiggyBankCreate) => void
-  onCancel: () => void
-  isLoading: boolean
-}) {
-  const [name, setName] = useState('')
-  const [targetAmount, setTargetAmount] = useState('')
-  const [currency, setCurrency] = useState('INR')
-  const [dateStarted, setDateStarted] = useState('')
-  const [targetDate, setTargetDate] = useState('')
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    onSubmit({
-      name,
-      target_amount: targetAmount,
-      currency,
-      date_started: dateStarted || undefined,
-      target_date: targetDate || undefined,
-    })
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="Name" htmlFor="pig-name">
-        <Input variant="unstyled"
-          id="pig-name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-        />
-      </FormField>
-      <div className="grid grid-cols-2 gap-3">
-        <FormField label="Target amount" htmlFor="pig-target">
-          <Input variant="unstyled"
-            id="pig-target"
-            type="number"
-            step="0.01"
-            value={targetAmount}
-            onChange={(e) => setTargetAmount(e.target.value)}
-            required
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-        <FormField label="Currency" htmlFor="pig-currency">
-          <Input variant="unstyled"
-            id="pig-currency"
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-            required
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <FormField label="Date started (optional)" htmlFor="pig-started">
-          <Input variant="unstyled"
-            id="pig-started"
-            type="date"
-            value={dateStarted}
-            onChange={(e) => setDateStarted(e.target.value)}
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-        <FormField label="Target date (optional)" htmlFor="pig-date">
-          <Input variant="unstyled"
-            id="pig-date"
-            type="date"
-            value={targetDate}
-            onChange={(e) => setTargetDate(e.target.value)}
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-      </div>
-      <div className="flex justify-end gap-2 pt-2">
-        <Button variant="unstyled"
-          type="button"
-          onClick={onCancel}
-          className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
-        >
-          Cancel
-        </Button>
-        <Button variant="unstyled"
-          type="submit"
-          disabled={isLoading}
-          className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
-        >
-          Add
-        </Button>
-      </div>
-    </form>
-  )
-}
 
 export default function PiggyBanks() {
   const { data: piggyBanks, isLoading } = useGetPiggyBanks()
@@ -154,13 +53,15 @@ export default function PiggyBanks() {
           <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
             <h2 className="text-lg font-semibold mb-4">New piggy bank</h2>
             <PiggyBankForm
+              variant="inline"
+              submitLabel="Add"
               onSubmit={(data) => {
                 createMutation.mutate(data, {
                   onSuccess: () => { setShowForm(false); toast('Piggy bank created.') },
                   onError: () => toast('Failed to create piggy bank. Please try again.', 'error'),
                 })
               }}
-              onCancel={() => setShowForm(false)}
+              cancel={<Button variant="unstyled" type="button" onClick={() => setShowForm(false)} className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100">Cancel</Button>}
               isLoading={createMutation.isPending}
             />
           </div>

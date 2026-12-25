@@ -1,3 +1,4 @@
+import { ContributionList } from '../../features/piggy-banks/ContributionList'
 import { ProgressRing } from '../../ui/atoms/ProgressRing'
 import { Button } from '../../ui/atoms/Button'
 import { useState } from 'react'
@@ -85,24 +86,7 @@ export function PiggyBankDrawer({ piggyId, onClose }: Props) {
             ) : contributions.length === 0 ? (
               <p className="text-xs text-fg-faint">No contributions yet.</p>
             ) : (
-              <div className="kk-panel divide-y divide-border p-0 overflow-hidden">
-                {contributions.map(c => (
-                  <div key={c.id} className="flex items-center justify-between px-4 py-3">
-                    <div className="min-w-0">
-                      <span className="text-sm font-medium text-fg kk-mono">₹{parseFloat(c.amount).toLocaleString('en-IN')}</span>
-                      <span className="ml-2 text-xs text-fg-muted capitalize">{c.contribution_type}</span>
-                      <p className="text-xs text-fg-faint mt-0.5">{c.date}</p>
-                    </div>
-                    <Button variant="unstyled"
-                      onClick={() => setRemoveTarget(c.id)}
-                      className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
-                      title="Remove contribution"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
+              <ContributionList contributions={contributions} onRemove={setRemoveTarget} variant="drawer" />
             )}
           </DrawerSection>
 

@@ -1,13 +1,9 @@
+import { SubscriptionStatusBadge } from '../features/subscriptions/SubscriptionStatusBadge'
 import { DetailPage } from '../ui/templates/DetailPage'
 import { Pencil } from 'lucide-react'
 import { useParams, Link } from '@tanstack/react-router'
-import { useGetSubscription, useGetSubscriptionHistory, type SubscriptionStatus } from '../api/subscriptions'
+import { useGetSubscription, useGetSubscriptionHistory } from '../api/subscriptions'
 
-const STATUS_STYLES: Record<SubscriptionStatus, string> = {
-  upcoming: 'bg-green-100 text-green-800',
-  due_soon: 'bg-amber-100 text-amber-800',
-  overdue: 'bg-red-100 text-red-800',
-}
 
 export default function SubscriptionDetail() {
   const { subId } = useParams({ strict: false }) as { subId: string }
@@ -40,14 +36,7 @@ export default function SubscriptionDetail() {
                 <p className="mt-1 text-sm text-gray-500">Next billing: {sub.next_billing_date}</p>
               )}
             </div>
-            {sub.status && (
-              <span
-                className={`rounded-full px-3 py-1 text-sm font-medium ${STATUS_STYLES[sub.status]}`}
-                aria-label={`status: ${sub.status}`}
-              >
-                {sub.status.replace('_', ' ')}
-              </span>
-            )}
+            <SubscriptionStatusBadge status={sub.status} variant="detail" />
           </div>
           {sub.url && (
             <a

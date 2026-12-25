@@ -44,3 +44,9 @@ Use `ui-overhaul.md` sections 2 and 3 for the route/feature inventory. Begin wit
 
 - Build and changed-area lint pass. All 24 desktop/mobile comparisons for guest, CRUD, settings and financial create/list screens show 0.000% changed pixels above intensity 8; an initial accounts loading capture was repeated after content rendered.
 - Unit suite after adding real toast/period providers to `renderWithQuery`: 435 passed / 95 failed, 128 previous test failures resolved and two new failures due only to viewport presence. The null-render assertions now query the actual dialog or render the pure tooltip without providers; separate run confirms all 13 tests in those two suites pass. Full-suite repeat will follow A4.
+
+## A4 financial feature verification
+
+- Build passes; targeted feature/UI lint passes with three pre-existing hook warnings. Full suite 442 passed / 88 failed, zero new failure identities versus A3 and seven prior failing tests resolved.
+- Mock browser smoke verifies inline goal, subscription and recurring budget creation with success feedback, transaction URL filter application, quarter selection, split list and earmark empty state. No production API contacted.
+- Comparable desktop/mobile financial screens: maximum changed pixels above intensity 8 was 0.167% excluding split and earmark routes whose earlier mock captures showed errors due to absent fixture fields/handler. Those mock fixtures were corrected, and detail-route reference images were also captured. Real API verification remains part of the Classic gate.

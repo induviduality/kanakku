@@ -1,3 +1,6 @@
+import { BudgetScheduleFields } from '../features/budgets/BudgetRecurrenceFields'
+import { PREDEFINED_RRULES, customIntervalRrule } from '../features/budgets/budgetRecurrence'
+import { BudgetCoreFields, BudgetDateFields } from '../features/budgets/BudgetFields'
 import { CollectionPage } from '../ui/templates/CollectionPage'
 import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { SegmentedControl } from '../ui/molecules/SegmentedControl'
@@ -24,19 +27,7 @@ import { BudgetDrawer } from '../components/drawers/BudgetDrawer'
 import { useToast } from '../lib/toast'
 import { ProgressBar as ProgressMeter } from '../ui/atoms/ProgressBar'
 
-// ── Rrule helpers ─────────────────────────────────────────────────────────────
 
-const PREDEFINED_RRULES: { value: string; label: string }[] = [
-  { value: 'FREQ=DAILY',              label: 'Daily' },
-  { value: 'FREQ=WEEKLY',             label: 'Weekly' },
-  { value: 'FREQ=MONTHLY;BYMONTHDAY=1', label: 'Monthly' },
-  { value: 'FREQ=MONTHLY;INTERVAL=3', label: 'Quarterly' },
-  { value: 'FREQ=YEARLY',             label: 'Yearly' },
-]
-
-function customIntervalRrule(days: number) {
-  return days === 1 ? 'FREQ=DAILY' : `FREQ=DAILY;INTERVAL=${days}`
-}
 
 // ── Progress bar ─────────────────────────────────────────────────────────────
 
@@ -121,7 +112,6 @@ function DeleteScopeDialog({
 
 // ── Styles ────────────────────────────────────────────────────────────────────
 
-const INPUT_CLS  = 'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500'
 const LABEL_CLS  = 'block text-sm font-medium text-gray-700'
 
 
@@ -306,43 +296,7 @@ export default function Budgets() {
       >
         <form onSubmit={handleCreate} className="space-y-4">
           {/* Name */}
-          <div>
-            <label htmlFor="budget-name" className={LABEL_CLS}>Name</label>
-            <Input variant="unstyled"
-              id="budget-name"
-              value={name}
-              onChange={e => setName(e.target.value)}
-              required
-              className={INPUT_CLS}
-            />
-          </div>
-
-          {/* Amount + currency */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="budget-amount" className={LABEL_CLS}>Amount</label>
-              <Input variant="unstyled"
-                id="budget-amount"
-                type="number"
-                min="0.01"
-                step="0.01"
-                value={amount}
-                onChange={e => setAmount(e.target.value)}
-                required
-                className={INPUT_CLS}
-              />
-            </div>
-            <div>
-              <label htmlFor="budget-currency" className={LABEL_CLS}>Currency</label>
-              <Input variant="unstyled"
-                id="budget-currency"
-                value={currency}
-                onChange={e => setCurrency(e.target.value)}
-                required
-                className={INPUT_CLS}
-              />
-            </div>
-          </div>
+          <BudgetCoreFields name={name} amount={amount} currency={currency} onNameChange={setName} onAmountChange={setAmount} onCurrencyChange={setCurrency} />
 
           {/* Type */}
           <div>
@@ -355,90 +309,10 @@ export default function Budgets() {
           </div>
 
           {/* Recurring schedule */}
-          {budgetType === 'recurring' && (
-            <div className="space-y-4 rounded-xl border border-gray-200 p-4 bg-gray-50">
-              <div>
-                <label className={LABEL_CLS}>Schedule</label>
-                <SegmentedControl
-                  options={[{ value: 'predefined', label: 'Predefined' }, { value: 'custom', label: 'Custom interval' }]}
-                  value={scheduleKind}
-                  onChange={setScheduleKind}
-                />
-              </div>
-
-              {scheduleKind === 'predefined' ? (
-                <div>
-                  <label className={LABEL_CLS}>Repeats</label>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {PREDEFINED_RRULES.map(o => (
-                      <Button variant="unstyled"
-                        key={o.value}
-                        type="button"
-                        onClick={() => setPredefined(o.value)}
-                        className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-                          predefined === o.value
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-white text-gray-600 border-gray-300 hover:border-indigo-400'
-                        }`}
-                      >
-                        {o.label}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  <label htmlFor="budget-custom-days" className={LABEL_CLS}>Refresh every</label>
-                  <div className="mt-1 flex items-center gap-2">
-                    <Input variant="unstyled"
-                      id="budget-custom-days"
-                      type="number"
-                      min="1"
-                      step="1"
-                      value={customDays}
-                      onChange={e => setCustomDays(e.target.value)}
-                      className="w-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                      placeholder="14"
-                    />
-                    <span className="text-sm text-gray-500">days</span>
-                  </div>
-                  {parseInt(customDays, 10) > 0 && (
-                    <p className="mt-1.5 text-xs text-indigo-600 font-medium">
-                      Resets every {customDays} day{parseInt(customDays, 10) !== 1 ? 's' : ''}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+          {budgetType === 'recurring' && <BudgetScheduleFields scheduleKind={scheduleKind} setScheduleKind={setScheduleKind} predefined={predefined} setPredefined={setPredefined} customDays={customDays} setCustomDays={setCustomDays} />}
 
           {/* Dates */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="budget-start" className={LABEL_CLS}>
-                {budgetType === 'recurring' ? 'First period starts' : 'Start date'}
-              </label>
-              <Input variant="unstyled"
-                id="budget-start"
-                type="date"
-                value={startDate}
-                onChange={e => setStartDate(e.target.value)}
-                className={INPUT_CLS}
-              />
-            </div>
-            {budgetType === 'adhoc' && (
-              <div>
-                <label htmlFor="budget-end" className={LABEL_CLS}>End date</label>
-                <Input variant="unstyled"
-                  id="budget-end"
-                  type="date"
-                  value={endDate}
-                  onChange={e => setEndDate(e.target.value)}
-                  className={INPUT_CLS}
-                />
-              </div>
-            )}
-          </div>
+          <BudgetDateFields startDate={startDate} endDate={endDate} onStartChange={setStartDate} onEndChange={setEndDate} startLabel={budgetType === 'recurring' ? 'First period starts' : 'Start date'} showEnd={budgetType === 'adhoc'} />
 
 
           {createError && <p role="alert" className="text-sm text-red-600">{createError}</p>}

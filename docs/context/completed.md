@@ -24,6 +24,12 @@
 - Aligned the shared test render utility with the running app's toast and period providers. Full suite improved from 309/221 to 435/95; 128 previously failing test names resolved, two assertions affected solely by the added toast viewport were then corrected and both targeted suites pass (13 tests). Existing test gaps remain recorded for the full Classic gate.
 - Build and targeted lint pass. 24 desktop/mobile screenshots matched the baseline above intensity 8 after recapturing the initial accounts loading frame.
 
+## UI overhaul — A4 financial feature consolidation
+
+- Shared goal/subscription create and edit forms while preserving the inline versus full-page optional fields, IDs, actions and API payloads. Extracted budget core/date/recurrence fields, budget transaction mapping/list, contribution form/list, transaction filters/descriptions/actions and picker, shared split card/status, period predicate, share balances, settlement confirmation and separate detail/drawer share renderers. Moved EarmarkCard/editor into the feature directory; original active/paused styling remains distinct. PeriodPicker uses its original DayPicker and five-mode behavior in the shared selection folder.
+- Fixed missing `expense_date`/`expense_dates` in mock split fixtures and added an empty default earmark mock list, enabling the formerly broken mock views without changing real API behavior.
+- Build passes; changed feature/UI lint has zero errors and three existing hook warnings. Full suite 442 passed/88 failed with zero new failure identities versus A3's full run. Mock goal, subscription and custom recurring budget creation, transaction filters, quarter selection, split list and earmark empty state all passed. Financial route screenshots match prior comparable screens within 0.167% excluding the intentional mock fixture correction.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

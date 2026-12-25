@@ -1,8 +1,6 @@
+import { SubscriptionForm } from '../features/subscriptions/SubscriptionForm'
 import { CollectionPage } from '../ui/templates/CollectionPage'
 import { CollectionHeader } from '../ui/templates/CollectionHeader'
-import { FormField } from '../ui/molecules/FormField'
-import { Input } from '../ui/atoms/Input'
-import { Select } from '../ui/atoms/Select'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
@@ -12,153 +10,13 @@ import {
   useCreateSubscription,
   useDeleteSubscription,
   type Subscription,
-  type SubscriptionCreate,
-  type SubscriptionStatus,
 } from '../api/subscriptions'
-import { useAccounts } from '../api/accounts'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { useToast } from '../lib/toast'
+import { SubscriptionStatusBadge } from '../features/subscriptions/SubscriptionStatusBadge'
 
-const STATUS_STYLES: Record<SubscriptionStatus, string> = {
-  upcoming: 'bg-green-100 text-green-800',
-  due_soon: 'bg-amber-100 text-amber-800',
-  overdue: 'bg-red-100 text-red-800',
-}
 
-function StatusBadge({ status }: { status: SubscriptionStatus | null }) {
-  if (!status) return null
-  return (
-    <span
-      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[status]}`}
-      aria-label={`status: ${status}`}
-    >
-      {status.replace('_', ' ')}
-    </span>
-  )
-}
-
-function SubscriptionForm({
-  onSubmit,
-  onCancel,
-  isLoading,
-}: {
-  onSubmit: (data: SubscriptionCreate) => void
-  onCancel: () => void
-  isLoading: boolean
-}) {
-  const { data: accounts = [] } = useAccounts()
-  const [name, setName] = useState('')
-  const [amount, setAmount] = useState('')
-  const [currency, setCurrency] = useState('INR')
-  const [billingCycle, setBillingCycle] = useState<SubscriptionCreate['billing_cycle']>('monthly')
-  const [billingDay, setBillingDay] = useState('1')
-  const [accountId, setAccountId] = useState('')
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!accountId) return
-    onSubmit({
-      name,
-      amount,
-      currency,
-      billing_cycle: billingCycle,
-      billing_day: parseInt(billingDay, 10),
-      account_id: accountId,
-    })
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="Name" htmlFor="sub-name">
-        <Input variant="unstyled"
-          id="sub-name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-        />
-      </FormField>
-      <div className="grid grid-cols-2 gap-3">
-        <FormField label="Amount" htmlFor="sub-amount">
-          <Input variant="unstyled"
-            id="sub-amount"
-            type="number"
-            step="0.01"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            required
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-        <FormField label="Currency" htmlFor="sub-currency">
-          <Input variant="unstyled"
-            id="sub-currency"
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-            required
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <FormField label="Billing cycle" htmlFor="sub-cycle">
-          <Select variant="unstyled"
-            id="sub-cycle"
-            value={billingCycle}
-            onChange={(e) => setBillingCycle(e.target.value as SubscriptionCreate['billing_cycle'])}
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          >
-            {(['daily', 'weekly', 'monthly', 'quarterly', 'yearly'] as const).map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </Select>
-        </FormField>
-        <FormField label="Billing day" htmlFor="sub-day">
-          <Input variant="unstyled"
-            id="sub-day"
-            type="number"
-            min="0"
-            value={billingDay}
-            onChange={(e) => setBillingDay(e.target.value)}
-            required
-            className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-          />
-        </FormField>
-      </div>
-      <FormField label="Account" htmlFor="sub-account">
-        <Select variant="unstyled"
-          id="sub-account"
-          value={accountId}
-          onChange={(e) => setAccountId(e.target.value)}
-          required
-          className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-sm"
-        >
-          <option value="">Select account…</option>
-          {accounts.map((a) => (
-            <option key={a.id} value={a.id}>{a.name}</option>
-          ))}
-        </Select>
-      </FormField>
-      <div className="flex justify-end gap-2 pt-2">
-        <Button variant="unstyled"
-          type="button"
-          onClick={onCancel}
-          className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
-        >
-          Cancel
-        </Button>
-        <Button variant="unstyled"
-          type="submit"
-          disabled={isLoading}
-          className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
-        >
-          Add
-        </Button>
-      </div>
-    </form>
-  )
-}
 
 export default function Subscriptions() {
   const { data: subscriptions, isLoading } = useGetSubscriptions()
@@ -194,13 +52,15 @@ export default function Subscriptions() {
           <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
             <h2 className="text-lg font-semibold mb-4">New subscription</h2>
             <SubscriptionForm
+              variant="inline"
+              submitLabel="Add"
               onSubmit={(data) => {
                 createMutation.mutate(data, {
                   onSuccess: () => { setShowForm(false); toast('Subscription created.') },
                   onError: () => toast('Failed to create subscription. Please try again.', 'error'),
                 })
               }}
-              onCancel={() => setShowForm(false)}
+              cancel={<Button variant="unstyled" type="button" onClick={() => setShowForm(false)} className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100">Cancel</Button>}
               isLoading={createMutation.isPending}
             />
           </div>
@@ -220,7 +80,7 @@ export default function Subscriptions() {
                     <Link to={`/subscriptions/${sub.id}` as any} className="font-medium text-indigo-700 hover:underline">
                       {sub.name}
                     </Link>
-                    <StatusBadge status={sub.status} />
+                    <SubscriptionStatusBadge status={sub.status} />
                   </div>
                   <p className="mt-1 text-sm text-gray-600">
                     {sub.currency} {sub.amount} · {sub.billing_cycle}
