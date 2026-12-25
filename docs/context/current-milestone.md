@@ -1,3 +1,9 @@
+# UI Overhaul — Classic refactor
+
+- Working plan: `docs/plans/ui-overhaul.md`; baseline: `docs/plans/classic-ui-baseline.md`.
+- A0 baseline established for build, lint, unit tests, mobile tests and representative mock screenshots. Remaining real-API/detail and state coverage is tracked for the Classic gate.
+- Next: A1 Classic foundations and basic atoms, preserving existing rendering and interaction. No Whimsy integration until Classic approval.
+
 # Explicit Deploy & Branch Preview Sprint (2026-12-24)
 
 - Isolated, disposable real-API previews with seeded data, per-branch ports and scoped cleanup — DONE

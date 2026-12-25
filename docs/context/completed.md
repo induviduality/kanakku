@@ -1,3 +1,7 @@
+# UI overhaul — A0 Classic baseline
+
+- Recorded starting commit, existing build/test/lint outcomes and representative desktop/mobile mock screenshots before any refactor (`docs/plans/classic-ui-baseline.md`). Build passes; existing unit suite has 222 failures and mobile tests have one pre-existing 36px target-height failure. Full real-API and detail fixtures are pending for the Classic approval gate.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.
