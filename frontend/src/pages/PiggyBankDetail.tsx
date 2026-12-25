@@ -1,3 +1,6 @@
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
+import { Button } from '../ui/atoms/Button'
 import { useState, useEffect } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useParams, Link, useNavigate } from '@tanstack/react-router'
@@ -88,7 +91,7 @@ function AddContributionForm({
       <h3 className="font-medium text-gray-800">Add contribution</h3>
       <div>
         <label htmlFor="txn-id" className="block text-xs text-gray-600">Transaction ID</label>
-        <input
+        <Input variant="unstyled"
           id="txn-id"
           value={txnId}
           onChange={(e) => setTxnId(e.target.value)}
@@ -100,7 +103,7 @@ function AddContributionForm({
       <div className="grid grid-cols-3 gap-2">
         <div>
           <label htmlFor="contrib-type" className="block text-xs text-gray-600">Type</label>
-          <select
+          <Select variant="unstyled"
             id="contrib-type"
             value={type}
             onChange={(e) => setType(e.target.value as ContributionType)}
@@ -108,11 +111,11 @@ function AddContributionForm({
           >
             <option value="expense">expense</option>
             <option value="transfer">transfer</option>
-          </select>
+          </Select>
         </div>
         <div>
           <label htmlFor="contrib-amount" className="block text-xs text-gray-600">Amount</label>
-          <input
+          <Input variant="unstyled"
             id="contrib-amount"
             type="number"
             step="0.01"
@@ -124,7 +127,7 @@ function AddContributionForm({
         </div>
         <div>
           <label htmlFor="contrib-date" className="block text-xs text-gray-600">Date</label>
-          <input
+          <Input variant="unstyled"
             id="contrib-date"
             type="date"
             value={date}
@@ -135,20 +138,20 @@ function AddContributionForm({
         </div>
       </div>
       <div className="flex gap-2 justify-end">
-        <button
+        <Button variant="unstyled"
           type="button"
           onClick={onDone}
           className="rounded px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-200"
         >
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button variant="unstyled"
           type="submit"
           disabled={addMutation.isPending}
           className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
         >
           Add
-        </button>
+        </Button>
       </div>
     </form>
   )
@@ -223,25 +226,25 @@ export default function PiggyBankDetail() {
           >
             <Pencil className="w-4 h-4" />
           </Link>
-          <button
+          <Button variant="unstyled"
             onClick={() => setDeleteOpen(true)}
             className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
             title="Delete"
           >
             <Trash2 className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       </div>
 
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-lg font-semibold text-gray-800">Contributions</h2>
         {!showForm && (
-          <button
+          <Button variant="unstyled"
             onClick={() => setShowForm(true)}
             className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white hover:bg-indigo-700"
           >
             Add contribution
-          </button>
+          </Button>
         )}
       </div>
 
@@ -264,13 +267,13 @@ export default function PiggyBankDetail() {
                 <span className="ml-2 text-xs text-gray-500 capitalize">{c.contribution_type}</span>
                 <span className="ml-2 text-xs text-gray-400">{c.date}</span>
               </div>
-              <button
+              <Button variant="unstyled"
                 onClick={() => setRemoveTarget(c.id)}
                 className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                 title="Remove"
               >
                 <Trash2 className="w-4 h-4" />
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

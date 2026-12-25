@@ -1,3 +1,5 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
 import { useMemo, useState } from 'react'
 import { useQueries, useQueryClient } from '@tanstack/react-query'
 import { Plus, X } from 'lucide-react'
@@ -308,14 +310,14 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
               {sign}₹{inr(n(txn.amount))}
             </span>
           )}
-          <button
+          <Button variant="unstyled"
             type="button"
             onClick={onRemove}
             className="rounded p-1 text-fg-muted hover:text-negative-dim"
             aria-label={sign === '+' ? 'Unlink payment' : 'Remove expense'}
           >
             <X className="h-3.5 w-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
     )
@@ -339,27 +341,27 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
         )}
 
         {!pickerOpen && (
-          <button
+          <Button variant="unstyled"
             type="button"
             onClick={() => setPickerOpen(true)}
             className={`inline-flex items-center gap-1 text-xs text-accent hover:underline ${selectedExpenseIds.length > 0 ? 'mt-2' : ''}`}
           >
             <Plus className="h-3.5 w-3.5" />
             Add expense
-          </button>
+          </Button>
         )}
 
         {pickerOpen && (
           <div className="mt-2 space-y-2">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-fg-muted">Select expenses</p>
-              <button
+              <Button variant="unstyled"
                 type="button"
                 onClick={() => setPickerOpen(false)}
                 className="text-xs text-fg-muted hover:underline"
               >
                 Done
-              </button>
+              </Button>
             </div>
             <TransactionPicker
               type="expense"
@@ -380,7 +382,7 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-fg-muted">Your share</p>
               <label className="flex cursor-pointer items-center gap-1.5 text-xs text-fg-muted">
-                <input
+                <Input variant="unstyled"
                   type="checkbox"
                   checked={excludeMe}
                   onChange={e => setExcludeMe(e.target.checked)}
@@ -392,7 +394,7 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
             {!excludeMe && (
               <div className="flex items-end gap-2">
                 <div className="flex-1">
-                  <input
+                  <Input
                     type="number"
                     step="0.01"
                     min="0"
@@ -400,12 +402,11 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
                     onChange={e => setMyShare(e.target.value)}
                     placeholder="0.00"
                     aria-label="Your share amount"
-                    className="kk-input"
                   />
                 </div>
-                <button type="button" onClick={myShareRemainder} className="kk-btn-ghost shrink-0 text-xs">
+                <Button variant="ghost" type="button" onClick={myShareRemainder} className="shrink-0 text-xs">
                   Use remainder
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -424,21 +425,21 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
                     onInlineCreate={handleInlineCreatePayee}
                   />
                 </div>
-                <button
+                <Button variant="unstyled"
                   type="button"
                   onClick={() => removeShare(p.key)}
                   className="rounded p-1.5 text-fg-muted hover:bg-surface-3 hover:text-negative-dim shrink-0"
                   aria-label="Remove payee"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </Button>
               </div>
 
               {/* Amount */}
               <div className="flex items-end gap-2">
                 <div className="flex-1">
                   <label className="mb-1 block text-xs text-fg-muted">Amount owed</label>
-                  <input
+                  <Input
                     type="number"
                     step="0.01"
                     min="0"
@@ -446,18 +447,17 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
                     onChange={e => updateShare(p.key, { amount: e.target.value, touched: true })}
                     placeholder="0.00"
                     aria-label="Amount owed"
-                    className="kk-input"
                   />
                 </div>
-                <button type="button" onClick={() => payeeRemainder(p.key)} className="kk-btn-ghost shrink-0 text-xs">
+                <Button variant="ghost" type="button" onClick={() => payeeRemainder(p.key)} className="shrink-0 text-xs">
                   Use remainder
-                </button>
+                </Button>
               </div>
 
               {/* Forgiven amount */}
               <div>
                 <label className="mb-1 block text-xs text-fg-muted">Forgiven amount</label>
-                <input
+                <Input
                   type="number"
                   step="0.01"
                   min="0"
@@ -465,7 +465,6 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
                   onChange={e => updateShare(p.key, { forgivenAmount: e.target.value, touched: true })}
                   placeholder="0.00"
                   aria-label="Forgiven amount"
-                  className="kk-input"
                 />
               </div>
 
@@ -486,13 +485,13 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-medium text-fg-muted">Link a payment they made back to you</p>
-                    <button
+                    <Button variant="unstyled"
                       type="button"
                       onClick={() => updateShare(p.key, { linkOpen: false })}
                       className="text-xs text-fg-muted hover:underline"
                     >
                       Done
-                    </button>
+                    </Button>
                   </div>
                   <TransactionPicker
                     type="income"
@@ -506,14 +505,14 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
                   />
                 </div>
               ) : (
-                <button
+                <Button variant="unstyled"
                   type="button"
                   onClick={() => updateShare(p.key, { linkOpen: true })}
                   className="text-xs text-positive-dim hover:underline"
                   aria-label="+ Link payments"
                 >
                   + Link payments
-                </button>
+                </Button>
               )}
 
               {payeeError[p.key] && p.touched && (
@@ -523,13 +522,13 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
           ))}
         </div>
 
-        <button
+        <Button variant="unstyled"
           type="button"
           onClick={() => setShares(prev => [...prev, newPayeeShare()])}
           className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline"
         >
           <Plus className="h-4 w-4" /> Add payee
-        </button>
+        </Button>
       </DrawerSection>
 
       {/* 3 — Balance indicator (only shown once an expense is selected) */}
@@ -567,29 +566,28 @@ export function SplitForm({ initialSplit, onClose, onSuccess }: Props) {
 
       {/* 4 — Notes */}
       <DrawerSection label="Notes">
-        <input
+        <Input
           type="text"
           value={notes}
           onChange={e => setNotes(e.target.value)}
           placeholder="e.g. Goa trip dinner, May 28"
           aria-label="Notes"
-          className="kk-input"
         />
       </DrawerSection>
 
       {/* 5 — CTA */}
       <div className="flex gap-3 pt-2">
-        <button type="button" onClick={onClose} className="kk-btn-ghost flex-1 justify-center">
+        <Button variant="ghost" type="button" onClick={onClose} className="flex-1 justify-center">
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button variant="unstyled"
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit}
           className="flex-1 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/90 disabled:opacity-50"
         >
           {initialSplit ? (updateSplit.isPending ? 'Saving…' : 'Save Changes') : (createSplit.isPending ? 'Creating…' : 'Create Split')}
-        </button>
+        </Button>
       </div>
     </div>
   )

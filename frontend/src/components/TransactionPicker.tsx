@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useState, useMemo, useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTransactions, type Transaction } from '../api/transactions'
@@ -152,12 +154,12 @@ export function TransactionPicker({
   return (
     <div className={`rounded-lg border border-border bg-surface overflow-hidden ${className}`}>
       <div className="px-2 pt-2 pb-1">
-        <input
+        <Input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
-          className="kk-input text-sm w-full"
+          className="text-sm w-full"
         />
       </div>
 
@@ -191,13 +193,13 @@ export function TransactionPicker({
         {showSearchAllButton && (
           <div className="px-3 py-3 text-center space-y-1">
             <p className="text-xs text-fg-muted">No results in the last year.</p>
-            <button
+            <Button variant="unstyled"
               type="button"
               onClick={() => setTier('all')}
               className="text-xs text-accent hover:underline"
             >
               Search all transactions
-            </button>
+            </Button>
           </div>
         )}
 

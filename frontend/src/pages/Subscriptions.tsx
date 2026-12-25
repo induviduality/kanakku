@@ -1,3 +1,6 @@
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
@@ -68,7 +71,7 @@ function SubscriptionForm({
         <label htmlFor="sub-name" className="block text-sm font-medium text-gray-700">
           Name
         </label>
-        <input
+        <Input variant="unstyled"
           id="sub-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -81,7 +84,7 @@ function SubscriptionForm({
           <label htmlFor="sub-amount" className="block text-sm font-medium text-gray-700">
             Amount
           </label>
-          <input
+          <Input variant="unstyled"
             id="sub-amount"
             type="number"
             step="0.01"
@@ -95,7 +98,7 @@ function SubscriptionForm({
           <label htmlFor="sub-currency" className="block text-sm font-medium text-gray-700">
             Currency
           </label>
-          <input
+          <Input variant="unstyled"
             id="sub-currency"
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
@@ -109,7 +112,7 @@ function SubscriptionForm({
           <label htmlFor="sub-cycle" className="block text-sm font-medium text-gray-700">
             Billing cycle
           </label>
-          <select
+          <Select variant="unstyled"
             id="sub-cycle"
             value={billingCycle}
             onChange={(e) => setBillingCycle(e.target.value as SubscriptionCreate['billing_cycle'])}
@@ -118,13 +121,13 @@ function SubscriptionForm({
             {(['daily', 'weekly', 'monthly', 'quarterly', 'yearly'] as const).map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label htmlFor="sub-day" className="block text-sm font-medium text-gray-700">
             Billing day
           </label>
-          <input
+          <Input variant="unstyled"
             id="sub-day"
             type="number"
             min="0"
@@ -139,7 +142,7 @@ function SubscriptionForm({
         <label htmlFor="sub-account" className="block text-sm font-medium text-gray-700">
           Account
         </label>
-        <select
+        <Select variant="unstyled"
           id="sub-account"
           value={accountId}
           onChange={(e) => setAccountId(e.target.value)}
@@ -150,23 +153,23 @@ function SubscriptionForm({
           {accounts.map((a) => (
             <option key={a.id} value={a.id}>{a.name}</option>
           ))}
-        </select>
+        </Select>
       </div>
       <div className="flex justify-end gap-2 pt-2">
-        <button
+        <Button variant="unstyled"
           type="button"
           onClick={onCancel}
           className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
         >
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button variant="unstyled"
           type="submit"
           disabled={isLoading}
           className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
         >
           Add
-        </button>
+        </Button>
       </div>
     </form>
   )
@@ -186,12 +189,12 @@ export default function Subscriptions() {
     <div className="p-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Subscriptions</h1>
-        <button
+        <Button variant="unstyled"
           onClick={() => setShowForm(true)}
           className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
         >
           Add subscription
-        </button>
+        </Button>
       </div>
 
       {showForm && (
@@ -241,13 +244,13 @@ export default function Subscriptions() {
                   >
                     <Pencil className="w-4 h-4" />
                   </Link>
-                  <button
+                  <Button variant="unstyled"
                     onClick={() => setDeleteTarget(sub)}
                     className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </li>

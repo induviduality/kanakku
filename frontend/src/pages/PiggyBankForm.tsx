@@ -1,3 +1,6 @@
+import { Input } from '../ui/atoms/Input'
+import { Textarea } from '../ui/atoms/Textarea'
+import { Button } from '../ui/atoms/Button'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from '@tanstack/react-router'
 import {
@@ -79,7 +82,7 @@ export default function PiggyBankFormPage() {
           <label htmlFor="name" className="block text-sm font-medium text-gray-700">
             Name
           </label>
-          <input
+          <Input variant="unstyled"
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -92,7 +95,7 @@ export default function PiggyBankFormPage() {
             <label htmlFor="target-amount" className="block text-sm font-medium text-gray-700">
               Target amount
             </label>
-            <input
+            <Input variant="unstyled"
               id="target-amount"
               type="number"
               step="0.01"
@@ -106,7 +109,7 @@ export default function PiggyBankFormPage() {
             <label htmlFor="currency" className="block text-sm font-medium text-gray-700">
               Currency
             </label>
-            <input
+            <Input variant="unstyled"
               id="currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
@@ -120,7 +123,7 @@ export default function PiggyBankFormPage() {
             <label htmlFor="date-started" className="block text-sm font-medium text-gray-700">
               Date started (optional)
             </label>
-            <input
+            <Input variant="unstyled"
               id="date-started"
               type="date"
               value={dateStarted}
@@ -132,7 +135,7 @@ export default function PiggyBankFormPage() {
             <label htmlFor="target-date" className="block text-sm font-medium text-gray-700">
               Target date (optional)
             </label>
-            <input
+            <Input variant="unstyled"
               id="target-date"
               type="date"
               value={targetDate}
@@ -145,7 +148,7 @@ export default function PiggyBankFormPage() {
           <label htmlFor="notes" className="block text-sm font-medium text-gray-700">
             Notes (optional)
           </label>
-          <textarea
+          <Textarea variant="unstyled"
             id="notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -160,13 +163,13 @@ export default function PiggyBankFormPage() {
           >
             Cancel
           </Link>
-          <button
+          <Button variant="unstyled"
             type="submit"
             disabled={isLoading}
             className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             {isEdit ? 'Save' : 'Create'}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

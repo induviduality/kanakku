@@ -1,3 +1,4 @@
+import { Button } from '../../ui/atoms/Button'
 import { useState, useEffect } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Drawer, DrawerSection, DrawerRow } from '../Drawer'
@@ -120,13 +121,13 @@ export function PiggyBankDrawer({ piggyId, onClose }: Props) {
                       <span className="ml-2 text-xs text-fg-muted capitalize">{c.contribution_type}</span>
                       <p className="text-xs text-fg-faint mt-0.5">{c.date}</p>
                     </div>
-                    <button
+                    <Button variant="unstyled"
                       onClick={() => setRemoveTarget(c.id)}
                       className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                       title="Remove contribution"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
@@ -135,12 +136,12 @@ export function PiggyBankDrawer({ piggyId, onClose }: Props) {
 
           {/* Danger zone */}
           <div className="pt-2 border-t border-border">
-            <button
+            <Button variant="unstyled"
               onClick={() => setDeleteOpen(true)}
               className="flex items-center gap-1.5 text-xs text-negative-dim hover:underline"
             >
               <Trash2 className="w-3.5 h-3.5" /> Delete piggy bank
-            </button>
+            </Button>
           </div>
         </div>
       ) : (

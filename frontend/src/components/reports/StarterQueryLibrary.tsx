@@ -1,3 +1,4 @@
+import { Button } from '../../ui/atoms/Button'
 interface StarterQueryLibraryProps {
   onSelect: (sql: string) => void
 }
@@ -93,12 +94,12 @@ export default function StarterQueryLibrary({ onSelect }: StarterQueryLibraryPro
       <ul className="space-y-1">
         {STARTER_QUERIES.map((q) => (
           <li key={q.label}>
-            <button
+            <Button variant="unstyled"
               className="w-full text-left px-3 py-2 text-sm rounded-lg hover:bg-indigo-50 hover:text-indigo-700 text-gray-700 transition-colors"
               onClick={() => onSelect(q.sql)}
             >
               {q.label}
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

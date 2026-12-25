@@ -1,3 +1,4 @@
+import { Button } from '../../ui/atoms/Button'
 import { Drawer, DrawerSection, DrawerRow } from '../Drawer'
 import { usePaymentMethods, usePatchAccount, type Account } from '../../api/accounts'
 import { useGetEarmarks } from '../../api/earmarks'
@@ -97,13 +98,13 @@ export function AccountDrawer({ account, onClose }: Props) {
               <DrawerRow
               label="Status"
               value={
-                <button
+                <Button variant="unstyled"
                   onClick={toggleActive}
                   disabled={patch.isPending}
                   className={`kk-chip cursor-pointer transition-opacity disabled:opacity-50 ${account.is_active ? 'kk-chip-positive' : 'kk-chip-warning'}`}
                 >
                   {account.is_active ? 'Active' : 'Inactive'}
-                </button>
+                </Button>
               }
             />
               <DrawerRow

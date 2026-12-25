@@ -1,3 +1,5 @@
+import { Button } from '../../ui/atoms/Button'
+import { Select } from '../../ui/atoms/Select'
 import * as Popover from '@radix-ui/react-popover'
 import { DayPicker } from 'react-day-picker'
 import { useState } from 'react'
@@ -29,17 +31,17 @@ function toMonday(d: Date): Date {
 function YearNav({ year, onPrev, onNext }: { year: number; onPrev: () => void; onNext: () => void }) {
   return (
     <div className="flex items-center justify-between mb-3">
-      <button onClick={onPrev} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
+      <Button variant="unstyled" onClick={onPrev} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
-      </button>
+      </Button>
       <span className="text-sm font-semibold text-fg">{year}</span>
-      <button onClick={onNext} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
+      <Button variant="unstyled" onClick={onNext} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
         </svg>
-      </button>
+      </Button>
     </div>
   )
 }
@@ -75,17 +77,17 @@ function WeekPicker({ current, onSelect }: { current: PeriodSelection; onSelect:
   return (
     <div className="w-64">
       <div className="flex items-center justify-between mb-2">
-        <button onClick={prevMonth} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
+        <Button variant="unstyled" onClick={prevMonth} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
-        </button>
+        </Button>
         <span className="text-sm font-semibold text-fg">{MONTHS[viewMonth]} {viewYear}</span>
-        <button onClick={nextMonth} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
+        <Button variant="unstyled" onClick={nextMonth} className="p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-        </button>
+        </Button>
       </div>
       <div className="grid grid-cols-7 mb-1">
         {['M','T','W','T','F','S','S'].map((d, i) => (
@@ -96,7 +98,7 @@ function WeekPicker({ current, onSelect }: { current: PeriodSelection; onSelect:
         const monday = toMonday(week[0])
         const sel = monday.toDateString() === selectedMonday.toDateString()
         return (
-          <button
+          <Button variant="unstyled"
             key={wi}
             onClick={() => onSelect({ mode: 'week', weekOf: monday })}
             className={`w-full grid grid-cols-7 rounded-md mb-0.5 transition-colors ${
@@ -110,7 +112,7 @@ function WeekPicker({ current, onSelect }: { current: PeriodSelection; onSelect:
                 {day.getDate()}
               </div>
             ))}
-          </button>
+          </Button>
         )
       })}
     </div>
@@ -132,12 +134,12 @@ function MonthPicker({ current, onSelect }: { current: PeriodSelection; onSelect
         {MONTHS.map((m, i) => {
           const isSel = year === selYear && i + 1 === selMonth
           return (
-            <button key={m} onClick={() => onSelect({ mode: 'month', year, month: i + 1 })}
+            <Button variant="unstyled" key={m} onClick={() => onSelect({ mode: 'month', year, month: i + 1 })}
               className={`py-2 rounded-lg text-xs font-medium transition-colors ${
                 isSel ? 'bg-accent text-white' : 'text-fg hover:bg-surface-2'
               }`}>
               {m}
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -167,13 +169,13 @@ function QuarterPicker({ current, onSelect }: { current: PeriodSelection; onSele
         {QUARTERS.map(({ q, label, sub }) => {
           const isSel = year === selYear && q === selQ
           return (
-            <button key={q} onClick={() => onSelect({ mode: 'quarter', year, quarter: q })}
+            <Button variant="unstyled" key={q} onClick={() => onSelect({ mode: 'quarter', year, quarter: q })}
               className={`flex flex-col items-center py-3 rounded-lg transition-colors ${
                 isSel ? 'bg-accent text-white' : 'text-fg hover:bg-surface-2'
               }`}>
               <span className="text-sm font-bold">{label}</span>
               <span className={`text-xs mt-0.5 ${isSel ? 'text-white/70' : 'text-fg-faint'}`}>{sub}</span>
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -199,12 +201,12 @@ function YearPicker({ current, onSelect }: { current: PeriodSelection; onSelect:
       />
       <div className="grid grid-cols-3 gap-1.5">
         {years.map((y) => (
-          <button key={y} onClick={() => onSelect({ mode: 'year', year: y })}
+          <Button variant="unstyled" key={y} onClick={() => onSelect({ mode: 'year', year: y })}
             className={`py-2 rounded-lg text-xs font-medium transition-colors ${
               y === selYear ? 'bg-accent text-white' : 'text-fg hover:bg-surface-2'
             }`}>
             {y}
-          </button>
+          </Button>
         ))}
       </div>
     </div>
@@ -289,7 +291,7 @@ export default function PeriodPicker({ selection, shortLabel, onChange }: Period
   return (
     <Popover.Root open={open} onOpenChange={(o) => { setOpen(o); if (o) setDraftMode(selection.mode) }}>
       <Popover.Trigger asChild>
-        <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface-1 text-sm text-fg hover:bg-surface-2 transition-colors">
+        <Button variant="unstyled" className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface-1 text-sm text-fg hover:bg-surface-2 transition-colors">
           <svg className="w-3.5 h-3.5 text-fg-faint shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
@@ -297,7 +299,7 @@ export default function PeriodPicker({ selection, shortLabel, onChange }: Period
           <svg className="w-3 h-3 text-fg-faint" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
-        </button>
+        </Button>
       </Popover.Trigger>
 
       <Popover.Portal>
@@ -308,15 +310,15 @@ export default function PeriodPicker({ selection, shortLabel, onChange }: Period
         >
           {/* Mode dropdown */}
           <div className="mb-4">
-            <select
+            <Select
               value={draftMode}
               onChange={(e) => setDraftMode(e.target.value as PeriodMode)}
-              className="w-full kk-input text-sm py-1.5"
+              className="w-full text-sm py-1.5"
             >
               {MODE_OPTIONS.map(({ value, label }) => (
                 <option key={value} value={value}>{label}</option>
               ))}
-            </select>
+            </Select>
           </div>
 
           {/* Period-specific picker */}

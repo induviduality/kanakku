@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useRef, useState } from 'react'
 import { useImportArchive } from '../api/portability'
 
@@ -37,7 +39,7 @@ export default function SettingsDataImport() {
         <label className="block text-sm font-medium text-gray-700">
           Select archive file (.tar.gz)
         </label>
-        <input
+        <Input variant="unstyled"
           ref={fileRef}
           type="file"
           accept=".tar.gz,.gz"
@@ -50,14 +52,14 @@ export default function SettingsDataImport() {
           <p className="text-xs text-gray-500">Selected: {selectedFile.name}</p>
         )}
 
-        <button
+        <Button variant="unstyled"
           onClick={handleImport}
           disabled={!selectedFile || importMutation.isPending}
           className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50"
           aria-label="Start import"
         >
           {importMutation.isPending ? 'Importing…' : 'Import Archive'}
-        </button>
+        </Button>
       </div>
 
       {importMutation.error && (

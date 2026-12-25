@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState, useEffect, useRef } from 'react'
 import { useParams } from '@tanstack/react-router'
 import GridLayout from 'react-grid-layout'
@@ -39,20 +40,20 @@ function WidgetCard({
       <div className="flex items-center justify-between px-3 py-2 border-b border-gray-100">
         <span className="text-sm font-medium text-gray-800 truncate">{widget.title}</span>
         <div className="flex gap-1 ml-2">
-          <button
+          <Button variant="unstyled"
             onClick={onEdit}
             className="text-xs text-gray-400 hover:text-indigo-600 px-1"
             aria-label={`Edit widget ${widget.title}`}
           >
             ✎
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled"
             onClick={onDelete}
             className="text-xs text-gray-400 hover:text-red-500 px-1"
             aria-label={`Delete widget ${widget.title}`}
           >
             ✕
-          </button>
+          </Button>
         </div>
       </div>
       <div className="flex-1 p-2">
@@ -150,13 +151,13 @@ export default function ReportDashboard() {
             <p className="text-sm text-gray-500">{dashboard.description}</p>
           )}
         </div>
-        <button
+        <Button variant="unstyled"
           onClick={() => { setEditingWidget(null); setShowCreate(true) }}
           className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
           aria-label="Add widget"
         >
           + Add Widget
-        </button>
+        </Button>
       </div>
 
       {isLoading && (

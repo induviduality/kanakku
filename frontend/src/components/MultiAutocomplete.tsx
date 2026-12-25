@@ -1,3 +1,5 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
 import { useEffect, useRef, useState } from 'react'
 import type { AutocompleteOption } from './Autocomplete'
 
@@ -85,7 +87,7 @@ export default function MultiAutocomplete({
             className="inline-flex items-center gap-1 rounded-full bg-accent-dim px-2 py-0.5 text-xs font-medium text-white"
           >
             {opt.label}
-            <button
+            <Button variant="unstyled"
               type="button"
               disabled={disabled}
               onClick={(e) => { e.stopPropagation(); remove(opt.id) }}
@@ -93,10 +95,10 @@ export default function MultiAutocomplete({
               aria-label={`Remove ${opt.label}`}
             >
               ×
-            </button>
+            </Button>
           </span>
         ))}
-        <input
+        <Input variant="unstyled"
           ref={inputRef}
           id={id}
           type="text"

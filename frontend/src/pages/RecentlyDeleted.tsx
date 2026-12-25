@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import * as Tabs from '@radix-ui/react-tabs'
 import {
@@ -20,13 +21,13 @@ function ItemRow({ item, onRestore }: { item: DeletedItem; onRestore: () => void
         <p className="font-medium text-sm text-gray-900 truncate">{item.label}</p>
         <p className="text-xs text-gray-500 mt-0.5">Deleted {formatDate(item.deleted_at)}</p>
       </div>
-      <button
+      <Button variant="unstyled"
         type="button"
         onClick={onRestore}
         className="ml-3 shrink-0 text-xs font-medium text-violet-700 hover:text-violet-900 min-h-[44px] min-w-[44px] px-3"
       >
         Restore
-      </button>
+      </Button>
     </div>
   )
 }

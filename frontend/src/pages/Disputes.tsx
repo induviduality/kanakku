@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { usePotentialDuplicates, type PotentialDuplicateGroup, type DuplicateTxnSummary } from '../api/disputes'
@@ -73,16 +74,16 @@ function DisputeResolveModal({
         </div>
 
         <div className="px-5 py-3 border-t border-border/50 flex items-center justify-between">
-          <button
+          <Button variant="unstyled"
             onClick={onClose}
             disabled={busy}
             className="text-xs text-fg-faint hover:text-fg transition-colors disabled:opacity-50"
           >
             Keep both (not a duplicate)
-          </button>
-          <button onClick={onClose} disabled={busy} className="kk-btn-ghost text-sm">
+          </Button>
+          <Button variant="ghost" onClick={onClose} disabled={busy} className="text-sm">
             Cancel
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -111,7 +112,7 @@ function DisputeResolveModal({
 
 function TxnKeepCard({ txn, busy, onKeep }: { txn: DuplicateTxnSummary; busy: boolean; onKeep: () => void }) {
   return (
-    <button
+    <Button variant="unstyled"
       onClick={onKeep}
       disabled={busy}
       className="w-full text-left rounded-lg border border-border/50 px-4 py-3 text-sm hover:bg-surface-2 hover:border-accent/40 transition-colors disabled:opacity-50 group"
@@ -138,7 +139,7 @@ function TxnKeepCard({ txn, busy, onKeep }: { txn: DuplicateTxnSummary; busy: bo
       <p className="text-[10px] text-accent mt-2 opacity-0 group-hover:opacity-100 transition-opacity font-medium">
         Keep this one →
       </p>
-    </button>
+    </Button>
   )
 }
 
@@ -154,12 +155,12 @@ function GroupCard({ group, onResolve }: { group: PotentialDuplicateGroup; onRes
             ₹{Number(group.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
           </p>
         </div>
-        <button
+        <Button variant="unstyled"
           onClick={onResolve}
           className="text-xs font-medium text-warning-dim border border-warning/30 bg-warning/5 hover:bg-warning/10 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
         >
           Resolve
-        </button>
+        </Button>
       </div>
       <div className="space-y-1.5">
         {group.transactions.map((txn) => (

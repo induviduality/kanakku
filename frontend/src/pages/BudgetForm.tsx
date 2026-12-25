@@ -1,3 +1,6 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
+import { Select } from '../ui/atoms/Select'
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import {
@@ -39,7 +42,7 @@ function ScopeDialog({
     <EntityModal open={open} onClose={onCancel} title="Edit recurring budget">
       <div className="space-y-4">
         <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
-          <input
+          <Input variant="unstyled"
             type="checkbox"
             checked={affectCurrent}
             onChange={(e) => setAffectCurrent(e.target.checked)}
@@ -52,13 +55,13 @@ function ScopeDialog({
             : 'Changes will only apply to future periods.'}
         </p>
         <div className="flex justify-end gap-2">
-          <button onClick={onCancel} className="text-sm text-gray-500">Cancel</button>
-          <button
+          <Button variant="unstyled" onClick={onCancel} className="text-sm text-gray-500">Cancel</Button>
+          <Button variant="unstyled"
             onClick={() => onConfirm(affectCurrent ? 'current_and_future' : 'future_only')}
             className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             Save
-          </button>
+          </Button>
         </div>
       </div>
     </EntityModal>
@@ -170,7 +173,7 @@ export default function BudgetFormPage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="budget-name" className={LABEL_CLS}>Name</label>
-          <input
+          <Input variant="unstyled"
             id="budget-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -181,7 +184,7 @@ export default function BudgetFormPage() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="budget-amount" className={LABEL_CLS}>Amount</label>
-            <input
+            <Input variant="unstyled"
               id="budget-amount"
               type="number"
               min="0.01"
@@ -194,7 +197,7 @@ export default function BudgetFormPage() {
           </div>
           <div>
             <label htmlFor="budget-currency" className={LABEL_CLS}>Currency</label>
-            <input
+            <Input variant="unstyled"
               id="budget-currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
@@ -210,7 +213,7 @@ export default function BudgetFormPage() {
             <div className="flex gap-4 mt-1">
               {(['adhoc', 'recurring'] as const).map((t) => (
                 <label key={t} className="flex items-center gap-1.5 cursor-pointer text-sm">
-                  <input
+                  <Input variant="unstyled"
                     type="radio"
                     name="budget-type"
                     value={t}
@@ -227,7 +230,7 @@ export default function BudgetFormPage() {
         {(type === 'recurring' || existing?.type === 'recurring') && (
           <div>
             <label htmlFor="budget-rrule" className={LABEL_CLS}>Recurrence</label>
-            <select
+            <Select variant="unstyled"
               id="budget-rrule"
               value={rrule}
               onChange={(e) => setRrule(e.target.value)}
@@ -236,14 +239,14 @@ export default function BudgetFormPage() {
               {RRULE_OPTIONS.map(o => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
-            </select>
+            </Select>
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="budget-start" className={LABEL_CLS}>Start date</label>
-            <input
+            <Input variant="unstyled"
               id="budget-start"
               type="date"
               value={startDate}
@@ -253,7 +256,7 @@ export default function BudgetFormPage() {
           </div>
           <div>
             <label htmlFor="budget-end" className={LABEL_CLS}>End date</label>
-            <input
+            <Input variant="unstyled"
               id="budget-end"
               type="date"
               value={endDate}
@@ -280,14 +283,14 @@ export default function BudgetFormPage() {
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
         <div className="flex gap-3 pt-2">
-          <button
+          <Button variant="unstyled"
             type="button"
             onClick={() => navigate({ to: '/budgets' })}
             className="text-sm text-gray-500 hover:text-gray-700"
           >
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled"
             type="submit"
             disabled={createBudget.isPending || patchBudget.isPending}
             className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
@@ -297,7 +300,7 @@ export default function BudgetFormPage() {
               : isEdit
               ? 'Save changes'
               : 'Create budget'}
-          </button>
+          </Button>
         </div>
       </form>
 

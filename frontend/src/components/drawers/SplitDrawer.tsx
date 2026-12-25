@@ -1,3 +1,5 @@
+import { Button } from '../../ui/atoms/Button'
+import { Input } from '../../ui/atoms/Input'
 import { useEffect, useState, useMemo } from 'react'
 import { useQueries } from '@tanstack/react-query'
 import { ChevronRight, Trash2, Edit } from 'lucide-react'
@@ -57,7 +59,7 @@ function SettlementRow({
 
   return (
     <div className="flex items-center justify-between gap-2 py-1.5 border-b border-border last:border-0">
-      <button
+      <Button variant="unstyled"
         type="button"
         onClick={() => txn && onViewTxn(txn)}
         disabled={!txn}
@@ -65,15 +67,15 @@ function SettlementRow({
       >
         <p className="text-xs text-fg truncate hover:underline">{label}</p>
         <p className="text-xs text-fg-faint kk-mono">₹{fmt(s.amount)} · {date}</p>
-      </button>
-      <button
+      </Button>
+      <Button variant="unstyled"
         onClick={() => setConfirmOpen(true)}
         disabled={unlink.isPending}
         title="Unlink this payment"
         className="text-xs text-negative-dim hover:underline disabled:opacity-40 shrink-0"
       >
         ×
-      </button>
+      </Button>
 
       <ConfirmDialog
         open={confirmOpen}
@@ -242,7 +244,7 @@ function ShareRow({
   return (
     <div className="border-b border-border last:border-0">
       {/* Collapsed header — always visible */}
-      <button
+      <Button variant="unstyled"
         type="button"
         onClick={onToggle}
         className="w-full flex items-center justify-between gap-3 py-3 text-left"
@@ -253,7 +255,7 @@ function ShareRow({
           {!isOwnShare && <span className={STATUS_CLS[share.status]}>{share.status}</span>}
           <ChevronRight className={`w-4 h-4 text-fg-faint transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
         </div>
-      </button>
+      </Button>
 
       {/* Expanded content */}
       {isExpanded && (
@@ -281,35 +283,35 @@ function ShareRow({
           <div className="flex items-center flex-wrap gap-x-1 gap-y-1 text-xs text-fg-muted">
             {!isOwnShare && !isResolved && (
               <>
-                <button
+                <Button variant="unstyled"
                   onClick={() => activateAction('settle')}
                   className="text-positive-dim hover:underline"
                 >
                   Record payment
-                </button>
+                </Button>
                 <span aria-hidden>·</span>
               </>
             )}
             {!isOwnShare && (
               <>
-                <button
+                <Button variant="unstyled"
                   onClick={() => activateAction('forgive')}
                   className="hover:underline"
                 >
                   Forgive
-                </button>
+                </Button>
                 <span aria-hidden>·</span>
               </>
             )}
-            <button onClick={() => activateAction('edit')} className="hover:underline">
+            <Button variant="unstyled" onClick={() => activateAction('edit')} className="hover:underline">
               Edit
-            </button>
+            </Button>
             {hasActivity && (
               <>
                 <span aria-hidden>·</span>
-                <button onClick={() => setUnsettleOpen(true)} className="text-negative-dim hover:underline">
+                <Button variant="unstyled" onClick={() => setUnsettleOpen(true)} className="text-negative-dim hover:underline">
                   Reset
-                </button>
+                </Button>
               </>
             )}
           </div>
@@ -328,25 +330,25 @@ function ShareRow({
                   <label htmlFor="settle-amount-input" className="text-xs text-fg-muted block mb-1">
                     Amount to credit <span className="text-fg-faint">(max ₹{fmt(remaining)})</span>
                   </label>
-                  <input
+                  <Input
                     id="settle-amount-input"
                     type="number" step="0.01" min="0.01" max={remaining}
                     value={settleAmount} onChange={e => setSettleAmount(e.target.value)}
                     aria-label="Amount to credit"
-                    className="kk-input text-sm"
+                    className="text-sm"
                   />
                 </div>
               )}
               {settleError && <p className="text-xs text-negative-dim">{settleError}</p>}
               <div className="flex gap-2">
-                <button onClick={() => setActiveAction(null)} className="kk-btn-ghost flex-1 justify-center">Cancel</button>
-                <button
+                <Button variant="ghost" onClick={() => setActiveAction(null)} className="flex-1 justify-center">Cancel</Button>
+                <Button variant="unstyled"
                   onClick={handleSettle}
                   disabled={!settleTxnId || !settleAmount || parseFloat(settleAmount) <= 0 || parseFloat(settleAmount) > remaining || settle.isPending}
                   className="flex-1 rounded-md border border-positive/30 bg-positive/10 py-1.5 text-xs font-medium text-positive-dim disabled:opacity-50"
                 >
                   {settle.isPending ? 'Saving…' : 'Confirm'}
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -359,29 +361,29 @@ function ShareRow({
                 {forgiven > 0 && <span className="text-fg-faint ml-1">(currently ₹{fmt(forgiven)})</span>}
               </p>
               <div className="flex gap-2 items-center">
-                <input
+                <Input
                   type="number" step="0.01" min="0" max={total - paid}
                   value={forgiveAmount} onChange={e => setForgiveAmount(e.target.value)}
                   aria-label="Forgive amount"
-                  className="kk-input text-sm flex-1"
+                  className="text-sm flex-1"
                 />
-                <button
+                <Button variant="unstyled"
                   onClick={() => setForgiveAmount((total - paid).toFixed(2))}
                   className="text-xs text-accent hover:underline whitespace-nowrap"
                 >
                   All remaining
-                </button>
+                </Button>
               </div>
               {forgiveError && <p className="text-xs text-negative-dim">{forgiveError}</p>}
               <div className="flex gap-2">
-                <button onClick={() => setActiveAction(null)} className="kk-btn-ghost flex-1 justify-center">Cancel</button>
-                <button
+                <Button variant="ghost" onClick={() => setActiveAction(null)} className="flex-1 justify-center">Cancel</Button>
+                <Button variant="unstyled"
                   onClick={handleForgive}
                   disabled={!forgiveAmount || parseFloat(forgiveAmount) < 0 || parseFloat(forgiveAmount) > (total - paid) || forgive.isPending}
                   className="flex-1 rounded-md border border-border bg-surface-3 py-1.5 text-xs font-medium text-fg-muted disabled:opacity-50"
                 >
                   {forgive.isPending ? 'Saving…' : 'Set'}
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -404,22 +406,22 @@ function ShareRow({
               )}
               <div>
                 <label className="text-xs text-fg-muted block mb-1">Amount (₹)</label>
-                <input
+                <Input
                   type="number" step="0.01" min="0.01"
                   value={editAmount} onChange={e => setEditAmount(e.target.value)}
-                  className="kk-input text-sm"
+                  className="text-sm"
                 />
               </div>
               {editError && <p className="text-xs text-negative-dim">{editError}</p>}
               <div className="flex gap-2">
-                <button onClick={() => setActiveAction(null)} className="kk-btn-ghost flex-1 justify-center text-xs">Cancel</button>
-                <button
+                <Button variant="ghost" onClick={() => setActiveAction(null)} className="flex-1 justify-center text-xs">Cancel</Button>
+                <Button variant="unstyled"
                   onClick={handleEdit}
                   disabled={patch.isPending}
                   className="flex-1 rounded-md bg-accent-dim px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
                 >
                   {patch.isPending ? 'Saving…' : 'Save'}
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -540,21 +542,21 @@ export function SplitDrawer({ splitId, onClose }: Props) {
       headerAction={
         <div className="flex items-center gap-1">
           {split && !isEditing && (
-            <button
+            <Button variant="unstyled"
               onClick={() => setIsEditing(true)}
               className="rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-accent"
               title="Edit split"
             >
               <Edit className="h-4 w-4" />
-            </button>
+            </Button>
           )}
-          <button
+          <Button variant="unstyled"
             onClick={() => setDeleteOpen(true)}
             className="rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-negative-dim"
             title="Delete split"
           >
             <Trash2 className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       }
     >
@@ -615,13 +617,13 @@ export function SplitDrawer({ splitId, onClose }: Props) {
 
             {/* Metadata accordion */}
             <div className="border-t border-border pt-3">
-              <button
+              <Button variant="unstyled"
                 onClick={() => setDetailsOpen(v => !v)}
                 className="flex w-full items-center justify-between text-xs text-fg-muted hover:text-fg transition-colors"
               >
                 <span>Details</span>
                 <ChevronRight className={`w-3.5 h-3.5 transition-transform ${detailsOpen ? 'rotate-90' : ''}`} />
-              </button>
+              </Button>
               {detailsOpen && (
                 <div className="mt-2 space-y-1">
                   {split.expense_transaction_ids.map(id => (

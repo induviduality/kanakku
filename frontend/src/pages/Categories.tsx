@@ -1,3 +1,6 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import {
   useCategories,
@@ -105,17 +108,17 @@ export default function Categories() {
         <h1 className="text-xl font-bold text-fg">Categories</h1>
         <div className="flex gap-2">
           {active.length === 0 && (
-            <button
+            <Button variant="ghost"
               onClick={handleSeedDefaults}
               disabled={seedDefaults.isPending}
-              className="kk-btn-ghost disabled:opacity-50 text-sm"
+              className="disabled:opacity-50 text-sm"
             >
               {seedDefaults.isPending ? 'Seeding…' : 'Seed defaults'}
-            </button>
+            </Button>
           )}
-          <button onClick={() => setCreateOpen(true)} className="kk-btn-primary text-sm">
+          <Button onClick={() => setCreateOpen(true)} className="text-sm">
             + Add category
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -128,13 +131,13 @@ export default function Categories() {
       ) : active.length === 0 ? (
         <div className="kk-card py-16 text-center">
           <p className="text-fg-faint text-sm mb-4">No categories yet.</p>
-          <button
+          <Button
             onClick={() => seedDefaults.mutate()}
             disabled={seedDefaults.isPending}
-            className="kk-btn-primary text-sm"
+            className="text-sm"
           >
             {seedDefaults.isPending ? 'Seeding…' : 'Seed defaults'}
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -159,7 +162,7 @@ export default function Categories() {
                 )}
               </div>
               <div className="flex gap-1 shrink-0">
-                <button
+                <Button variant="unstyled"
                   onClick={() => openEdit(c)}
                   className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                   title="Edit"
@@ -167,8 +170,8 @@ export default function Categories() {
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                   </svg>
-                </button>
-                <button
+                </Button>
+                <Button variant="unstyled"
                   onClick={() => setDeleteTarget(c)}
                   className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                   title="Delete"
@@ -176,7 +179,7 @@ export default function Categories() {
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
-                </button>
+                </Button>
               </div>
             </div>
           ))}
@@ -203,10 +206,10 @@ export default function Categories() {
                 applicability={applicability} setApplicability={setApplicability}
               />
               <div className="flex justify-end gap-2 pt-1">
-                <button type="button" onClick={closeCreate} className="kk-btn-ghost text-sm">Cancel</button>
-                <button type="submit" disabled={createCategory.isPending} className="kk-btn-primary text-sm disabled:opacity-50">
+                <Button variant="ghost" type="button" onClick={closeCreate} className="text-sm">Cancel</Button>
+                <Button type="submit" disabled={createCategory.isPending} className="text-sm disabled:opacity-50">
                   {createCategory.isPending ? 'Adding…' : 'Add'}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
@@ -233,10 +236,10 @@ export default function Categories() {
                 applicability={editApplicability} setApplicability={setEditApplicability}
               />
               <div className="flex justify-end gap-2 pt-1">
-                <button type="button" onClick={() => setEditTarget(null)} className="kk-btn-ghost text-sm">Cancel</button>
-                <button type="submit" disabled={patchCategory.isPending} className="kk-btn-primary text-sm disabled:opacity-50">
+                <Button variant="ghost" type="button" onClick={() => setEditTarget(null)} className="text-sm">Cancel</Button>
+                <Button type="submit" disabled={patchCategory.isPending} className="text-sm disabled:opacity-50">
                   {patchCategory.isPending ? 'Saving…' : 'Save'}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
@@ -281,46 +284,42 @@ function CategoryFields({
     <>
       <div>
         <label className="block text-sm font-medium text-fg-muted mb-1">Name</label>
-        <input
+        <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
-          className="kk-input"
           placeholder="e.g. Groceries"
         />
       </div>
       <div className="flex gap-3">
         <div className="flex-1">
           <label className="block text-sm font-medium text-fg-muted mb-1">Icon (emoji)</label>
-          <input
+          <Input
             value={icon}
             onChange={(e) => setIcon(e.target.value)}
             placeholder="🛒"
-            className="kk-input"
           />
         </div>
         <div className="flex-1">
           <label className="block text-sm font-medium text-fg-muted mb-1">Color</label>
-          <input
+          <Input
             value={color}
             onChange={(e) => setColor(e.target.value)}
             placeholder="#6366F1"
-            className="kk-input"
           />
         </div>
       </div>
       <div>
         <label className="block text-sm font-medium text-fg-muted mb-1">Applies to</label>
-        <select
+        <Select
           value={applicability ?? ''}
           onChange={(e) => setApplicability((e.target.value as Category['applicability']) || null)}
-          className="kk-input"
         >
           <option value="">Any transaction</option>
           <option value="expense">Expenses only</option>
           <option value="income">Income only</option>
           <option value="both">Both</option>
-        </select>
+        </Select>
       </div>
     </>
   )

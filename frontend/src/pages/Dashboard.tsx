@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import NumberFlow from '@number-flow/react'
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -138,7 +139,7 @@ function BalanceCard({
     <div className="kk-card">
       <div className="flex items-center justify-between">
         <p className="kk-label">Net Worth</p>
-        <button
+        <Button variant="unstyled"
           onClick={() => setHidden((h) => !h)}
           className="text-fg-faint hover:text-fg transition-colors"
           aria-label={hidden ? 'Show balance' : 'Hide balance'}
@@ -153,7 +154,7 @@ function BalanceCard({
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           )}
-        </button>
+        </Button>
       </div>
       {hidden ? (
         <p className="text-2xl font-bold text-fg mt-2 kk-mono tracking-widest select-none">••••••</p>

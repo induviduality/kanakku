@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import type { ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 
@@ -20,12 +21,12 @@ export default function EntityModal({ open, onClose, title, children }: Props) {
           <div className="flex items-center justify-between px-6 pt-6 pb-4 shrink-0">
             <Dialog.Title className="text-lg font-semibold text-gray-900">{title}</Dialog.Title>
             <Dialog.Close asChild>
-              <button
+              <Button variant="unstyled"
                 className="text-gray-400 hover:text-gray-600 text-xl leading-none"
                 aria-label="Close"
               >
                 ×
-              </button>
+              </Button>
             </Dialog.Close>
           </div>
           <div className="overflow-y-auto px-6 pb-6 flex-1">

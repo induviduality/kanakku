@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useEffect, useRef, useState } from 'react'
 
 export interface AutocompleteOption {
@@ -84,7 +86,7 @@ export default function Autocomplete({
   return (
     <div ref={containerRef} className="relative">
       <div className="flex">
-        <input
+        <Input
           id={id}
           type="text"
           value={query}
@@ -96,20 +98,19 @@ export default function Autocomplete({
             setOpen(true)
             if (!e.target.value) onChange(null)
           }}
-          className="kk-input"
           role="combobox"
           aria-expanded={open}
           aria-autocomplete="list"
         />
         {value && (
-          <button
+          <Button variant="unstyled"
             type="button"
             onClick={clear}
             className="ml-1 text-fg-faint hover:text-fg-muted text-sm px-1"
             aria-label="Clear"
           >
             ×
-          </button>
+          </Button>
         )}
       </div>
 

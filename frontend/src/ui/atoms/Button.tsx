@@ -18,5 +18,5 @@ interface ButtonProps extends ComponentPropsWithRef<'button'> {
 
 export function Button({ variant = 'primary', className, ...props }: ButtonProps) {
   const classes = [variantClass[variant], className].filter(Boolean).join(' ')
-  return <button {...props} className={classes} />
+  return <button {...props} className={classes || undefined} />
 }

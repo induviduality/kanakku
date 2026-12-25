@@ -1,3 +1,4 @@
+import { Button } from '../../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
@@ -202,7 +203,7 @@ export function BudgetDrawer({ budgetId, onClose }: Props) {
               ) : (
                 <div className="kk-panel p-0 overflow-hidden">
                   {txnsData.items.map((t, i) => (
-                    <button
+                    <Button variant="unstyled"
                       key={t.id}
                       type="button"
                       onClick={() => setSelectedTxn(toTransaction(t))}
@@ -221,7 +222,7 @@ export function BudgetDrawer({ budgetId, onClose }: Props) {
                       <span className="text-sm font-semibold text-fg kk-mono shrink-0">
                         ₹{parseFloat(t.amount).toLocaleString('en-IN')}
                       </span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               )}

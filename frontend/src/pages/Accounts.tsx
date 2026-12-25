@@ -1,3 +1,6 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import { Pencil, Trash2, Plus, ChevronDown, ChevronRight } from 'lucide-react'
 import {
@@ -69,13 +72,13 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
     <div className="mt-4 pl-4 border-l-2 border-indigo-100">
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-sm font-medium text-gray-600">Payment methods</h3>
-        <button
+        <Button variant="unstyled"
           onClick={() => setAddOpen(true)}
           className="p-1 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
           title="Add payment method"
         >
           <Plus className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       {isLoading ? (
@@ -87,13 +90,13 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
           keyField="id"
           emptyMessage="No payment methods yet."
           actions={(pm) => (
-            <button
+            <Button variant="unstyled"
               onClick={() => setDeleteTarget(pm)}
               className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
               title="Delete"
             >
               <Trash2 className="w-4 h-4" />
-            </button>
+            </Button>
           )}
         />
       )}
@@ -102,7 +105,7 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
         <form onSubmit={handleAddPm} className="space-y-4">
           <div>
             <label htmlFor="pm-name" className="block text-sm font-medium text-gray-700">Name</label>
-            <input
+            <Input variant="unstyled"
               id="pm-name"
               value={pmName}
               onChange={(e) => setPmName(e.target.value)}
@@ -112,7 +115,7 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
           </div>
           <div>
             <label htmlFor="pm-type" className="block text-sm font-medium text-gray-700">Type</label>
-            <select
+            <Select variant="unstyled"
               id="pm-type"
               value={pmType}
               onChange={(e) => { setPmType(e.target.value as PaymentMethod['type']); setPmUpiApp('') }}
@@ -121,14 +124,14 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
               <option value="debit_card">Debit card</option>
               <option value="netbanking">Netbanking</option>
               <option value="upi">UPI</option>
-            </select>
+            </Select>
           </div>
           {pmType === 'upi' && (
             <div>
               <label htmlFor="pm-upi-app" className="block text-sm font-medium text-gray-700">
                 UPI app <span className="text-gray-400 font-normal">(optional)</span>
               </label>
-              <input
+              <Input variant="unstyled"
                 id="pm-upi-app"
                 value={pmUpiApp}
                 onChange={(e) => setPmUpiApp(e.target.value)}
@@ -138,16 +141,16 @@ function PaymentMethodsPanel({ account }: { account: Account }) {
             </div>
           )}
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setAddOpen(false)} className="text-sm text-gray-500 hover:text-gray-700">
+            <Button variant="unstyled" type="button" onClick={() => setAddOpen(false)} className="text-sm text-gray-500 hover:text-gray-700">
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               type="submit"
               disabled={createPm.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {createPm.isPending ? 'Adding…' : 'Add'}
-            </button>
+            </Button>
           </div>
         </form>
       </EntityModal>
@@ -237,12 +240,12 @@ export default function Accounts() {
     <main className="p-6 max-w-4xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Accounts</h1>
-        <button
+        <Button variant="unstyled"
           onClick={() => setCreateOpen(true)}
           className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           Add account
-        </button>
+        </Button>
       </div>
 
       {isLoading ? (
@@ -269,7 +272,7 @@ export default function Accounts() {
                 </div>
                 <div className="flex items-center gap-2">
                   {acc.type !== 'credit_card' && (
-                    <button
+                    <Button variant="unstyled"
                       onClick={() =>
                         setExpandedId(expandedId === acc.id ? null : acc.id)
                       }
@@ -279,22 +282,22 @@ export default function Accounts() {
                       title="Payment methods"
                     >
                       {expandedId === acc.id ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                    </button>
+                    </Button>
                   )}
-                  <button
+                  <Button variant="unstyled"
                     onClick={() => openEdit(acc)}
                     className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                     title="Edit"
                   >
                     <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="unstyled"
                     onClick={() => setDeleteTarget(acc)}
                     className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -313,7 +316,7 @@ export default function Accounts() {
         <form onSubmit={handleCreate} className="space-y-4">
           <div>
             <label htmlFor="acc-name" className="block text-sm font-medium text-gray-700">Name</label>
-            <input
+            <Input variant="unstyled"
               id="acc-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -323,7 +326,7 @@ export default function Accounts() {
           </div>
           <div>
             <label htmlFor="acc-type" className="block text-sm font-medium text-gray-700">Type</label>
-            <select
+            <Select variant="unstyled"
               id="acc-type"
               value={type}
               onChange={(e) => setType(e.target.value as Account['type'])}
@@ -333,11 +336,11 @@ export default function Accounts() {
               <option value="cash">Cash</option>
               <option value="credit_card">Credit card</option>
               <option value="loan">Loan</option>
-            </select>
+            </Select>
           </div>
           <div>
             <label htmlFor="acc-currency" className="block text-sm font-medium text-gray-700">Currency</label>
-            <input
+            <Input variant="unstyled"
               id="acc-currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
@@ -348,7 +351,7 @@ export default function Accounts() {
             <label htmlFor="acc-opening-balance" className="block text-sm font-medium text-gray-700">
               {type === 'credit_card' || type === 'loan' ? 'Current outstanding' : 'Opening balance'}
             </label>
-            <input
+            <Input variant="unstyled"
               id="acc-opening-balance"
               type="number"
               step="any"
@@ -363,16 +366,16 @@ export default function Accounts() {
             )}
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500 hover:text-gray-700">
+            <Button variant="unstyled" type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500 hover:text-gray-700">
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               type="submit"
               disabled={createAccount.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {createAccount.isPending ? 'Creating…' : 'Create'}
-            </button>
+            </Button>
           </div>
         </form>
       </EntityModal>
@@ -386,7 +389,7 @@ export default function Accounts() {
         <form onSubmit={handleEdit} className="space-y-4">
           <div>
             <label htmlFor="edit-acc-name" className="block text-sm font-medium text-gray-700">Name</label>
-            <input
+            <Input variant="unstyled"
               id="edit-acc-name"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
@@ -395,7 +398,7 @@ export default function Accounts() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <input
+            <Input variant="unstyled"
               id="edit-acc-active"
               type="checkbox"
               checked={editActive}
@@ -405,16 +408,16 @@ export default function Accounts() {
             <label htmlFor="edit-acc-active" className="text-sm text-gray-700">Active</label>
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500 hover:text-gray-700">
+            <Button variant="unstyled" type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500 hover:text-gray-700">
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               type="submit"
               disabled={patchAccount.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {patchAccount.isPending ? 'Saving…' : 'Save'}
-            </button>
+            </Button>
           </div>
         </form>
       </EntityModal>

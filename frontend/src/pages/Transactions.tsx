@@ -1,3 +1,6 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { ChevronDown, ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
@@ -88,14 +91,14 @@ function MultiSelect({
 
   return (
     <div ref={ref} className="relative">
-      <button
+      <Button variant="unstyled"
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={`w-full flex items-center justify-between rounded border px-2 py-1.5 text-sm text-left ${selected.length > 0 ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-gray-300 text-gray-700 bg-white'}`}
       >
         <span className="truncate">{buttonLabel}</span>
         <ChevronDown className="w-3.5 h-3.5 ml-1 flex-shrink-0" />
-      </button>
+      </Button>
       {open && (
         <div className="absolute z-20 mt-1 w-full min-w-[180px] bg-white border border-gray-200 rounded-md shadow-lg max-h-48 overflow-y-auto">
           {options.length === 0 ? (
@@ -103,7 +106,7 @@ function MultiSelect({
           ) : (
             options.map((opt) => (
               <label key={opt.id} className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 cursor-pointer text-sm select-none">
-                <input
+                <Input variant="unstyled"
                   type="checkbox"
                   checked={selected.includes(opt.id)}
                   onChange={() => toggle(opt.id)}
@@ -340,7 +343,7 @@ export default function Transactions() {
         <div className="flex flex-wrap gap-2 items-center">
           {/* Sort controls */}
           <div className="flex items-center gap-1">
-            <select
+            <Select variant="unstyled"
               value={urlSortBy}
               onChange={(e) => changeSort(e.target.value, urlSortDir)}
               className="rounded border border-gray-300 px-2 py-2 text-sm text-gray-700 bg-white"
@@ -348,19 +351,19 @@ export default function Transactions() {
             >
               <option value="transacted_at">Sort: Date</option>
               <option value="amount">Sort: Amount</option>
-            </select>
-            <button
+            </Select>
+            <Button variant="unstyled"
               onClick={() => changeSort(urlSortBy, urlSortDir === 'desc' ? 'asc' : 'desc')}
               className="rounded border border-gray-300 px-2.5 py-2 text-sm text-gray-700 bg-white hover:bg-gray-50"
               title={urlSortDir === 'desc' ? 'Descending — click to sort ascending' : 'Ascending — click to sort descending'}
               aria-label={urlSortDir === 'desc' ? 'Sort descending' : 'Sort ascending'}
             >
               {urlSortDir === 'desc' ? '↓' : '↑'}
-            </button>
+            </Button>
           </div>
 
           {showPagination && (
-            <select
+            <Select variant="unstyled"
               value={urlPageSize}
               onChange={(e) => changePageSize(Number(e.target.value))}
               className="rounded border border-gray-300 px-2 py-2 text-sm text-gray-700 bg-white"
@@ -369,22 +372,22 @@ export default function Transactions() {
               {PAGE_SIZE_OPTIONS.map((n) => (
                 <option key={n} value={n}>{n} per page</option>
               ))}
-            </select>
+            </Select>
           )}
 
-          <button
+          <Button variant="unstyled"
             onClick={() => setShowFilters((v) => !v)}
             className={`rounded-md px-3 py-2 text-sm font-medium border ${hasActiveFilters ? 'bg-indigo-50 border-indigo-400 text-indigo-700' : 'border-gray-300 text-gray-700 hover:bg-gray-50'}`}
             aria-label="Toggle filters"
           >
             {hasActiveFilters ? '⚙ Filters (active)' : '⚙ Filters'}
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled"
             onClick={() => navigate({ to: '/transactions/new' })}
             className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             + New
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -394,7 +397,7 @@ export default function Transactions() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-medium text-gray-600 mb-1">Type</label>
-              <select
+              <Select variant="unstyled"
                 value={pendingFilters.type}
                 onChange={(e) => setPendingFilters((f) => ({ ...f, type: e.target.value as TransactionType | '' }))}
                 className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
@@ -404,7 +407,7 @@ export default function Transactions() {
                 <option value="expense">Expense</option>
                 <option value="income">Income</option>
                 <option value="transfer">Transfer</option>
-              </select>
+              </Select>
             </div>
 
             <div>
@@ -429,7 +432,7 @@ export default function Transactions() {
 
             <div>
               <label className="block text-xs font-medium text-gray-600 mb-1">Category</label>
-              <select
+              <Select variant="unstyled"
                 value={pendingFilters.category_id}
                 onChange={(e) => setPendingFilters((f) => ({ ...f, category_id: e.target.value }))}
                 className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
@@ -439,7 +442,7 @@ export default function Transactions() {
                 {activeCategories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
@@ -454,18 +457,18 @@ export default function Transactions() {
           </div>
 
           <div className="flex gap-2 pt-1">
-            <button
+            <Button variant="unstyled"
               onClick={applyFilters}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
             >
               Apply
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               onClick={clearFilters}
               className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50"
             >
               Clear
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -530,7 +533,7 @@ export default function Transactions() {
                       <td className="px-3 py-2 text-gray-500 whitespace-nowrap">{formatDate(t.transacted_at)}</td>
                       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
                         {editingDescId === t.id ? (
-                          <input
+                          <Input variant="unstyled"
                             autoFocus
                             value={editingDescValue}
                             onChange={(e) => setEditingDescValue(e.target.value)}
@@ -587,20 +590,20 @@ export default function Transactions() {
                       </td>
                       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
                         <div className="flex gap-1.5">
-                          <button
+                          <Button variant="unstyled"
                             onClick={() => navigate({ to: '/transactions/new', search: { editId: t.id } })}
                             className="p-1.5 rounded text-fg-faint hover:text-accent hover:bg-accent/10 transition-colors"
                             title="Edit"
                           >
                             <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="unstyled"
                             onClick={() => setDeleteTarget(t)}
                             className="p-1.5 rounded text-fg-faint hover:text-negative-dim hover:bg-negative/10 transition-colors"
                             title="Delete"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       </td>
                     </tr>
@@ -627,7 +630,7 @@ export default function Transactions() {
                       <div className="flex justify-between items-start">
                         <div className="min-w-0 flex-1">
                           {editingDescId === t.id ? (
-                            <input
+                            <Input variant="unstyled"
                               autoFocus
                               value={editingDescValue}
                               onChange={(e) => setEditingDescValue(e.target.value)}
@@ -673,20 +676,20 @@ export default function Transactions() {
                         </p>
                       </div>
                       <div className="mt-2 flex gap-1.5" onClick={e => e.stopPropagation()}>
-                        <button
+                        <Button variant="unstyled"
                           onClick={() => navigate({ to: '/transactions/new', search: { editId: t.id } })}
                           className="p-1.5 rounded text-fg-faint hover:text-accent hover:bg-accent/10 transition-colors"
                           title="Edit"
                         >
                           <Pencil className="w-3.5 h-3.5" />
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="unstyled"
                           onClick={() => setDeleteTarget(t)}
                           className="p-1.5 rounded text-fg-faint hover:text-negative-dim hover:bg-negative/10 transition-colors"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>
@@ -698,25 +701,25 @@ export default function Transactions() {
           {/* Pagination */}
           {showPagination && (
             <div className="mt-4 flex items-center justify-center gap-2 text-sm flex-wrap">
-              <button
+              <Button variant="unstyled"
                 onClick={goPrev}
                 disabled={urlPage <= 1}
                 className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ChevronLeft className="w-4 h-4" /> Prev
-              </button>
+              </Button>
 
               <span className="text-gray-500 px-1">
                 Page {urlPage} of {totalPages}
               </span>
 
-              <button
+              <Button variant="unstyled"
                 onClick={goNext}
                 disabled={!nextCursor}
                 className="flex items-center gap-1 rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Next <ChevronRight className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
           )}
         </>

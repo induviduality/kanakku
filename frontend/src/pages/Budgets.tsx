@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { rruleLabel } from '../lib/rrule'
@@ -88,7 +90,7 @@ function DeleteScopeDialog({
             ] as [DeleteScope, string][]
           ).map(([val, label]) => (
             <label key={val} className="flex items-center gap-2 cursor-pointer">
-              <input
+              <Input variant="unstyled"
                 type="radio"
                 name="delete-scope"
                 value={val}
@@ -100,15 +102,15 @@ function DeleteScopeDialog({
           ))}
         </div>
         <div className="flex justify-end gap-2">
-          <button onClick={onCancel} className="text-sm text-gray-500 hover:text-gray-700">
+          <Button variant="unstyled" onClick={onCancel} className="text-sm text-gray-500 hover:text-gray-700">
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled"
             onClick={() => onConfirm(scope)}
             className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700"
           >
             Delete
-          </button>
+          </Button>
         </div>
       </div>
     </div>
@@ -132,7 +134,7 @@ function SegmentedControl<T extends string>({
   return (
     <div className="mt-1 inline-flex rounded-lg border border-gray-200 bg-gray-100 p-0.5 gap-0.5">
       {options.map(o => (
-        <button
+        <Button variant="unstyled"
           key={o.value}
           type="button"
           onClick={() => onChange(o.value)}
@@ -143,7 +145,7 @@ function SegmentedControl<T extends string>({
           }`}
         >
           {o.label}
-        </button>
+        </Button>
       ))}
     </div>
   )
@@ -253,12 +255,12 @@ export default function Budgets() {
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <h1 className="text-2xl font-bold text-gray-900">Budgets</h1>
-        <button
+        <Button variant="unstyled"
           onClick={() => { resetForm(); setCreateOpen(true) }}
           className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           Add budget
-        </button>
+        </Button>
       </div>
 
       {/* Budget list */}
@@ -296,14 +298,14 @@ export default function Budgets() {
                     >
                       <Pencil className="w-4 h-4" />
                     </Link>
-                    <button
+                    <Button variant="unstyled"
                       onClick={() => setDeleteTarget(b)}
                       className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                       title="Delete"
                       aria-label={`Delete ${b.name}`}
                     >
                       <Trash2 className="w-4 h-4" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
                 <ProgressBar spent={spent} amount={total} />
@@ -326,7 +328,7 @@ export default function Budgets() {
           {/* Name */}
           <div>
             <label htmlFor="budget-name" className={LABEL_CLS}>Name</label>
-            <input
+            <Input variant="unstyled"
               id="budget-name"
               value={name}
               onChange={e => setName(e.target.value)}
@@ -339,7 +341,7 @@ export default function Budgets() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="budget-amount" className={LABEL_CLS}>Amount</label>
-              <input
+              <Input variant="unstyled"
                 id="budget-amount"
                 type="number"
                 min="0.01"
@@ -352,7 +354,7 @@ export default function Budgets() {
             </div>
             <div>
               <label htmlFor="budget-currency" className={LABEL_CLS}>Currency</label>
-              <input
+              <Input variant="unstyled"
                 id="budget-currency"
                 value={currency}
                 onChange={e => setCurrency(e.target.value)}
@@ -389,7 +391,7 @@ export default function Budgets() {
                   <label className={LABEL_CLS}>Repeats</label>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {PREDEFINED_RRULES.map(o => (
-                      <button
+                      <Button variant="unstyled"
                         key={o.value}
                         type="button"
                         onClick={() => setPredefined(o.value)}
@@ -400,7 +402,7 @@ export default function Budgets() {
                         }`}
                       >
                         {o.label}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
@@ -408,7 +410,7 @@ export default function Budgets() {
                 <div>
                   <label htmlFor="budget-custom-days" className={LABEL_CLS}>Refresh every</label>
                   <div className="mt-1 flex items-center gap-2">
-                    <input
+                    <Input variant="unstyled"
                       id="budget-custom-days"
                       type="number"
                       min="1"
@@ -436,7 +438,7 @@ export default function Budgets() {
               <label htmlFor="budget-start" className={LABEL_CLS}>
                 {budgetType === 'recurring' ? 'First period starts' : 'Start date'}
               </label>
-              <input
+              <Input variant="unstyled"
                 id="budget-start"
                 type="date"
                 value={startDate}
@@ -447,7 +449,7 @@ export default function Budgets() {
             {budgetType === 'adhoc' && (
               <div>
                 <label htmlFor="budget-end" className={LABEL_CLS}>End date</label>
-                <input
+                <Input variant="unstyled"
                   id="budget-end"
                   type="date"
                   value={endDate}
@@ -462,20 +464,20 @@ export default function Budgets() {
           {createError && <p role="alert" className="text-sm text-red-600">{createError}</p>}
 
           <div className="flex justify-end gap-2">
-            <button
+            <Button variant="unstyled"
               type="button"
               onClick={() => { setCreateOpen(false); resetForm() }}
               className="text-sm text-gray-500"
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               type="submit"
               disabled={createBudget.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {createBudget.isPending ? 'Adding…' : 'Add'}
-            </button>
+            </Button>
           </div>
         </form>
       </EntityModal>

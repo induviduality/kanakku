@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
@@ -59,13 +60,13 @@ function SplitRow({ split, onSelect, onDelete }: { split: Split; onSelect: (id: 
             ₹{total.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </span>
           <StatusBadge status={overallStatus} />
-          <button
+          <Button variant="unstyled"
             onClick={e => { e.stopPropagation(); onDelete(split.id) }}
             className="p-1 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
             title="Delete split"
           >
             <Trash2 className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
 

@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useState, useEffect } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
@@ -87,7 +89,7 @@ function PiggyBankForm({
         <label htmlFor="pig-name" className="block text-sm font-medium text-gray-700">
           Name
         </label>
-        <input
+        <Input variant="unstyled"
           id="pig-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -100,7 +102,7 @@ function PiggyBankForm({
           <label htmlFor="pig-target" className="block text-sm font-medium text-gray-700">
             Target amount
           </label>
-          <input
+          <Input variant="unstyled"
             id="pig-target"
             type="number"
             step="0.01"
@@ -114,7 +116,7 @@ function PiggyBankForm({
           <label htmlFor="pig-currency" className="block text-sm font-medium text-gray-700">
             Currency
           </label>
-          <input
+          <Input variant="unstyled"
             id="pig-currency"
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
@@ -128,7 +130,7 @@ function PiggyBankForm({
           <label htmlFor="pig-started" className="block text-sm font-medium text-gray-700">
             Date started (optional)
           </label>
-          <input
+          <Input variant="unstyled"
             id="pig-started"
             type="date"
             value={dateStarted}
@@ -140,7 +142,7 @@ function PiggyBankForm({
           <label htmlFor="pig-date" className="block text-sm font-medium text-gray-700">
             Target date (optional)
           </label>
-          <input
+          <Input variant="unstyled"
             id="pig-date"
             type="date"
             value={targetDate}
@@ -150,20 +152,20 @@ function PiggyBankForm({
         </div>
       </div>
       <div className="flex justify-end gap-2 pt-2">
-        <button
+        <Button variant="unstyled"
           type="button"
           onClick={onCancel}
           className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
         >
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button variant="unstyled"
           type="submit"
           disabled={isLoading}
           className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
         >
           Add
-        </button>
+        </Button>
       </div>
     </form>
   )
@@ -184,12 +186,12 @@ export default function PiggyBanks() {
     <div className="p-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Piggy Banks</h1>
-        <button
+        <Button variant="unstyled"
           onClick={() => setShowForm(true)}
           className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
         >
           Add piggy bank
-        </button>
+        </Button>
       </div>
 
       {showForm && (
@@ -249,13 +251,13 @@ export default function PiggyBanks() {
                 >
                   <Pencil className="w-4 h-4" />
                 </Link>
-                <button
+                <Button variant="unstyled"
                   onClick={() => setDeleteTarget(pig)}
                   className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                   title="Delete"
                 >
                   <Trash2 className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
             </li>
           ))}

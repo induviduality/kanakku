@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Plus, Trash2 } from 'lucide-react'
@@ -57,13 +58,13 @@ function SplitCard({ split, onSelect, onDelete }: { split: Split; onSelect: (id:
             ₹{total.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </span>
           <StatusBadge status={overallStatus} />
-          <button
+          <Button variant="unstyled"
             onClick={e => { e.stopPropagation(); onDelete(split.id) }}
             className="p-1 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
             title="Delete split"
           >
             <Trash2 className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -147,13 +148,13 @@ export default function Splits() {
       {/* Page header */}
       <div className="flex items-center justify-between">
         <h1 className="text-lg font-semibold text-fg">Splits</h1>
-        <button
+        <Button variant="unstyled"
           type="button"
           onClick={() => setCreateOpen(true)}
           className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
         >
           <Plus className="h-4 w-4" /> Create Split
-        </button>
+        </Button>
       </div>
 
       {/* Unsettled section */}

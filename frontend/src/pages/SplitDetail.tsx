@@ -1,3 +1,6 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
 import { useState, useMemo } from 'react'
 import { Pencil } from 'lucide-react'
 import { useParams } from '@tanstack/react-router'
@@ -51,11 +54,11 @@ function SettlementItem({
         <span className="text-fg truncate block">{label}</span>
         <span className="text-fg-faint kk-mono">₹{fmt(s.amount)} · {date}</span>
       </div>
-      <button
+      <Button variant="unstyled"
         onClick={() => setConfirmOpen(true)}
         disabled={unlink.isPending}
         className="text-negative-dim hover:underline disabled:opacity-40"
-      >×</button>
+      >×</Button>
 
       <ConfirmDialog
         open={confirmOpen}
@@ -126,23 +129,22 @@ function EditShareForm({
         </div>
         <div>
           <label className="block text-sm text-fg-muted mb-1">Amount (₹)</label>
-          <input
+          <Input
             type="number" step="0.01" min="0.01"
             value={amount}
             onChange={e => setAmount(e.target.value)}
-            className="kk-input"
           />
         </div>
         {error && <p className="text-xs text-negative-dim">{error}</p>}
         <div className="flex gap-2">
-          <button onClick={onDone}
+          <Button variant="unstyled" onClick={onDone}
             className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm text-fg">
             Cancel
-          </button>
-          <button onClick={handleSave} disabled={patch.isPending}
+          </Button>
+          <Button variant="unstyled" onClick={handleSave} disabled={patch.isPending}
             className="flex-1 rounded-md bg-accent-dim px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">
             {patch.isPending ? 'Saving…' : 'Save'}
-          </button>
+          </Button>
         </div>
       </div>
     </div>
@@ -228,14 +230,14 @@ function ShareRow({
             {share.payee_id
               ? <span className="font-medium text-fg">{payeeName}</span>
               : <span className="text-fg-muted italic">Your share</span>}
-            <button
+            <Button variant="unstyled"
               type="button"
               onClick={() => setEditOpen(true)}
               title="Edit share"
               className="text-fg-faint hover:text-accent transition-colors"
             >
               <Pencil className="w-3 h-3" />
-            </button>
+            </Button>
           </div>
         </td>
         {/* Amount + breakdown */}
@@ -268,20 +270,20 @@ function ShareRow({
           <div className="flex flex-wrap gap-2">
             {share.payee_id !== null && !isResolved && (
               <>
-                <button onClick={() => { setSettleAmount(remaining.toFixed(2)); setSettleOpen(true) }}
+                <Button variant="unstyled" onClick={() => { setSettleAmount(remaining.toFixed(2)); setSettleOpen(true) }}
                   className="text-xs text-green-700 hover:underline">
                   + Payment
-                </button>
-                <button onClick={() => { setForgiveAmount(remaining.toFixed(2)); setForgiveOpen(true) }}
+                </Button>
+                <Button variant="unstyled" onClick={() => { setForgiveAmount(remaining.toFixed(2)); setForgiveOpen(true) }}
                   className="text-xs text-gray-500 hover:underline">
                   {forgiven > 0 ? 'Edit forgiven' : 'Forgive'}
-                </button>
+                </Button>
               </>
             )}
             {share.payee_id !== null && hasActivity && (
-              <button onClick={() => setUnsettleOpen(true)} className="text-xs text-amber-600 hover:underline">
+              <Button variant="unstyled" onClick={() => setUnsettleOpen(true)} className="text-xs text-amber-600 hover:underline">
                 Reset
-              </button>
+              </Button>
             )}
           </div>
 
@@ -290,32 +292,32 @@ function ShareRow({
               <div className="bg-surface rounded-xl shadow-xl p-6 w-80 space-y-3">
                 <h3 className="text-base font-semibold text-fg">Link payment</h3>
                 <label className="block text-sm text-fg-muted">Income transaction</label>
-                <select value={settleTxnId} onChange={e => onTxnSelect(e.target.value)} className="kk-input">
+                <Select value={settleTxnId} onChange={e => onTxnSelect(e.target.value)}>
                   <option value="">Select…</option>
                   {incomeTransactions.map(t => (
                     <option key={t.id} value={t.id}>
                       {t.description ?? t.id.slice(0, 8)} — ₹{t.amount}
                     </option>
                   ))}
-                </select>
+                </Select>
                 {settleTxnId && (
                   <div>
                     <label className="block text-sm text-fg-muted mb-1">
                       Credit amount <span className="text-fg-faint text-xs">(max ₹{fmt(remaining)})</span>
                     </label>
-                    <input type="number" step="0.01" min="0.01" max={remaining}
-                      value={settleAmount} onChange={e => setSettleAmount(e.target.value)} className="kk-input" />
+                    <Input type="number" step="0.01" min="0.01" max={remaining}
+                      value={settleAmount} onChange={e => setSettleAmount(e.target.value)} />
                   </div>
                 )}
                 <div className="flex gap-2">
-                  <button onClick={() => { setSettleOpen(false); setSettleTxnId(''); setSettleAmount('') }}
+                  <Button variant="unstyled" onClick={() => { setSettleOpen(false); setSettleTxnId(''); setSettleAmount('') }}
                     className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm text-fg">
                     Cancel
-                  </button>
-                  <button onClick={handleSettle} disabled={!settleTxnId || !settleAmount || settle.isPending}
+                  </Button>
+                  <Button variant="unstyled" onClick={handleSettle} disabled={!settleTxnId || !settleAmount || settle.isPending}
                     className="flex-1 rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">
                     {settle.isPending ? 'Saving…' : 'Confirm'}
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -330,22 +332,22 @@ function ShareRow({
                   <label className="block text-sm text-fg-muted mb-1">
                     Forgiven amount <span className="text-fg-faint text-xs">(max ₹{fmt(total - paid)})</span>
                   </label>
-                  <input type="number" step="0.01" min="0" max={total - paid}
-                    value={forgiveAmount} onChange={e => setForgiveAmount(e.target.value)} className="kk-input" />
-                  <button onClick={() => setForgiveAmount((total - paid).toFixed(2))}
+                  <Input type="number" step="0.01" min="0" max={total - paid}
+                    value={forgiveAmount} onChange={e => setForgiveAmount(e.target.value)} />
+                  <Button variant="unstyled" onClick={() => setForgiveAmount((total - paid).toFixed(2))}
                     className="text-xs text-accent hover:underline mt-1">
                     Set to full remaining
-                  </button>
+                  </Button>
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={() => { setForgiveOpen(false); setForgiveAmount('') }}
+                  <Button variant="unstyled" onClick={() => { setForgiveOpen(false); setForgiveAmount('') }}
                     className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm text-fg">
                     Cancel
-                  </button>
-                  <button onClick={handleForgive} disabled={!forgiveAmount || forgive.isPending}
+                  </Button>
+                  <Button variant="unstyled" onClick={handleForgive} disabled={!forgiveAmount || forgive.isPending}
                     className="flex-1 rounded-md border border-border bg-surface-3 px-3 py-1.5 text-sm font-medium disabled:opacity-50">
                     {forgive.isPending ? 'Saving…' : 'Set forgiven'}
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

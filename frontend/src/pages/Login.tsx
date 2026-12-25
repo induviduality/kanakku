@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useLogin } from '../api/auth'
@@ -36,7 +38,7 @@ export default function Login() {
             <label htmlFor="email" className="block text-sm font-medium text-gray-700">
               Email
             </label>
-            <input
+            <Input variant="unstyled"
               id="email"
               type="email"
               placeholder="you@example.com"
@@ -68,13 +70,13 @@ export default function Login() {
             </p>
           )}
 
-          <button
+          <Button variant="unstyled"
             type="submit"
             disabled={login.isPending}
             className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             {login.isPending ? 'Signing in…' : 'Sign in'}
-          </button>
+          </Button>
         </form>
       </div>
     </main>

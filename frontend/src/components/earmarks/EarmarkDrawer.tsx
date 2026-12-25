@@ -1,3 +1,7 @@
+import { Button } from '../../ui/atoms/Button'
+import { Input } from '../../ui/atoms/Input'
+import { Select } from '../../ui/atoms/Select'
+import { Textarea } from '../../ui/atoms/Textarea'
 import { useState, useEffect } from 'react'
 import { Trash2, Check, Power } from 'lucide-react'
 import { Drawer } from '../Drawer'
@@ -184,14 +188,14 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                   {earmark.is_active ? 'Active Earmark' : 'Paused / Inactive'}
                 </span>
               </div>
-              <button
+              <Button variant="unstyled"
                 type="button"
                 onClick={handleToggle}
                 className="flex items-center gap-1 text-xs text-accent hover:text-accent-dim transition-colors"
               >
                 <Power className="w-3.5 h-3.5" />
                 {earmark.is_active ? 'Pause' : 'Activate'}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -199,12 +203,12 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
           <div className="space-y-4">
             <div>
               <label className="kk-label block mb-1">Name</label>
-              <input
+              <Input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Emergency Fund, Laptop Savings"
-                className="kk-input w-full"
+                className="w-full"
                 required
               />
             </div>
@@ -216,14 +220,14 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-faint kk-mono">
                     ₹
                   </span>
-                  <input
+                  <Input
                     type="number"
                     step="0.01"
                     min="0.01"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="0.00"
-                    className="kk-input w-full pl-7 kk-mono"
+                    className="w-full pl-7 kk-mono"
                     required
                   />
                 </div>
@@ -231,11 +235,11 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
 
               <div>
                 <label className="kk-label block mb-1">Currency</label>
-                <input
+                <Input
                   type="text"
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="kk-input w-full uppercase"
+                  className="w-full uppercase"
                   maxLength={5}
                   required
                 />
@@ -247,10 +251,10 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
               <label className="kk-label block mb-1">
                 Account <span className="text-fg-faint text-[11px]">(Optional tag)</span>
               </label>
-              <select
+              <Select
                 value={accountId}
                 onChange={(e) => setAccountId(e.target.value)}
-                className="kk-input w-full"
+                className="w-full"
               >
                 <option value="">General (No account tag)</option>
                 {assetAccounts.map((acc: Account) => (
@@ -258,7 +262,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                     {acc.name} ({acc.currency})
                   </option>
                 ))}
-              </select>
+              </Select>
               <p className="text-[11px] text-fg-faint mt-1">
                 Conceptually links this earmark to an account. Real balance is not reduced.
               </p>
@@ -269,10 +273,10 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                 Savings Goal / Piggy Bank{' '}
                 <span className="text-fg-faint text-[11px]">(Optional)</span>
               </label>
-              <select
+              <Select
                 value={piggyBankId}
                 onChange={(e) => setPiggyBankId(e.target.value)}
-                className="kk-input w-full"
+                className="w-full"
               >
                 <option value="">None</option>
                 {piggyBanks
@@ -282,7 +286,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                       {pig.name} (Target: ₹{parseFloat(pig.target_amount).toLocaleString('en-IN')})
                     </option>
                   ))}
-              </select>
+              </Select>
               <p className="text-[11px] text-fg-faint mt-1">
                 Directly funds this goal without requiring a transfer transaction.
               </p>
@@ -292,12 +296,12 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="kk-label block mb-1">Icon / Emoji</label>
-                <input
+                <Input
                   type="text"
                   value={icon}
                   onChange={(e) => setIcon(e.target.value)}
                   placeholder="e.g. 🛡️, 💻, ✈️"
-                  className="kk-input w-full text-center"
+                  className="w-full text-center"
                   maxLength={10}
                 />
               </div>
@@ -306,7 +310,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                 <label className="kk-label block mb-1">Color Tag</label>
                 <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
                   {PRESET_COLORS.map((c) => (
-                    <button
+                    <Button variant="unstyled"
                       key={c}
                       type="button"
                       onClick={() => setColor(c)}
@@ -314,7 +318,7 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
                       style={{ backgroundColor: c }}
                     >
                       {color === c && <Check className="w-3 h-3 text-white stroke-[3]" />}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -322,44 +326,44 @@ export function EarmarkDrawer({ open, earmarkId, onClose }: Props) {
 
             <div>
               <label className="kk-label block mb-1">Notes</label>
-              <textarea
+              <Textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Optional notes or context..."
                 rows={2}
-                className="kk-input w-full resize-none"
+                className="w-full resize-none"
               />
             </div>
           </div>
 
           {/* Form buttons */}
           <div className="pt-3 flex items-center gap-3">
-            <button
+            <Button
               type="submit"
               disabled={createEarmark.isPending || patchEarmark.isPending}
-              className="kk-btn kk-btn-primary flex-1 py-2.5"
+              className="kk-btn flex-1 py-2.5"
             >
               {isEdit ? 'Save changes' : 'Create Earmark'}
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               type="button"
               onClick={onClose}
               className="kk-btn kk-btn-secondary py-2.5"
             >
               Cancel
-            </button>
+            </Button>
           </div>
 
           {/* Delete action for edit mode */}
           {isEdit && earmark && (
             <div className="pt-4 border-t border-border">
-              <button
+              <Button variant="unstyled"
                 type="button"
                 onClick={() => setDeleteOpen(true)}
                 className="flex items-center gap-1.5 text-xs text-negative-dim hover:underline"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Delete earmark
-              </button>
+              </Button>
             </div>
           )}
         </form>

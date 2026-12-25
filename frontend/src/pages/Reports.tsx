@@ -1,3 +1,5 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useGetDashboards, useCreateDashboard, useDeleteDashboard } from '../api/reports'
@@ -15,13 +17,13 @@ function DashboardCard({ dashboard, onDelete }: { dashboard: Dashboard; onDelete
             <p className="text-sm text-gray-500 mt-0.5">{dashboard.description}</p>
           )}
         </div>
-        <button
+        <Button variant="unstyled"
           onClick={onDelete}
           className="text-gray-400 hover:text-red-500 text-sm ml-2"
           aria-label={`Delete dashboard ${dashboard.name}`}
         >
           ✕
-        </button>
+        </Button>
       </div>
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <Link
@@ -64,19 +66,19 @@ export default function Reports() {
           <h1 className="text-xl font-bold text-gray-900">Reports</h1>
           <p className="text-sm text-gray-500 mt-0.5">Custom dashboards with SQL-powered widgets</p>
         </div>
-        <button
+        <Button variant="unstyled"
           onClick={() => setShowCreate(true)}
           className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
           aria-label="Create new dashboard"
         >
           + New Dashboard
-        </button>
+        </Button>
       </div>
 
       {showCreate && (
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 space-y-3" role="form" aria-label="Create dashboard form">
           <h2 className="font-semibold text-gray-900">New Dashboard</h2>
-          <input
+          <Input variant="unstyled"
             type="text"
             placeholder="Dashboard name"
             value={newName}
@@ -84,7 +86,7 @@ export default function Reports() {
             className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             aria-label="Dashboard name"
           />
-          <input
+          <Input variant="unstyled"
             type="text"
             placeholder="Description (optional)"
             value={newDesc}
@@ -93,16 +95,16 @@ export default function Reports() {
             aria-label="Dashboard description"
           />
           <div className="flex gap-2 justify-end">
-            <button onClick={() => setShowCreate(false)} className="px-3 py-1.5 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+            <Button variant="unstyled" onClick={() => setShowCreate(false)} className="px-3 py-1.5 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button variant="unstyled"
               onClick={handleCreate}
               disabled={!newName.trim() || createDashboard.isPending}
               className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50"
             >
               Create
-            </button>
+            </Button>
           </div>
         </div>
       )}

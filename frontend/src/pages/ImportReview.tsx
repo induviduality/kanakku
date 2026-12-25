@@ -1,3 +1,6 @@
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import { Link, useParams } from '@tanstack/react-router'
 import {
@@ -163,16 +166,16 @@ function DuplicateResolveModal({
             </p>
           )}
           <div className="space-y-2 pt-1">
-            <button
+            <Button variant="unstyled"
               onClick={handleKeepExisting}
               disabled={isBusy}
               className="w-full text-left rounded-lg border border-border/50 px-4 py-3 text-sm hover:bg-surface-2 transition-colors disabled:opacity-50"
             >
               <p className="font-medium text-fg">Keep existing</p>
               <p className="text-xs text-fg-faint mt-0.5">Discard the import — keep the transaction already in your records.</p>
-            </button>
+            </Button>
 
-            <button
+            <Button variant="unstyled"
               onClick={handleImportSeparate}
               disabled={isBusy || noAccount}
               title={noAccount ? 'Select an account first' : undefined}
@@ -182,10 +185,10 @@ function DuplicateResolveModal({
               <p className="text-xs text-warning-dim mt-0.5">
                 Creates an additional transaction. This may cause account balance discrepancies.
               </p>
-            </button>
+            </Button>
 
             {duplicateIds.length > 0 && (
-              <button
+              <Button variant="unstyled"
                 onClick={() => setReplaceConfirmOpen(true)}
                 disabled={isBusy || noAccount}
                 title={noAccount ? 'Select an account first' : undefined}
@@ -195,13 +198,13 @@ function DuplicateResolveModal({
                 <p className="text-xs text-negative-dim mt-0.5">
                   Soft-deletes the matched {duplicateIds.length === 1 ? 'transaction' : 'transactions'} and imports this one in its place.
                 </p>
-              </button>
+              </Button>
             )}
           </div>
         </div>
 
         <div className="px-5 py-3 border-t border-border/50 flex justify-end">
-          <button onClick={onClose} className="kk-btn-ghost text-sm">Cancel</button>
+          <Button variant="ghost" onClick={onClose} className="text-sm">Cancel</Button>
         </div>
       </div>
 
@@ -323,7 +326,7 @@ function RecordRow({
     <tr className={`border-b border-border/50 hover:bg-surface-2/40 transition-colors ${isFailed ? 'bg-negative/5' : ''}`}>
       <td className="px-3 py-2.5">
         {isSelectable && (
-          <input
+          <Input variant="unstyled"
             type="checkbox"
             aria-label={`select record ${record.id}`}
             checked={selected}
@@ -337,13 +340,13 @@ function RecordRow({
       </td>
       <td className="px-3 py-2.5 text-sm max-w-[280px]">
         {editing ? (
-          <input
+          <Input
             value={description}
             onChange={e => setDescription(e.target.value)}
-            className="kk-input h-7 text-xs"
+            className="h-7 text-xs"
           />
         ) : editingName ? (
-          <input
+          <Input
             autoFocus
             value={description}
             onChange={e => setDescription(e.target.value)}
@@ -352,7 +355,7 @@ function RecordRow({
               if (e.key === 'Enter') { e.preventDefault(); saveNameEdit() }
               if (e.key === 'Escape') { setDescription(parsedField(record, 'description')); setEditingName(false) }
             }}
-            className="kk-input h-7 text-xs w-full"
+            className="h-7 text-xs w-full"
           />
         ) : (
           <>
@@ -373,12 +376,12 @@ function RecordRow({
       </td>
       <td className="px-3 py-2.5 text-right">
         {editing ? (
-          <input
+          <Input
             type="number"
             step="0.01"
             value={amount}
             onChange={e => setAmount(e.target.value)}
-            className="kk-input h-7 text-xs w-28 text-right"
+            className="h-7 text-xs w-28 text-right"
           />
         ) : (
           <span className="text-sm font-medium kk-mono text-fg">
@@ -389,28 +392,28 @@ function RecordRow({
       <td className="px-3 py-2.5">
         {editing ? (
           <div className="flex flex-col gap-1">
-            <select
+            <Select
               value={type}
               onChange={e => setType(e.target.value)}
-              className="kk-input h-7 text-xs w-36"
+              className="h-7 text-xs w-36"
             >
               <option value="expense">expense</option>
               <option value="income">income</option>
               <option value="transfer">transfer</option>
               <option value="opening_balance">opening balance</option>
-            </select>
+            </Select>
             {type === 'transfer' && (
-              <select
+              <Select
                 aria-label="destination account"
                 value={toAccountId}
                 onChange={e => setToAccountId(e.target.value)}
-                className="kk-input h-7 text-xs w-36"
+                className="h-7 text-xs w-36"
               >
                 <option value="">To account…</option>
                 {destAccounts.map(a => (
                   <option key={a.id} value={a.id}>{a.name}</option>
                 ))}
-              </select>
+              </Select>
             )}
           </div>
         ) : (
@@ -440,40 +443,40 @@ function RecordRow({
         {isPending && (
           editing ? (
             <div className="flex gap-1">
-              <button
+              <Button
                 onClick={saveEdit}
                 disabled={patchMutation.isPending}
-                className="kk-btn-primary h-7 text-xs px-2 disabled:opacity-50"
+                className="h-7 text-xs px-2 disabled:opacity-50"
               >
                 Save
-              </button>
-              <button onClick={() => setEditing(false)} className="kk-btn-ghost h-7 text-xs px-2">
+              </Button>
+              <Button variant="ghost" onClick={() => setEditing(false)} className="h-7 text-xs px-2">
                 Cancel
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="flex gap-1.5 items-center">
               {record.status === 'duplicate' && onResolve ? (
-                <button
+                <Button variant="unstyled"
                   onClick={onResolve}
                   className="text-xs font-medium text-warning-dim hover:underline whitespace-nowrap"
                 >
                   Resolve
-                </button>
+                </Button>
               ) : (
-                <button onClick={() => setEditing(true)} className="text-xs text-accent hover:underline">
+                <Button variant="unstyled" onClick={() => setEditing(true)} className="text-xs text-accent hover:underline">
                   Edit
-                </button>
+                </Button>
               )}
               {suggestion && txnType === 'expense' && (
-                <button
+                <Button variant="unstyled"
                   onClick={applySuggestion}
                   disabled={patchMutation.isPending}
                   title="This debit matches a recent credit on your card/loan — likely the bill payment."
                   className="text-xs font-medium text-accent hover:underline whitespace-nowrap disabled:opacity-50"
                 >
                   ↔ Transfer to {suggestion.to_account_name}?
-                </button>
+                </Button>
               )}
             </div>
           )
@@ -588,7 +591,7 @@ export default function ImportReview() {
         {/* Account selector */}
         <div className="mt-3 flex items-center gap-2">
           <label className="text-xs text-fg-faint shrink-0" htmlFor="batch-account">Account</label>
-          <select
+          <Select
             id="batch-account"
             value={batch.account_id ?? ''}
             onChange={e => patchBatchMutation.mutate(
@@ -599,13 +602,13 @@ export default function ImportReview() {
               },
             )}
             disabled={patchBatchMutation.isPending}
-            className="kk-input h-7 text-xs max-w-xs"
+            className="h-7 text-xs max-w-xs"
           >
             <option value="">— select account —</option>
             {accounts.filter(a => !a.deleted_at).map(a => (
               <option key={a.id} value={a.id}>{a.name}</option>
             ))}
-          </select>
+          </Select>
         </div>
 
         {!batch.account_id && (
@@ -618,7 +621,7 @@ export default function ImportReview() {
       {/* Tabs */}
       <div className="kk-seg mb-4 self-start inline-flex">
         {TABS.map(({ status, label }) => (
-          <button
+          <Button variant="unstyled"
             key={status}
             onClick={() => { setActiveTab(status); setSelectedIds(new Set()) }}
             data-active={activeTab === status}
@@ -627,7 +630,7 @@ export default function ImportReview() {
             role="tab"
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -637,31 +640,31 @@ export default function ImportReview() {
           <span className="text-xs text-fg-faint">
             {selectedIds.size > 0 ? `${selectedIds.size} selected` : `${records.length} records`}
           </span>
-          <button
+          <Button
             onClick={() => confirmSelected(false)}
             disabled={confirmMutation.isPending || !batch.account_id}
             title={!batch.account_id ? 'Select an account first' : undefined}
-            className="kk-btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="disabled:opacity-50 disabled:cursor-not-allowed"
           >
             ✓ Confirm
-          </button>
+          </Button>
           {hasDuplicates && (
-            <button
+            <Button variant="ghost"
               onClick={() => confirmSelected(true)}
               disabled={confirmMutation.isPending || !batch.account_id}
               title={!batch.account_id ? 'Select an account first' : undefined}
-              className="kk-btn-ghost disabled:opacity-50 disabled:cursor-not-allowed"
+              className="disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Force confirm all
-            </button>
+            </Button>
           )}
-          <button
+          <Button variant="destructive"
             onClick={() => setRejectConfirmOpen(true)}
             disabled={rejectMutation.isPending}
-            className="kk-btn-danger disabled:opacity-50"
+            className="disabled:opacity-50"
           >
             ✕ Reject
-          </button>
+          </Button>
         </div>
       )}
 
@@ -703,7 +706,7 @@ export default function ImportReview() {
               <tr className="text-[10px] font-semibold uppercase tracking-wider text-fg-faint">
                 <th className="px-3 py-2.5 w-8">
                   {isPendingTab && (
-                    <input
+                    <Input variant="unstyled"
                       type="checkbox"
                       aria-label="select all"
                       checked={selectedIds.size === records.length && records.length > 0}

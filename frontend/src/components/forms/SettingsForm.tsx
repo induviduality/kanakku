@@ -1,3 +1,5 @@
+import { Select } from '../../ui/atoms/Select'
+import { Button } from '../../ui/atoms/Button'
 import { useState, useEffect } from 'react'
 import type { UserSettings, SettingsPatch } from '../../api/settings'
 
@@ -54,7 +56,7 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
         <label htmlFor="currency" className="block text-sm font-medium text-gray-700">
           Primary currency
         </label>
-        <select
+        <Select variant="unstyled"
           id="currency"
           value={currency}
           onChange={(e) => setCurrency(e.target.value)}
@@ -63,14 +65,14 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
           {CURRENCIES.map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div>
         <label htmlFor="timezone" className="block text-sm font-medium text-gray-700">
           Timezone
         </label>
-        <select
+        <Select variant="unstyled"
           id="timezone"
           value={timezone}
           onChange={(e) => setTimezone(e.target.value)}
@@ -79,14 +81,14 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
           {TIMEZONES.map((tz) => (
             <option key={tz} value={tz}>{tz}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div>
         <label htmlFor="date-format" className="block text-sm font-medium text-gray-700">
           Date format
         </label>
-        <select
+        <Select variant="unstyled"
           id="date-format"
           value={dateFormat}
           onChange={(e) => setDateFormat(e.target.value)}
@@ -95,14 +97,14 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
           {DATE_FORMATS.map((f) => (
             <option key={f} value={f}>{f}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div>
         <label htmlFor="number-format" className="block text-sm font-medium text-gray-700">
           Number format
         </label>
-        <select
+        <Select variant="unstyled"
           id="number-format"
           value={numberFormat}
           onChange={(e) => setNumberFormat(e.target.value)}
@@ -111,17 +113,17 @@ export default function SettingsForm({ settings, onSave, isSaving }: Props) {
           {NUMBER_FORMATS.map((f) => (
             <option key={f} value={f}>{f}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="flex items-center gap-3">
-        <button
+        <Button variant="unstyled"
           type="submit"
           disabled={isSaving}
           className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
         >
           {isSaving ? 'Saving…' : 'Save settings'}
-        </button>
+        </Button>
         {saved && <span className="text-sm text-green-600">Saved!</span>}
       </div>
     </form>

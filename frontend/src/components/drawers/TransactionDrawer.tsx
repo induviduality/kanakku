@@ -1,3 +1,4 @@
+import { Button } from '../../ui/atoms/Button'
 import { useState } from 'react'
 import { Drawer, DrawerSection, DrawerRow } from '../Drawer'
 import { type Transaction, type TransactionType } from '../../api/transactions'
@@ -160,13 +161,13 @@ export function TransactionDrawer({ transaction: txn, splitId, splitTitle, onClo
           {/* Linked Split */}
           {split && (
             <DrawerSection label="Linked Split">
-              <button
+              <Button variant="unstyled"
                 onClick={() => setSplitDrawerOpen(true)}
                 className="kk-panel w-full text-left hover:border-accent/40 transition-colors cursor-pointer"
               >
                 <p className="text-sm text-fg">{splitTitle ?? '—'}</p>
                 <p className="text-xs text-accent mt-1">View split details →</p>
-              </button>
+              </Button>
             </DrawerSection>
           )}
 

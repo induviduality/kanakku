@@ -1,3 +1,7 @@
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
+import { Textarea } from '../ui/atoms/Textarea'
+import { Button } from '../ui/atoms/Button'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from '@tanstack/react-router'
 import {
@@ -88,7 +92,7 @@ export default function SubscriptionFormPage() {
           <label htmlFor="name" className="block text-sm font-medium text-gray-700">
             Name
           </label>
-          <input
+          <Input variant="unstyled"
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -101,7 +105,7 @@ export default function SubscriptionFormPage() {
             <label htmlFor="amount" className="block text-sm font-medium text-gray-700">
               Amount
             </label>
-            <input
+            <Input variant="unstyled"
               id="amount"
               type="number"
               step="0.01"
@@ -115,7 +119,7 @@ export default function SubscriptionFormPage() {
             <label htmlFor="currency" className="block text-sm font-medium text-gray-700">
               Currency
             </label>
-            <input
+            <Input variant="unstyled"
               id="currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
@@ -129,7 +133,7 @@ export default function SubscriptionFormPage() {
             <label htmlFor="billing-cycle" className="block text-sm font-medium text-gray-700">
               Billing cycle
             </label>
-            <select
+            <Select variant="unstyled"
               id="billing-cycle"
               value={billingCycle}
               onChange={(e) => setBillingCycle(e.target.value as BillingCycle)}
@@ -138,13 +142,13 @@ export default function SubscriptionFormPage() {
               {(['daily', 'weekly', 'monthly', 'quarterly', 'yearly'] as const).map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
-            </select>
+            </Select>
           </div>
           <div>
             <label htmlFor="billing-day" className="block text-sm font-medium text-gray-700">
               Billing day
             </label>
-            <input
+            <Input variant="unstyled"
               id="billing-day"
               type="number"
               min="0"
@@ -159,7 +163,7 @@ export default function SubscriptionFormPage() {
           <label htmlFor="account" className="block text-sm font-medium text-gray-700">
             Account
           </label>
-          <select
+          <Select variant="unstyled"
             id="account"
             value={accountId}
             onChange={(e) => setAccountId(e.target.value)}
@@ -170,13 +174,13 @@ export default function SubscriptionFormPage() {
             {accounts.map((a) => (
               <option key={a.id} value={a.id}>{a.name}</option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label htmlFor="sub-url" className="block text-sm font-medium text-gray-700">
             URL (optional)
           </label>
-          <input
+          <Input variant="unstyled"
             id="sub-url"
             type="url"
             value={url}
@@ -188,7 +192,7 @@ export default function SubscriptionFormPage() {
           <label htmlFor="notes" className="block text-sm font-medium text-gray-700">
             Notes (optional)
           </label>
-          <textarea
+          <Textarea variant="unstyled"
             id="notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -203,13 +207,13 @@ export default function SubscriptionFormPage() {
           >
             Cancel
           </Link>
-          <button
+          <Button variant="unstyled"
             type="submit"
             disabled={isLoading}
             className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             {isEdit ? 'Save' : 'Create'}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

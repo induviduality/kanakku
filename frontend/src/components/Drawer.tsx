@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 
@@ -23,12 +24,12 @@ export function Drawer({ open, onClose, title, children, headerAction }: DrawerP
             <div className="flex items-center gap-1">
               {headerAction}
               <Dialog.Close asChild>
-                <button
+                <Button variant="unstyled"
                   className="rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
                   aria-label="Close"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </Button>
               </Dialog.Close>
             </div>
           </div>

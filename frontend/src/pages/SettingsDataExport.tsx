@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useTriggerExport, useGetExportJob } from '../api/portability'
 
@@ -25,7 +26,7 @@ export default function SettingsDataExport() {
         </p>
       </div>
 
-      <button
+      <Button variant="unstyled"
         onClick={handleExport}
         disabled={trigger.isPending || status === 'pending' || status === 'running'}
         className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50"
@@ -34,7 +35,7 @@ export default function SettingsDataExport() {
         {trigger.isPending || status === 'pending' || status === 'running'
           ? 'Exporting…'
           : 'Export My Data'}
-      </button>
+      </Button>
 
       {status === 'done' && downloadUrl && (
         <div className="rounded-lg border border-green-200 bg-green-50 p-4 space-y-2">

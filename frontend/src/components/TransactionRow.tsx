@@ -1,3 +1,4 @@
+import { Input } from '../ui/atoms/Input'
 import type { Transaction } from '../api/transactions'
 
 export interface TransactionRowProps {
@@ -47,7 +48,7 @@ export function TransactionRow({
       }`}
     >
       {showCheckbox && (
-        <input
+        <Input variant="unstyled"
           type="checkbox"
           checked={isSelected}
           onChange={() => {}}

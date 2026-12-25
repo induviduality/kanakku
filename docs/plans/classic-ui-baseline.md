@@ -29,3 +29,8 @@ Use `ui-overhaul.md` sections 2 and 3 for the route/feature inventory. Begin wit
 - Desktop and mobile snapshots for dashboard, login, payees, tags, new transaction, tag create and tag confirm (14 comparisons) use the same fixed date, viewport and mock fixtures. Comparing RGB screenshot differences above intensity 8, 12 files are 0.000% changed, login mobile is 0.001%, and dashboard desktop is 0.051%. No structural visual change was identified.
 - Browser smoke test on the mock API: create/delete tag, success feedback, confirmation cancel, payee search, and opening/closing the payee detail drawer all work. Full real-API flows and broader screenshot coverage remain pending.
 - Component gallery: run the existing Vite development server and open `/ui-gallery.html`. It renders native shared controls and the existing confirmation/empty patterns independently of authentication and has no application data dependency.
+
+## A1 native control migration verification
+
+- Build passes. Full unit test JSON comparison against the first A1 slice: 309 passed, 221 failed, identical failed test names and no new failures.
+- Desktop/mobile comparisons for login, dashboard, transactions/list and create, accounts, tags, budget/goal/subscription create and upload: 20 screenshots, maximum changed pixels above intensity 8 was 0.153%. Other captured forms and list views are unchanged above this threshold. Screenshots used the same local date, timezone and fixture settings.

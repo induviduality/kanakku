@@ -1,3 +1,5 @@
+import { Button } from '../ui/atoms/Button'
+import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import { useGetLLMActivity, type LLMActivityLog } from '../api/settings'
 
@@ -9,14 +11,14 @@ function SummaryCell({ log }: { log: LLMActivityLog }) {
   const preview = JSON.stringify(log.payload_summary)
   return (
     <td className="px-4 py-3 text-sm text-gray-700 max-w-xs">
-      <button
+      <Button variant="unstyled"
         className="text-left hover:underline text-indigo-600"
         onClick={() => setExpanded((e) => !e)}
         aria-expanded={expanded}
         aria-label="Toggle payload summary"
       >
         {expanded ? '▲ hide' : '▼ show'}
-      </button>
+      </Button>
       {expanded && (
         <pre className="mt-1 whitespace-pre-wrap break-all text-xs bg-gray-50 p-2 rounded">
           {JSON.stringify(log.payload_summary, null, 2)}
@@ -62,7 +64,7 @@ export default function SettingsLLMActivity() {
           <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor="op-filter">
             Operation
           </label>
-          <select
+          <Select variant="unstyled"
             id="op-filter"
             value={operation}
             onChange={(e) => setOperation(e.target.value)}
@@ -71,13 +73,13 @@ export default function SettingsLLMActivity() {
             {OPERATIONS.map((op) => (
               <option key={op} value={op}>{op || 'All'}</option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor="be-filter">
             Backend
           </label>
-          <select
+          <Select variant="unstyled"
             id="be-filter"
             value={backend}
             onChange={(e) => setBackend(e.target.value)}
@@ -86,7 +88,7 @@ export default function SettingsLLMActivity() {
             {BACKENDS.map((be) => (
               <option key={be} value={be}>{be || 'All'}</option>
             ))}
-          </select>
+          </Select>
         </div>
       </div>
 

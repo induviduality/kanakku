@@ -1,3 +1,6 @@
+import { Button } from '../../ui/atoms/Button'
+import { Input } from '../../ui/atoms/Input'
+import { Textarea } from '../../ui/atoms/Textarea'
 import { useState } from 'react'
 import type { Widget } from '../../api/reports'
 import { useRunQuery } from '../../api/reports'
@@ -77,7 +80,7 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
           <h2 className="text-base font-semibold text-gray-900">
             {initial?.id ? 'Edit Widget' : 'New Widget'}
           </h2>
-          <button onClick={onCancel} className="text-gray-400 hover:text-gray-600 text-lg">✕</button>
+          <Button variant="unstyled" onClick={onCancel} className="text-gray-400 hover:text-gray-600 text-lg">✕</Button>
         </div>
 
         <div className="flex-1 overflow-hidden flex">
@@ -92,7 +95,7 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
             {/* Title */}
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">Widget title</label>
-              <input
+              <Input variant="unstyled"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -106,12 +109,12 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-medium text-gray-700">SQL Query</label>
-                <button
+                <Button variant="unstyled"
                   className="text-xs text-indigo-600 hover:underline"
                   onClick={() => setShowSchema((p) => !p)}
                 >
                   {showSchema ? 'Hide schema' : 'Show schema'}
-                </button>
+                </Button>
               </div>
 
               {/* Starter queries */}
@@ -152,7 +155,7 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
               <label className="block text-xs font-medium text-gray-700 mb-1">Visualization type</label>
               <div className="flex gap-2 flex-wrap" role="radiogroup" aria-label="Visualization type">
                 {VIZ_TYPES.map((vt) => (
-                  <button
+                  <Button variant="unstyled"
                     key={vt.value}
                     role="radio"
                     aria-checked={vizType === vt.value}
@@ -164,7 +167,7 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
                     }`}
                   >
                     {vt.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -175,7 +178,7 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
                 <label className="block text-xs font-medium text-gray-700 mb-1">
                   Chart config (JSON)
                 </label>
-                <textarea
+                <Textarea variant="unstyled"
                   value={vizConfig}
                   onChange={(e) => setVizConfig(e.target.value)}
                   rows={4}
@@ -189,17 +192,17 @@ export default function WidgetEditor({ initial, onSave, onCancel }: WidgetEditor
         </div>
 
         <div className="flex justify-end gap-3 px-5 py-4 border-t border-gray-200">
-          <button onClick={onCancel} className="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+          <Button variant="unstyled" onClick={onCancel} className="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled"
             onClick={handleSave}
             disabled={!title.trim() || !query.trim()}
             className="px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50"
             aria-label="Save widget"
           >
             Save Widget
-          </button>
+          </Button>
         </div>
       </div>
     </div>

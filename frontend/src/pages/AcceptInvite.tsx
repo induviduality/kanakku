@@ -1,3 +1,5 @@
+import { Input } from '../ui/atoms/Input'
+import { Button } from '../ui/atoms/Button'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
@@ -77,7 +79,7 @@ export default function AcceptInvite() {
             <label htmlFor="email" className="block text-sm font-medium text-gray-700">
               Email
             </label>
-            <input
+            <Input variant="unstyled"
               id="email"
               type="email"
               placeholder="you@example.com"
@@ -110,13 +112,13 @@ export default function AcceptInvite() {
             </p>
           )}
 
-          <button
+          <Button variant="unstyled"
             type="submit"
             disabled={accept.isPending}
             className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             {accept.isPending ? 'Creating account…' : 'Create account'}
-          </button>
+          </Button>
         </form>
       </div>
     </main>

@@ -1,3 +1,6 @@
+import { Input } from '../ui/atoms/Input'
+import { Select } from '../ui/atoms/Select'
+import { Button } from '../ui/atoms/Button'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useUploadPdf } from '../api/imports'
@@ -59,7 +62,7 @@ export default function ImportUpload() {
               : 'border-border hover:border-border-strong hover:bg-surface-2'
           }`}
         >
-          <input
+          <Input variant="unstyled"
             ref={fileRef}
             type="file"
             accept=".pdf,application/pdf"
@@ -88,17 +91,16 @@ export default function ImportUpload() {
         {/* Account */}
         <div>
           <label className="kk-label" htmlFor="account">Account</label>
-          <select
+          <Select
             id="account"
             value={accountId}
             onChange={e => setAccountId(e.target.value)}
-            className="kk-input"
           >
             <option value="">Select account (optional)</option>
             {accounts.filter(a => !a.deleted_at).map(a => (
               <option key={a.id} value={a.id}>{a.name}</option>
             ))}
-          </select>
+          </Select>
         </div>
 
         {/* Password */}
@@ -121,13 +123,13 @@ export default function ImportUpload() {
 
         <div className="flex justify-end gap-2 pt-1">
           <Link to="/imports" className="kk-btn-ghost">Cancel</Link>
-          <button
+          <Button
             type="submit"
             disabled={!file || uploadMutation.isPending}
-            className="kk-btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {uploadMutation.isPending ? 'Uploading…' : 'Upload & Parse'}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

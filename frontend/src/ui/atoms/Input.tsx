@@ -6,5 +6,5 @@ interface InputProps extends ComponentPropsWithRef<'input'> {
 
 export function Input({ variant = 'default', className, ...props }: InputProps) {
   const classes = [variant === 'default' ? 'kk-input' : '', className].filter(Boolean).join(' ')
-  return <input {...props} className={classes} />
+  return <input {...props} className={classes || undefined} />
 }

@@ -1,3 +1,7 @@
+import { Button } from '../../ui/atoms/Button'
+import { Input } from '../../ui/atoms/Input'
+import { Select } from '../../ui/atoms/Select'
+import { Textarea } from '../../ui/atoms/Textarea'
 import { useEffect, useState } from 'react'
 import type { SpendingClassification, Transaction, TransactionCreate, TransactionPatch, TransactionType } from '../../api/transactions'
 import { SPENDING_CLASSIFICATION_LABELS } from '../../api/transactions'
@@ -169,7 +173,7 @@ export default function TransactionForm({
         <label className="block text-sm font-medium text-fg-muted mb-1">Type</label>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Transaction type">
           {TYPE_OPTIONS.map((t) => (
-            <button
+            <Button variant="unstyled"
               key={t}
               type="button"
               onClick={() => setType(t)}
@@ -183,7 +187,7 @@ export default function TransactionForm({
               aria-pressed={type === t}
             >
               {t === 'opening_balance' ? 'Opening Balance' : t.charAt(0).toUpperCase() + t.slice(1)}
-            </button>
+            </Button>
           ))}
         </div>
         {type === 'opening_balance' && (
@@ -196,13 +200,13 @@ export default function TransactionForm({
       {/* Date/time */}
       <div>
         <label htmlFor="txn-date" className="block text-sm font-medium text-fg-muted">Date & Time</label>
-        <input
+        <Input
           id="txn-date"
           type="datetime-local"
           value={transactedAt}
           onChange={(e) => setTransactedAt(e.target.value)}
           required
-          className="mt-1 kk-input"
+          className="mt-1"
         />
       </div>
 
@@ -210,7 +214,7 @@ export default function TransactionForm({
       <div>
         <label htmlFor="txn-amount" className="block text-sm font-medium text-fg-muted">Amount</label>
         <div className="mt-1 flex gap-2">
-          <input
+          <Input
             id="txn-amount"
             type="number"
             step="0.01"
@@ -219,16 +223,16 @@ export default function TransactionForm({
             onChange={(e) => setAmount(e.target.value)}
             required
             placeholder="0.00"
-            className="kk-input flex-1"
+            className="flex-1"
           />
-          <input
+          <Input
             id="txn-currency"
             type="text"
             value={currency}
             onChange={(e) => setCurrency(e.target.value.toUpperCase())}
             placeholder="INR"
             maxLength={10}
-            className="kk-input w-20"
+            className="w-20"
             aria-label="Currency"
           />
         </div>
@@ -239,12 +243,12 @@ export default function TransactionForm({
         <label htmlFor="txn-account" className="block text-sm font-medium text-fg-muted">
           {type === 'transfer' ? 'From Account' : 'Account'}
         </label>
-        <select
+        <Select
           id="txn-account"
           value={accountId}
           onChange={(e) => setAccountId(e.target.value)}
           required
-          className="mt-1 kk-input"
+          className="mt-1"
         >
           <option value="">Select account…</option>
           {accounts
@@ -253,25 +257,25 @@ export default function TransactionForm({
             .map((a) => (
               <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>
             ))}
-        </select>
+        </Select>
       </div>
 
       {/* To account (transfers only) */}
       {type === 'transfer' && (
         <div>
           <label htmlFor="txn-to-account" className="block text-sm font-medium text-fg-muted">To Account</label>
-          <select
+          <Select
             id="txn-to-account"
             value={toAccountId}
             onChange={(e) => setToAccountId(e.target.value)}
             required
-            className="mt-1 kk-input"
+            className="mt-1"
           >
             <option value="">Select destination…</option>
             {accounts.filter((a) => !a.deleted_at && a.is_active && a.id !== accountId).map((a) => (
               <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>
             ))}
-          </select>
+          </Select>
         </div>
       )}
 
@@ -332,33 +336,33 @@ export default function TransactionForm({
       {/* Description */}
       <div>
         <label htmlFor="txn-desc" className="block text-sm font-medium text-fg-muted">Description</label>
-        <input
+        <Input
           id="txn-desc"
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="What was this for?"
-          className="mt-1 kk-input"
+          className="mt-1"
         />
       </div>
 
       {/* Reference / UTR */}
       <div>
         <label htmlFor="txn-ref" className="block text-sm font-medium text-fg-muted">Ref / UTR</label>
-        <input
+        <Input
           id="txn-ref"
           type="text"
           value={externalRef}
           onChange={(e) => setExternalRef(e.target.value)}
           placeholder="UPI ref, UTR, cheque no., …"
-          className="mt-1 kk-input"
+          className="mt-1"
         />
       </div>
 
       {/* Notes */}
       <div>
         <label htmlFor="txn-notes" className="block text-sm font-medium text-fg-muted">Notes</label>
-        <textarea
+        <Textarea variant="unstyled"
           id="txn-notes"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
@@ -425,13 +429,13 @@ export default function TransactionForm({
           <label htmlFor="txn-classification" className="block text-sm font-medium text-fg-muted">
             Spending Classification
           </label>
-          <select
+          <Select
             id="txn-classification"
             value={spendingClassification ?? ''}
             onChange={(e) =>
               setSpendingClassification((e.target.value as SpendingClassification) || null)
             }
-            className="mt-1 kk-input"
+            className="mt-1"
           >
             <option value="">— unclassified —</option>
             {(Object.entries(SPENDING_CLASSIFICATION_LABELS) as [SpendingClassification, string][]).map(
@@ -439,19 +443,19 @@ export default function TransactionForm({
                 <option key={value} value={value}>{label}</option>
               )
             )}
-          </select>
+          </Select>
         </div>
       )}
 
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
-      <button
+      <Button variant="unstyled"
         type="submit"
         disabled={isSubmitting}
         className="w-full rounded-md bg-accent-dim px-4 py-2 text-sm font-semibold text-white hover:bg-accent disabled:opacity-50"
       >
         {isSubmitting ? 'Saving…' : submitLabel}
-      </button>
+      </Button>
     </form>
   )
 }

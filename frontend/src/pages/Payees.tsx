@@ -1,3 +1,5 @@
+import { Button } from '../ui/atoms/Button'
+import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import { Eye, Pencil, Trash2 } from 'lucide-react'
 import { usePayees, useCreatePayee, usePatchPayee, useDeletePayee, type Payee } from '../api/payees'
@@ -74,12 +76,12 @@ export default function Payees() {
     <main className="p-6 max-w-4xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Payees</h1>
-        <button
+        <Button variant="unstyled"
           onClick={() => setCreateOpen(true)}
           className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           Add payee
-        </button>
+        </Button>
       </div>
 
       <div className="mb-4">
@@ -122,7 +124,7 @@ export default function Payees() {
         <form onSubmit={handleCreate} className="space-y-4">
           <div>
             <label htmlFor="payee-name" className="block text-sm font-medium text-gray-700">Name</label>
-            <input
+            <Input variant="unstyled"
               id="payee-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -132,7 +134,7 @@ export default function Payees() {
           </div>
           <div>
             <label htmlFor="payee-type" className="block text-sm font-medium text-gray-700">Type</label>
-            <select
+            <Select variant="unstyled"
               id="payee-type"
               value={type}
               onChange={(e) => setType(e.target.value as Payee['type'])}
@@ -142,11 +144,11 @@ export default function Payees() {
               <option value="person">Person</option>
               <option value="business">Business</option>
               <option value="other">Other</option>
-            </select>
+            </Select>
           </div>
           <div>
             <label htmlFor="payee-notes" className="block text-sm font-medium text-gray-700">Notes</label>
-            <input
+            <Input variant="unstyled"
               id="payee-notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -154,14 +156,14 @@ export default function Payees() {
             />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500">Cancel</button>
-            <button
+            <Button variant="unstyled" type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500">Cancel</Button>
+            <Button variant="unstyled"
               type="submit"
               disabled={createPayee.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {createPayee.isPending ? 'Adding…' : 'Add'}
-            </button>
+            </Button>
           </div>
         </form>
       </EntityModal>
@@ -170,7 +172,7 @@ export default function Payees() {
         <form onSubmit={handleEdit} className="space-y-4">
           <div>
             <label htmlFor="edit-payee-name" className="block text-sm font-medium text-gray-700">Name</label>
-            <input
+            <Input variant="unstyled"
               id="edit-payee-name"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
@@ -180,7 +182,7 @@ export default function Payees() {
           </div>
           <div>
             <label htmlFor="edit-payee-type" className="block text-sm font-medium text-gray-700">Type</label>
-            <select
+            <Select variant="unstyled"
               id="edit-payee-type"
               value={editType}
               onChange={(e) => setEditType(e.target.value as Payee['type'])}
@@ -190,11 +192,11 @@ export default function Payees() {
               <option value="person">Person</option>
               <option value="business">Business</option>
               <option value="other">Other</option>
-            </select>
+            </Select>
           </div>
           <div>
             <label htmlFor="edit-payee-notes" className="block text-sm font-medium text-gray-700">Notes</label>
-            <input
+            <Input variant="unstyled"
               id="edit-payee-notes"
               value={editNotes}
               onChange={(e) => setEditNotes(e.target.value)}
@@ -202,14 +204,14 @@ export default function Payees() {
             />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500">Cancel</button>
-            <button
+            <Button variant="unstyled" type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500">Cancel</Button>
+            <Button variant="unstyled"
               type="submit"
               disabled={patchPayee.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {patchPayee.isPending ? 'Saving…' : 'Save'}
-            </button>
+            </Button>
           </div>
         </form>
       </EntityModal>

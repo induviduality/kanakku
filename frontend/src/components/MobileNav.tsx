@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import * as Dialog from '@radix-ui/react-dialog'
@@ -131,7 +132,7 @@ export default function MobileNav() {
           ))}
 
           {/* More */}
-          <button
+          <Button variant="unstyled"
             type="button"
             aria-label="More navigation options"
             onClick={() => setMoreOpen(true)}
@@ -139,7 +140,7 @@ export default function MobileNav() {
           >
             <MenuIcon />
             <span>More</span>
-          </button>
+          </Button>
         </div>
       </nav>
 
@@ -167,7 +168,7 @@ export default function MobileNav() {
               ))}
             </div>
 
-            <button
+            <Button variant="unstyled"
               type="button"
               onClick={() => { setMoreOpen(false); logout.mutate() }}
               disabled={logout.isPending}
@@ -175,7 +176,7 @@ export default function MobileNav() {
             >
               <LogoutIcon />
               {logout.isPending ? 'Signing out…' : 'Log out'}
-            </button>
+            </Button>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

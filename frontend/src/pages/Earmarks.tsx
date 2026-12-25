@@ -1,3 +1,4 @@
+import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Plus, PiggyBank, Landmark, Pencil, Trash2, Power, AlertTriangle } from 'lucide-react'
 import { useGetEarmarks, useToggleEarmark, useDeleteEarmark, type Earmark } from '../api/earmarks'
@@ -84,12 +85,12 @@ export default function Earmarks() {
             Reserve portions of your cash for specific purposes without moving money or recording transactions.
           </p>
         </div>
-        <button
+        <Button
           onClick={handleCreate}
-          className="kk-btn kk-btn-primary self-start sm:self-auto flex items-center gap-1.5"
+          className="kk-btn self-start sm:self-auto flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" /> New Earmark
-        </button>
+        </Button>
       </div>
 
       {/* Global Overcommit Alert Banner */}
@@ -144,12 +145,12 @@ export default function Earmarks() {
           title="No earmarks yet"
           description="Earmarks let you mentally set aside money (e.g. ₹50k for emergency fund, ₹10k for laptop) from your cash balance."
           action={
-            <button
+            <Button
               onClick={handleCreate}
-              className="kk-btn kk-btn-primary inline-flex items-center gap-1.5"
+              className="kk-btn inline-flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" /> Create Earmark
-            </button>
+            </Button>
           }
         />
       ) : (
@@ -189,27 +190,27 @@ export default function Earmarks() {
                         </div>
 
                         <div className="flex items-center gap-1 shrink-0">
-                          <button
+                          <Button variant="unstyled"
                             onClick={() => handleToggle(e.id)}
                             className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                             title="Pause earmark"
                           >
                             <Power className="w-4 h-4 text-positive" />
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="unstyled"
                             onClick={() => handleEdit(e.id)}
                             className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                             title="Edit earmark"
                           >
                             <Pencil className="w-4 h-4" />
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="unstyled"
                             onClick={() => setDeleteTarget(e)}
                             className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                             title="Delete earmark"
                           >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </Button>
                         </div>
                       </div>
 
@@ -279,27 +280,27 @@ export default function Earmarks() {
                         </div>
 
                         <div className="flex items-center gap-1 shrink-0">
-                          <button
+                          <Button variant="unstyled"
                             onClick={() => handleToggle(e.id)}
                             className="p-1.5 rounded text-fg-muted hover:text-positive hover:bg-surface-2 transition-colors"
                             title="Activate earmark"
                           >
                             <Power className="w-4 h-4 text-fg-faint hover:text-positive" />
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="unstyled"
                             onClick={() => handleEdit(e.id)}
                             className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                             title="Edit earmark"
                           >
                             <Pencil className="w-4 h-4" />
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="unstyled"
                             onClick={() => setDeleteTarget(e)}
                             className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
                             title="Delete earmark"
                           >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     </div>
