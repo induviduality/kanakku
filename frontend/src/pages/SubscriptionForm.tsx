@@ -1,3 +1,4 @@
+import { FormPage } from '../ui/templates/FormPage'
 import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -79,15 +80,22 @@ export default function SubscriptionFormPage() {
   }
 
   return (
-    <div className="p-6 max-w-lg mx-auto">
-      <div className="mb-4">
-        <Link to="/subscriptions" className="text-sm text-indigo-600 hover:underline">
-          ← Back to subscriptions
-        </Link>
-      </div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        {isEdit ? 'Edit subscription' : 'New subscription'}
-      </h1>
+    <FormPage
+      as="div"
+      className="p-6 max-w-lg mx-auto"
+      back={
+        <div className="mb-4">
+          <Link to="/subscriptions" className="text-sm text-indigo-600 hover:underline">
+            ← Back to subscriptions
+          </Link>
+        </div>
+      }
+      heading={
+        <h1 className="text-2xl font-bold text-gray-900 mb-6">
+          {isEdit ? 'Edit subscription' : 'New subscription'}
+        </h1>
+      }
+    >
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormField label="Name" htmlFor="name">
           <Input variant="unstyled"
@@ -193,6 +201,6 @@ export default function SubscriptionFormPage() {
           </Button>
         </div>
       </form>
-    </div>
+    </FormPage>
   )
 }

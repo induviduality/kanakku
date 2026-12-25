@@ -1,3 +1,4 @@
+import { SettingsPage } from '../ui/templates/SettingsPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useTriggerExport, useGetExportJob } from '../api/portability'
@@ -17,14 +18,19 @@ export default function SettingsDataExport() {
   const downloadUrl = jobId ? `/api/v1/export/${jobId}/download` : null
 
   return (
-    <div className="p-4 md:p-6 max-w-xl space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-gray-900">Export Data</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Download all your data as a portable JSON archive (tar.gz).
-          UUIDs are preserved so the archive can be imported into another Kanakku instance.
-        </p>
-      </div>
+    <SettingsPage
+      as="div"
+      className="p-4 md:p-6 max-w-xl space-y-6"
+      heading={
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Export Data</h1>
+          <p className="text-sm text-gray-500 mt-1">
+            Download all your data as a portable JSON archive (tar.gz).
+            UUIDs are preserved so the archive can be imported into another Kanakku instance.
+          </p>
+        </div>
+      }
+    >
 
       <Button variant="unstyled"
         onClick={handleExport}
@@ -63,6 +69,6 @@ export default function SettingsDataExport() {
           Preparing your archive…
         </div>
       )}
-    </div>
+    </SettingsPage>
   )
 }

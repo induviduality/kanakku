@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import * as Tabs from '@radix-ui/react-tabs'
@@ -60,11 +61,18 @@ export default function RecentlyDeleted() {
   }, {})
 
   return (
-    <div className="p-4 md:p-6 max-w-2xl mx-auto">
-      <h1 className="text-xl font-bold text-gray-900 mb-1">Recently Deleted</h1>
-      <p className="text-sm text-gray-500 mb-4">
-        Items deleted within the last 30 days. After 30 days they are permanently removed.
-      </p>
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 max-w-2xl mx-auto"
+      header={
+        <>
+          <h1 className="text-xl font-bold text-gray-900 mb-1">Recently Deleted</h1>
+          <p className="text-sm text-gray-500 mb-4">
+            Items deleted within the last 30 days. After 30 days they are permanently removed.
+          </p>
+        </>
+      }
+    >
 
       <Tabs.Root value={activeTab} onValueChange={setActiveTab}>
         <Tabs.List className="flex gap-1 overflow-x-auto pb-1 mb-4 scrollbar-none">
@@ -107,6 +115,6 @@ export default function RecentlyDeleted() {
           </Tabs.Content>
         ))}
       </Tabs.Root>
-    </div>
+    </CollectionPage>
   )
 }

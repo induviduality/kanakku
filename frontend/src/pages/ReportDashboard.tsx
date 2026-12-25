@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { useState, useEffect, useRef } from 'react'
 import { useParams } from '@tanstack/react-router'
@@ -143,22 +144,27 @@ export default function ReportDashboard() {
   }))
 
   return (
-    <div className="p-4 md:p-6 space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">{dashboard?.name ?? '…'}</h1>
-          {dashboard?.description && (
-            <p className="text-sm text-gray-500">{dashboard.description}</p>
-          )}
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 space-y-4"
+      header={
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold text-gray-900">{dashboard?.name ?? '…'}</h1>
+            {dashboard?.description && (
+              <p className="text-sm text-gray-500">{dashboard.description}</p>
+            )}
+          </div>
+          <Button variant="unstyled"
+            onClick={() => { setEditingWidget(null); setShowCreate(true) }}
+            className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
+            aria-label="Add widget"
+          >
+            + Add Widget
+          </Button>
         </div>
-        <Button variant="unstyled"
-          onClick={() => { setEditingWidget(null); setShowCreate(true) }}
-          className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
-          aria-label="Add widget"
-        >
-          + Add Widget
-        </Button>
-      </div>
+      }
+    >
 
       {isLoading && (
         <div className="grid grid-cols-2 gap-4">
@@ -234,6 +240,6 @@ export default function ReportDashboard() {
         }}
         onCancel={() => setDeleteTarget(null)}
       />
-    </div>
+    </CollectionPage>
   )
 }

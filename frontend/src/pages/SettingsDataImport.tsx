@@ -1,3 +1,4 @@
+import { SettingsPage } from '../ui/templates/SettingsPage'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
 import { useRef, useState } from 'react'
@@ -18,13 +19,18 @@ export default function SettingsDataImport() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-xl space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-gray-900">Import Data</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Restore data from a Kanakku JSON archive (tar.gz).
-        </p>
-      </div>
+    <SettingsPage
+      as="div"
+      className="p-4 md:p-6 max-w-xl space-y-6"
+      heading={
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Import Data</h1>
+          <p className="text-sm text-gray-500 mt-1">
+            Restore data from a Kanakku JSON archive (tar.gz).
+          </p>
+        </div>
+      }
+    >
 
       <div className="rounded-lg border border-amber-200 bg-amber-50 p-4" role="alert">
         <p className="text-sm font-semibold text-amber-800">Warning — destructive operation</p>
@@ -85,6 +91,6 @@ export default function SettingsDataImport() {
           </details>
         </div>
       )}
-    </div>
+    </SettingsPage>
   )
 }

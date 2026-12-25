@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -144,18 +145,22 @@ export default function Splits() {
 
   return (
     <>
-    <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-8">
-      {/* Page header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-fg">Splits</h1>
-        <Button variant="unstyled"
-          type="button"
-          onClick={() => setCreateOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
-        >
-          <Plus className="h-4 w-4" /> Create Split
-        </Button>
-      </div>
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 max-w-3xl mx-auto space-y-8"
+      header={
+        <div className="flex items-center justify-between">
+          <h1 className="text-lg font-semibold text-fg">Splits</h1>
+          <Button variant="unstyled"
+            type="button"
+            onClick={() => setCreateOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
+          >
+            <Plus className="h-4 w-4" /> Create Split
+          </Button>
+        </div>
+      }
+    >
 
       {/* Unsettled section */}
       <section>
@@ -202,7 +207,7 @@ export default function Splits() {
           </>
         )}
       </section>
-    </div>
+    </CollectionPage>
 
     <SplitDrawer splitId={selectedSplitId} onClose={() => setSelectedSplitId(null)} />
     <CreateSplitDrawer

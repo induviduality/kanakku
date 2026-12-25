@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Plus, PiggyBank, Landmark, Pencil, Trash2, Power, AlertTriangle } from 'lucide-react'
@@ -76,22 +77,26 @@ export default function Earmarks() {
   }
 
   return (
-    <div className="p-4 md:p-6 space-y-6 max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold text-fg tracking-tight">Earmarks</h1>
-          <p className="text-xs md:text-sm text-fg-faint mt-1">
-            Reserve portions of your cash for specific purposes without moving money or recording transactions.
-          </p>
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 space-y-6 max-w-5xl mx-auto"
+      header={
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold text-fg tracking-tight">Earmarks</h1>
+            <p className="text-xs md:text-sm text-fg-faint mt-1">
+              Reserve portions of your cash for specific purposes without moving money or recording transactions.
+            </p>
+          </div>
+          <Button
+            onClick={handleCreate}
+            className="kk-btn self-start sm:self-auto flex items-center gap-1.5"
+          >
+            <Plus className="w-4 h-4" /> New Earmark
+          </Button>
         </div>
-        <Button
-          onClick={handleCreate}
-          className="kk-btn self-start sm:self-auto flex items-center gap-1.5"
-        >
-          <Plus className="w-4 h-4" /> New Earmark
-        </Button>
-      </div>
+      }
+    >
 
       {/* Global Overcommit Alert Banner */}
       {isOvercommitted && (
@@ -339,6 +344,6 @@ export default function Earmarks() {
           onCancel={() => setDeleteTarget(null)}
         />
       )}
-    </div>
+    </CollectionPage>
   )
 }

@@ -1,3 +1,4 @@
+import { FormPage } from '../ui/templates/FormPage'
 import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Textarea } from '../ui/atoms/Textarea'
@@ -69,15 +70,22 @@ export default function PiggyBankFormPage() {
   }
 
   return (
-    <div className="p-6 max-w-lg mx-auto">
-      <div className="mb-4">
-        <Link to="/piggy-banks" className="text-sm text-indigo-600 hover:underline">
-          ← Back to savings goals
-        </Link>
-      </div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        {isEdit ? 'Edit savings goal' : 'New savings goal'}
-      </h1>
+    <FormPage
+      as="div"
+      className="p-6 max-w-lg mx-auto"
+      back={
+        <div className="mb-4">
+          <Link to="/piggy-banks" className="text-sm text-indigo-600 hover:underline">
+            ← Back to savings goals
+          </Link>
+        </div>
+      }
+      heading={
+        <h1 className="text-2xl font-bold text-gray-900 mb-6">
+          {isEdit ? 'Edit savings goal' : 'New savings goal'}
+        </h1>
+      }
+    >
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormField label="Name" htmlFor="name">
           <Input variant="unstyled"
@@ -155,6 +163,6 @@ export default function PiggyBankFormPage() {
           </Button>
         </div>
       </form>
-    </div>
+    </FormPage>
   )
 }

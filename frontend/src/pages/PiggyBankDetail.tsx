@@ -1,3 +1,4 @@
+import { DetailPage } from '../ui/templates/DetailPage'
 import { ProgressRing } from '../ui/atoms/ProgressRing'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -133,68 +134,74 @@ export default function PiggyBankDetail() {
   if (!pig) return <p className="p-8 text-red-500">Piggy bank not found.</p>
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <div className="mb-4">
-        <Link to="/piggy-banks" className="text-sm text-indigo-600 hover:underline">
-          ← Back to piggy banks
-        </Link>
-      </div>
-
-      <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm mb-6">
-        <div className="flex items-center gap-6">
-          <ProgressRing pct={pig.progress_pct} />
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">{pig.name}</h1>
-            {pig.is_completed && (
-              <span className="inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
-                Goal reached!
-              </span>
-            )}
-            <p className="mt-1 text-gray-600">
-              {pig.currency} {parseFloat(pig.current_amount).toLocaleString('en-IN')} / {parseFloat(pig.target_amount).toLocaleString('en-IN')}
-            </p>
-            {(parseFloat(pig.amount_from_earmarks || '0') > 0 || parseFloat(pig.amount_from_transactions || '0') > 0) && (
-              <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
-                <span className="px-2 py-0.5 rounded bg-surface-2 text-fg-dim">
-                  ₹{parseFloat(pig.amount_from_transactions || '0').toLocaleString('en-IN')} from transactions
+    <DetailPage
+      as="div"
+      className="p-6 max-w-3xl mx-auto"
+      back={
+        <div className="mb-4">
+          <Link to="/piggy-banks" className="text-sm text-indigo-600 hover:underline">
+            ← Back to piggy banks
+          </Link>
+        </div>
+      }
+      heading={
+        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm mb-6">
+          <div className="flex items-center gap-6">
+            <ProgressRing pct={pig.progress_pct} />
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">{pig.name}</h1>
+              {pig.is_completed && (
+                <span className="inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
+                  Goal reached!
                 </span>
-                {parseFloat(pig.amount_from_earmarks || '0') > 0 && (
-                  <Link
-                    to="/earmarks"
-                    className="px-2 py-0.5 rounded bg-accent/10 text-accent font-medium hover:bg-accent/20 transition-colors"
-                  >
-                    ₹{parseFloat(pig.amount_from_earmarks || '0').toLocaleString('en-IN')} earmarked 🏷️
-                  </Link>
-                )}
-              </div>
-            )}
-            {pig.date_started && (
-              <p className="text-sm text-gray-400 mt-1">Started: {pig.date_started}</p>
-            )}
-            {pig.target_date && (
-              <p className="text-sm text-gray-400">Target date: {pig.target_date}</p>
-            )}
+              )}
+              <p className="mt-1 text-gray-600">
+                {pig.currency} {parseFloat(pig.current_amount).toLocaleString('en-IN')} / {parseFloat(pig.target_amount).toLocaleString('en-IN')}
+              </p>
+              {(parseFloat(pig.amount_from_earmarks || '0') > 0 || parseFloat(pig.amount_from_transactions || '0') > 0) && (
+                <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
+                  <span className="px-2 py-0.5 rounded bg-surface-2 text-fg-dim">
+                    ₹{parseFloat(pig.amount_from_transactions || '0').toLocaleString('en-IN')} from transactions
+                  </span>
+                  {parseFloat(pig.amount_from_earmarks || '0') > 0 && (
+                    <Link
+                      to="/earmarks"
+                      className="px-2 py-0.5 rounded bg-accent/10 text-accent font-medium hover:bg-accent/20 transition-colors"
+                    >
+                      ₹{parseFloat(pig.amount_from_earmarks || '0').toLocaleString('en-IN')} earmarked 🏷️
+                    </Link>
+                  )}
+                </div>
+              )}
+              {pig.date_started && (
+                <p className="text-sm text-gray-400 mt-1">Started: {pig.date_started}</p>
+              )}
+              {pig.target_date && (
+                <p className="text-sm text-gray-400">Target date: {pig.target_date}</p>
+              )}
+            </div>
+          </div>
+          {pig.notes && <p className="mt-3 text-sm text-gray-500">{pig.notes}</p>}
+          <div className="mt-4 flex gap-2">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <Link
+              to={`/piggy-banks/${pig.id}/edit` as any}
+              className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+              title="Edit"
+            >
+              <Pencil className="w-4 h-4" />
+            </Link>
+            <Button variant="unstyled"
+              onClick={() => setDeleteOpen(true)}
+              className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
+              title="Delete"
+            >
+              <Trash2 className="w-4 h-4" />
+            </Button>
           </div>
         </div>
-        {pig.notes && <p className="mt-3 text-sm text-gray-500">{pig.notes}</p>}
-        <div className="mt-4 flex gap-2">
-          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          <Link
-            to={`/piggy-banks/${pig.id}/edit` as any}
-            className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
-            title="Edit"
-          >
-            <Pencil className="w-4 h-4" />
-          </Link>
-          <Button variant="unstyled"
-            onClick={() => setDeleteOpen(true)}
-            className="p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors"
-            title="Delete"
-          >
-            <Trash2 className="w-4 h-4" />
-          </Button>
-        </div>
-      </div>
+      }
+    >
 
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-lg font-semibold text-gray-800">Contributions</h2>
@@ -273,6 +280,6 @@ export default function PiggyBankDetail() {
         }}
         onCancel={() => setDeleteOpen(false)}
       />
-    </div>
+    </DetailPage>
   )
 }

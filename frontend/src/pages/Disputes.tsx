@@ -1,3 +1,4 @@
+import { ReviewPage } from '../ui/templates/ReviewPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -208,14 +209,18 @@ export default function Disputes() {
   const visibleGroups = (data?.groups ?? []).filter((g) => !dismissed.has(groupKey(g)))
 
   return (
-    <main className="p-6 max-w-3xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-fg">Dispute Resolution</h1>
-        <p className="text-sm text-fg-muted mt-1">
-          Transactions with the same date and amount within{' '}
-          <span className="font-medium text-fg">{label}</span>
-        </p>
-      </div>
+    <ReviewPage
+      className="p-6 max-w-3xl mx-auto"
+      header={
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-fg">Dispute Resolution</h1>
+          <p className="text-sm text-fg-muted mt-1">
+            Transactions with the same date and amount within{' '}
+            <span className="font-medium text-fg">{label}</span>
+          </p>
+        </div>
+      }
+    >
 
       {isLoading ? (
         <div className="space-y-3">
@@ -258,6 +263,6 @@ export default function Disputes() {
           onKeptOne={handleKeptOne}
         />
       )}
-    </main>
+    </ReviewPage>
   )
 }

@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
 import { Select } from '../ui/atoms/Select'
@@ -55,9 +56,15 @@ export default function SettingsLLMActivity() {
   })
 
   return (
-    <main className="p-8 max-w-5xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">LLM Activity</h1>
-      <p className="text-sm text-gray-500 mb-6">All local LLM calls recorded for transparency.</p>
+    <CollectionPage
+      className="p-8 max-w-5xl mx-auto"
+      header={
+        <>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">LLM Activity</h1>
+          <p className="text-sm text-gray-500 mb-6">All local LLM calls recorded for transparency.</p>
+        </>
+      }
+    >
 
       {/* Filters */}
       <div className="flex gap-4 mb-6">
@@ -130,6 +137,6 @@ export default function SettingsLLMActivity() {
           )}
         </>
       )}
-    </main>
+    </CollectionPage>
   )
 }

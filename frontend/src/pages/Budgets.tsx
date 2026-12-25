@@ -1,3 +1,5 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { SegmentedControl } from '../ui/molecules/SegmentedControl'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
@@ -223,17 +225,23 @@ export default function Budgets() {
   }
 
   return (
-    <main className="p-6 max-w-3xl mx-auto">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-5">
-        <h1 className="text-2xl font-bold text-gray-900">Budgets</h1>
-        <Button variant="unstyled"
-          onClick={() => { resetForm(); setCreateOpen(true) }}
-          className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-        >
-          Add budget
-        </Button>
-      </div>
+    <CollectionPage
+      className="p-6 max-w-3xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Budgets"
+          variant="budget"
+          actions={
+            <Button variant="unstyled"
+              onClick={() => { resetForm(); setCreateOpen(true) }}
+              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              Add budget
+            </Button>
+          }
+        />
+      }
+    >
 
       {/* Budget list */}
       {isLoading ? (
@@ -463,6 +471,6 @@ export default function Budgets() {
       )}
 
       <BudgetDrawer budgetId={drawerBudgetId} onClose={() => setDrawerBudgetId(null)} />
-    </main>
+    </CollectionPage>
   )
 }

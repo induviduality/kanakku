@@ -1,3 +1,4 @@
+import { SettingsPage } from '../ui/templates/SettingsPage'
 import { useSettings, usePatchSettings } from '../api/settings'
 import SettingsForm from '../components/forms/SettingsForm'
 
@@ -22,13 +23,17 @@ export default function Settings() {
   }
 
   return (
-    <main className="p-8 max-w-2xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Settings</h1>
+    <SettingsPage
+      className="p-8 max-w-2xl mx-auto"
+      heading={
+        <h1 className="text-2xl font-bold text-gray-900 mb-6">Settings</h1>
+      }
+    >
       <SettingsForm
         settings={data}
         onSave={(p) => patch.mutateAsync(p).then(() => {})}
         isSaving={patch.isPending}
       />
-    </main>
+    </SettingsPage>
   )
 }

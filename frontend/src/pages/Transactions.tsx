@@ -1,3 +1,5 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { MultiSelect } from '../ui/components/collections/MultiSelect'
 import { FormField } from '../ui/molecules/FormField'
 import { Button } from '../ui/atoms/Button'
@@ -273,60 +275,67 @@ export default function Transactions() {
   const activeTags     = tags.filter((t) => !t.deleted_at)
 
   return (
-    <main ref={topRef} className="p-4 md:p-6 max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h1 className="text-2xl font-bold text-gray-900">Transactions</h1>
-        <div className="flex flex-wrap gap-2 items-center">
-          {/* Sort controls */}
-          <div className="flex items-center gap-1">
-            <Select variant="unstyled"
-              value={urlSortBy}
-              onChange={(e) => changeSort(e.target.value, urlSortDir)}
-              className="rounded border border-gray-300 px-2 py-2 text-sm text-gray-700 bg-white"
-              aria-label="Sort by"
-            >
-              <option value="transacted_at">Sort: Date</option>
-              <option value="amount">Sort: Amount</option>
-            </Select>
-            <Button variant="unstyled"
-              onClick={() => changeSort(urlSortBy, urlSortDir === 'desc' ? 'asc' : 'desc')}
-              className="rounded border border-gray-300 px-2.5 py-2 text-sm text-gray-700 bg-white hover:bg-gray-50"
-              title={urlSortDir === 'desc' ? 'Descending — click to sort ascending' : 'Ascending — click to sort descending'}
-              aria-label={urlSortDir === 'desc' ? 'Sort descending' : 'Sort ascending'}
-            >
-              {urlSortDir === 'desc' ? '↓' : '↑'}
-            </Button>
-          </div>
+    <CollectionPage
+      className="p-4 md:p-6 max-w-5xl mx-auto"
+      mainRef={topRef}
+      header={
+        <CollectionHeader
+          title="Transactions"
+          variant="wrap"
+          actions={
+            <div className="flex flex-wrap gap-2 items-center">
+              {/* Sort controls */}
+              <div className="flex items-center gap-1">
+                <Select variant="unstyled"
+                  value={urlSortBy}
+                  onChange={(e) => changeSort(e.target.value, urlSortDir)}
+                  className="rounded border border-gray-300 px-2 py-2 text-sm text-gray-700 bg-white"
+                  aria-label="Sort by"
+                >
+                  <option value="transacted_at">Sort: Date</option>
+                  <option value="amount">Sort: Amount</option>
+                </Select>
+                <Button variant="unstyled"
+                  onClick={() => changeSort(urlSortBy, urlSortDir === 'desc' ? 'asc' : 'desc')}
+                  className="rounded border border-gray-300 px-2.5 py-2 text-sm text-gray-700 bg-white hover:bg-gray-50"
+                  title={urlSortDir === 'desc' ? 'Descending — click to sort ascending' : 'Ascending — click to sort descending'}
+                  aria-label={urlSortDir === 'desc' ? 'Sort descending' : 'Sort ascending'}
+                >
+                  {urlSortDir === 'desc' ? '↓' : '↑'}
+                </Button>
+              </div>
 
-          {showPagination && (
-            <Select variant="unstyled"
-              value={urlPageSize}
-              onChange={(e) => changePageSize(Number(e.target.value))}
-              className="rounded border border-gray-300 px-2 py-2 text-sm text-gray-700 bg-white"
-              aria-label="Rows per page"
-            >
-              {PAGE_SIZE_OPTIONS.map((n) => (
-                <option key={n} value={n}>{n} per page</option>
-              ))}
-            </Select>
-          )}
+              {showPagination && (
+                <Select variant="unstyled"
+                  value={urlPageSize}
+                  onChange={(e) => changePageSize(Number(e.target.value))}
+                  className="rounded border border-gray-300 px-2 py-2 text-sm text-gray-700 bg-white"
+                  aria-label="Rows per page"
+                >
+                  {PAGE_SIZE_OPTIONS.map((n) => (
+                    <option key={n} value={n}>{n} per page</option>
+                  ))}
+                </Select>
+              )}
 
-          <Button variant="unstyled"
-            onClick={() => setShowFilters((v) => !v)}
-            className={`rounded-md px-3 py-2 text-sm font-medium border ${hasActiveFilters ? 'bg-indigo-50 border-indigo-400 text-indigo-700' : 'border-gray-300 text-gray-700 hover:bg-gray-50'}`}
-            aria-label="Toggle filters"
-          >
-            {hasActiveFilters ? '⚙ Filters (active)' : '⚙ Filters'}
-          </Button>
-          <Button variant="unstyled"
-            onClick={() => navigate({ to: '/transactions/new' })}
-            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-          >
-            + New
-          </Button>
-        </div>
-      </div>
+              <Button variant="unstyled"
+                onClick={() => setShowFilters((v) => !v)}
+                className={`rounded-md px-3 py-2 text-sm font-medium border ${hasActiveFilters ? 'bg-indigo-50 border-indigo-400 text-indigo-700' : 'border-gray-300 text-gray-700 hover:bg-gray-50'}`}
+                aria-label="Toggle filters"
+              >
+                {hasActiveFilters ? '⚙ Filters (active)' : '⚙ Filters'}
+              </Button>
+              <Button variant="unstyled"
+                onClick={() => navigate({ to: '/transactions/new' })}
+                className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              >
+                + New
+              </Button>
+            </div>
+          }
+        />
+      }
+    >
 
       {/* Filter panel */}
       {showFilters && (
@@ -676,6 +685,6 @@ export default function Transactions() {
         splitTitle={drawerSplitTitle}
         onClose={() => { setDrawerTransaction(null); setDrawerSplitId(null); setDrawerSplitTitle(null) }}
       />
-    </main>
+    </CollectionPage>
   )
 }

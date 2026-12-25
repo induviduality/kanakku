@@ -1,6 +1,7 @@
-import { FormField } from '../ui/molecules/FormField'
+import { PayeeFields } from '../features/payees/PayeeFields'
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { Button } from '../ui/atoms/Button'
-import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import { Eye, Pencil, Trash2 } from 'lucide-react'
 import { usePayees, useCreatePayee, usePatchPayee, useDeletePayee, type Payee } from '../api/payees'
@@ -74,16 +75,22 @@ export default function Payees() {
   ]
 
   return (
-    <main className="p-6 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Payees</h1>
-        <Button variant="unstyled"
-          onClick={() => setCreateOpen(true)}
-          className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-        >
-          Add payee
-        </Button>
-      </div>
+    <CollectionPage
+      className="p-6 max-w-4xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Payees"
+          actions={
+            <Button variant="unstyled"
+              onClick={() => setCreateOpen(true)}
+              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              Add payee
+            </Button>
+          }
+        />
+      }
+    >
 
       <div className="mb-4">
         <Input
@@ -123,36 +130,7 @@ export default function Payees() {
 
       <EntityModal open={createOpen} onClose={() => setCreateOpen(false)} title="Add payee">
         <form onSubmit={handleCreate} className="space-y-4">
-          <FormField label="Name" htmlFor="payee-name">
-            <Input variant="unstyled"
-              id="payee-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </FormField>
-          <FormField label="Type" htmlFor="payee-type">
-            <Select variant="unstyled"
-              id="payee-type"
-              value={type}
-              onChange={(e) => setType(e.target.value as Payee['type'])}
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            >
-              <option value="merchant">Merchant</option>
-              <option value="person">Person</option>
-              <option value="business">Business</option>
-              <option value="other">Other</option>
-            </Select>
-          </FormField>
-          <FormField label="Notes" htmlFor="payee-notes">
-            <Input variant="unstyled"
-              id="payee-notes"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </FormField>
+          <PayeeFields idPrefix="payee" name={name} type={type} notes={notes} setName={setName} setType={setType} setNotes={setNotes} />
           <div className="flex justify-end gap-2">
             <Button variant="unstyled" type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500">Cancel</Button>
             <Button variant="unstyled"
@@ -168,36 +146,7 @@ export default function Payees() {
 
       <EntityModal open={!!editTarget} onClose={() => setEditTarget(null)} title="Edit payee">
         <form onSubmit={handleEdit} className="space-y-4">
-          <FormField label="Name" htmlFor="edit-payee-name">
-            <Input variant="unstyled"
-              id="edit-payee-name"
-              value={editName}
-              onChange={(e) => setEditName(e.target.value)}
-              required
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </FormField>
-          <FormField label="Type" htmlFor="edit-payee-type">
-            <Select variant="unstyled"
-              id="edit-payee-type"
-              value={editType}
-              onChange={(e) => setEditType(e.target.value as Payee['type'])}
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            >
-              <option value="merchant">Merchant</option>
-              <option value="person">Person</option>
-              <option value="business">Business</option>
-              <option value="other">Other</option>
-            </Select>
-          </FormField>
-          <FormField label="Notes" htmlFor="edit-payee-notes">
-            <Input variant="unstyled"
-              id="edit-payee-notes"
-              value={editNotes}
-              onChange={(e) => setEditNotes(e.target.value)}
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </FormField>
+          <PayeeFields idPrefix="edit-payee" name={editName} type={editType} notes={editNotes} setName={setEditName} setType={setEditType} setNotes={setEditNotes} />
           <div className="flex justify-end gap-2">
             <Button variant="unstyled" type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500">Cancel</Button>
             <Button variant="unstyled"
@@ -232,6 +181,6 @@ export default function Payees() {
       />
 
       <PayeeDrawer payee={drawerPayee} onClose={() => setDrawerPayee(null)} />
-    </main>
+    </CollectionPage>
   )
 }

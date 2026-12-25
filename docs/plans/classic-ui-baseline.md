@@ -39,3 +39,8 @@ Use `ui-overhaul.md` sections 2 and 3 for the route/feature inventory. Begin wit
 
 - Production build and targeted ESLint pass. Ten existing test files passed (51 tests), covering Radix confirmations/drawers/entity modals, progress rings/bars, period picker, transaction row, password control, login and setup.
 - Desktop/mobile comparison for dashboard, login, accounts, payees, budgets, goals, transaction and subscription create: 16 screenshots, maximum changed pixels above intensity 8 was 0.036% (desktop dashboard).
+
+## A3 template and CRUD verification
+
+- Build and changed-area lint pass. All 24 desktop/mobile comparisons for guest, CRUD, settings and financial create/list screens show 0.000% changed pixels above intensity 8; an initial accounts loading capture was repeated after content rendered.
+- Unit suite after adding real toast/period providers to `renderWithQuery`: 435 passed / 95 failed, 128 previous test failures resolved and two new failures due only to viewport presence. The null-render assertions now query the actual dialog or render the pure tooltip without providers; separate run confirms all 13 tests in those two suites pass. Full-suite repeat will follow A4.

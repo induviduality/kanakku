@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -134,12 +135,17 @@ export default function SplitsAll({ mode }: Props) {
     : allSplits.filter(inPeriod)
 
   return (
-    <div className="p-4 md:p-6 max-w-3xl mx-auto">
-      <div className="flex items-center gap-3 mb-6">
-        <Link to="/splits" className="text-xs text-fg-muted hover:text-fg">← Splits</Link>
-        <h1 className="text-base font-semibold text-fg">{title}</h1>
-        <span className="text-xs text-fg-faint">{mode === 'pending' ? 'All time' : shortLabel}</span>
-      </div>
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 max-w-3xl mx-auto"
+      header={
+        <div className="flex items-center gap-3 mb-6">
+          <Link to="/splits" className="text-xs text-fg-muted hover:text-fg">← Splits</Link>
+          <h1 className="text-base font-semibold text-fg">{title}</h1>
+          <span className="text-xs text-fg-faint">{mode === 'pending' ? 'All time' : shortLabel}</span>
+        </div>
+      }
+    >
 
       {displayed.length === 0 ? (
         <EmptyState title={emptyTitle} description={emptyDesc} />
@@ -172,7 +178,7 @@ export default function SplitsAll({ mode }: Props) {
         }}
         onCancel={() => setDeleteTarget(null)}
       />
-    </div>
+    </CollectionPage>
   )
 }
 

@@ -1,3 +1,4 @@
+import { FormPage } from '../ui/templates/FormPage'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
 import { Button } from '../ui/atoms/Button'
@@ -35,14 +36,19 @@ export default function ImportUpload() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-xl mx-auto">
-      <div className="mb-6">
-        <Link to="/imports" className="text-xs text-fg-faint hover:text-accent transition-colors">
-          ← Back to imports
-        </Link>
-        <h1 className="text-xl font-bold text-fg mt-2">Upload PDF Statement</h1>
-        <p className="text-xs text-fg-faint mt-0.5">Transactions will be parsed and queued for your review</p>
-      </div>
+    <FormPage
+      as="div"
+      className="p-4 md:p-6 max-w-xl mx-auto"
+      heading={
+        <div className="mb-6">
+          <Link to="/imports" className="text-xs text-fg-faint hover:text-accent transition-colors">
+            ← Back to imports
+          </Link>
+          <h1 className="text-xl font-bold text-fg mt-2">Upload PDF Statement</h1>
+          <p className="text-xs text-fg-faint mt-0.5">Transactions will be parsed and queued for your review</p>
+        </div>
+      }
+    >
 
       <form onSubmit={handleSubmit} className="kk-card space-y-5">
         {/* Drop zone */}
@@ -132,6 +138,6 @@ export default function ImportUpload() {
           </Button>
         </div>
       </form>
-    </div>
+    </FormPage>
   )
 }

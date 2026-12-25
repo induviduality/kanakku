@@ -1,3 +1,4 @@
+import { ReviewPage } from '../ui/templates/ReviewPage'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -560,64 +561,68 @@ export default function ImportReview() {
   const pendingRemaining = batch.total_parsed - batch.total_confirmed - batch.total_rejected
 
   return (
-    <div className="p-4 md:p-6 max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="mb-5">
-        <Link to="/imports" className="text-xs text-fg-faint hover:text-accent transition-colors">
-          ← Back to imports
-        </Link>
-        <div className="flex items-center gap-2 flex-wrap mt-2 mb-1">
-          <h1 className="text-xl font-bold text-fg">{batch.filename}</h1>
-          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-            batch.status === 'completed' ? 'bg-positive/10 text-positive-dim' :
-            batch.status === 'failed'    ? 'bg-negative/10 text-negative-dim' :
-            batch.status === 'processing'? 'bg-accent/15 text-accent' :
-                                           'bg-warning/15 text-warning-dim'
-          }`}>
-            {batch.status}
-          </span>
-          {batch.verification_status && (
-            <span className="text-[10px] text-fg-faint border border-border/50 px-1.5 py-0.5 rounded-full">
-              {batch.verification_status}
+    <ReviewPage
+      as="div"
+      className="p-4 md:p-6 max-w-5xl mx-auto"
+      header={
+        <div className="mb-5">
+          <Link to="/imports" className="text-xs text-fg-faint hover:text-accent transition-colors">
+            ← Back to imports
+          </Link>
+          <div className="flex items-center gap-2 flex-wrap mt-2 mb-1">
+            <h1 className="text-xl font-bold text-fg">{batch.filename}</h1>
+            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+              batch.status === 'completed' ? 'bg-positive/10 text-positive-dim' :
+              batch.status === 'failed'    ? 'bg-negative/10 text-negative-dim' :
+              batch.status === 'processing'? 'bg-accent/15 text-accent' :
+                                             'bg-warning/15 text-warning-dim'
+            }`}>
+              {batch.status}
             </span>
+            {batch.verification_status && (
+              <span className="text-[10px] text-fg-faint border border-border/50 px-1.5 py-0.5 rounded-full">
+                {batch.verification_status}
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-fg-faint">
+            <span className="kk-mono">{batch.total_parsed}</span> parsed &nbsp;·&nbsp;
+            <span className="kk-mono text-positive-dim">{batch.total_confirmed}</span> confirmed &nbsp;·&nbsp;
+            <span className="kk-mono text-negative-dim">{batch.total_rejected}</span> rejected &nbsp;·&nbsp;
+            <span className="kk-mono text-warning-dim">{pendingRemaining}</span> pending
+          </p>
+
+          {/* Account selector */}
+          <div className="mt-3 flex items-center gap-2">
+            <label className="text-xs text-fg-faint shrink-0" htmlFor="batch-account">Account</label>
+            <Select
+              id="batch-account"
+              value={batch.account_id ?? ''}
+              onChange={e => patchBatchMutation.mutate(
+                { account_id: e.target.value || null },
+                {
+                  onSuccess: () => toast('Account updated.'),
+                  onError: () => toast('Failed to update account. Please try again.', 'error'),
+                },
+              )}
+              disabled={patchBatchMutation.isPending}
+              className="h-7 text-xs max-w-xs"
+            >
+              <option value="">— select account —</option>
+              {accounts.filter(a => !a.deleted_at).map(a => (
+                <option key={a.id} value={a.id}>{a.name}</option>
+              ))}
+            </Select>
+          </div>
+
+          {!batch.account_id && (
+            <p className="mt-2 text-xs text-warning-dim bg-warning/5 border border-warning/20 rounded-lg px-3 py-2">
+              Select an account above before confirming transactions.
+            </p>
           )}
         </div>
-        <p className="text-xs text-fg-faint">
-          <span className="kk-mono">{batch.total_parsed}</span> parsed &nbsp;·&nbsp;
-          <span className="kk-mono text-positive-dim">{batch.total_confirmed}</span> confirmed &nbsp;·&nbsp;
-          <span className="kk-mono text-negative-dim">{batch.total_rejected}</span> rejected &nbsp;·&nbsp;
-          <span className="kk-mono text-warning-dim">{pendingRemaining}</span> pending
-        </p>
-
-        {/* Account selector */}
-        <div className="mt-3 flex items-center gap-2">
-          <label className="text-xs text-fg-faint shrink-0" htmlFor="batch-account">Account</label>
-          <Select
-            id="batch-account"
-            value={batch.account_id ?? ''}
-            onChange={e => patchBatchMutation.mutate(
-              { account_id: e.target.value || null },
-              {
-                onSuccess: () => toast('Account updated.'),
-                onError: () => toast('Failed to update account. Please try again.', 'error'),
-              },
-            )}
-            disabled={patchBatchMutation.isPending}
-            className="h-7 text-xs max-w-xs"
-          >
-            <option value="">— select account —</option>
-            {accounts.filter(a => !a.deleted_at).map(a => (
-              <option key={a.id} value={a.id}>{a.name}</option>
-            ))}
-          </Select>
-        </div>
-
-        {!batch.account_id && (
-          <p className="mt-2 text-xs text-warning-dim bg-warning/5 border border-warning/20 rounded-lg px-3 py-2">
-            Select an account above before confirming transactions.
-          </p>
-        )}
-      </div>
+      }
+    >
 
       {/* Tabs */}
       <SegmentedControl variant="tabs" options={TABS.map(({ status, label }) => ({ value: status, label }))} value={activeTab} onChange={status => { setActiveTab(status); setSelectedIds(new Set()) }} />
@@ -749,6 +754,6 @@ export default function ImportReview() {
         onConfirm={rejectSelected}
         onCancel={() => setRejectConfirmOpen(false)}
       />
-    </div>
+    </ReviewPage>
   )
 }

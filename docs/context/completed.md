@@ -18,6 +18,12 @@
 - Extracted shared Radix dialog frame variants, detail rows/sections, DataTable, EmptyState, PasswordInput, FormField (77 matching fields), progress bars and four ring appearances, money formatting, calendar chevrons, MultiSelect, Pagination and SegmentedControl. Existing public component imports remain compatible; selection, pagination and mutation logic stay with existing owners.
 - Validation: production build and targeted lint pass; 51 existing tests passed across overlay, progress, period, transaction row and authentication suites. Compared 16 representative desktop/mobile screenshots with maximum 0.036% changed pixels above intensity 8.
 
+## UI overhaul — A3 screen templates and CRUD features
+
+- Introduced PageFrame-based collection/header, detail, form, review, settings and guest templates. Mapped existing route layout and header slots without adding DOM elements. Extracted PayeeFields (create/edit), TagFields, CategoryFields and the account payment-method editor/list. Preserved route and mutation ownership.
+- Aligned the shared test render utility with the running app's toast and period providers. Full suite improved from 309/221 to 435/95; 128 previously failing test names resolved, two assertions affected solely by the added toast viewport were then corrected and both targeted suites pass (13 tests). Existing test gaps remain recorded for the full Classic gate.
+- Build and targeted lint pass. 24 desktop/mobile screenshots matched the baseline above intensity 8 after recapturing the initial accounts loading frame.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

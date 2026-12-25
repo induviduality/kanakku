@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Link } from '@tanstack/react-router'
 import { useGetImportBatches, type ImportBatch, type ImportBatchStatus } from '../api/imports'
 import { EmptyState } from '../components/EmptyState'
@@ -79,16 +80,21 @@ export default function Imports() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-xl font-bold text-fg">Bulk Import</h1>
-          <p className="text-xs text-fg-faint mt-0.5">Upload PDF bank statements — parsed automatically</p>
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 max-w-3xl mx-auto"
+      header={
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-xl font-bold text-fg">Bulk Import</h1>
+            <p className="text-xs text-fg-faint mt-0.5">Upload PDF bank statements — parsed automatically</p>
+          </div>
+          <Link to="/imports/upload" className="kk-btn-primary">
+            Upload PDF
+          </Link>
         </div>
-        <Link to="/imports/upload" className="kk-btn-primary">
-          Upload PDF
-        </Link>
-      </div>
+      }
+    >
 
       {!batches || batches.length === 0 ? (
         <EmptyState
@@ -104,6 +110,6 @@ export default function Imports() {
           ))}
         </ul>
       )}
-    </div>
+    </CollectionPage>
   )
 }

@@ -1,3 +1,5 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { FormField } from '../ui/molecules/FormField'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -169,16 +171,23 @@ export default function Subscriptions() {
   if (isLoading) return <p className="p-8 text-gray-500">Loading subscriptions…</p>
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Subscriptions</h1>
-        <Button variant="unstyled"
-          onClick={() => setShowForm(true)}
-          className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
-        >
-          Add subscription
-        </Button>
-      </div>
+    <CollectionPage
+      as="div"
+      className="p-6 max-w-3xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Subscriptions"
+          actions={
+            <Button variant="unstyled"
+              onClick={() => setShowForm(true)}
+              className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
+            >
+              Add subscription
+            </Button>
+          }
+        />
+      }
+    >
 
       {showForm && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
@@ -257,6 +266,6 @@ export default function Subscriptions() {
           onCancel={() => setDeleteTarget(null)}
         />
       )}
-    </div>
+    </CollectionPage>
   )
 }

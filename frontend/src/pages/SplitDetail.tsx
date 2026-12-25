@@ -1,3 +1,4 @@
+import { DetailPage } from '../ui/templates/DetailPage'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { Select } from '../ui/atoms/Select'
@@ -431,13 +432,19 @@ export default function SplitDetail() {
   }, 0)
 
   return (
-    <main className="p-4 md:p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-fg mb-1">{split.notes ?? 'Split Detail'}</h1>
-      <p className="text-sm text-fg-muted mb-6">
-        {split.expense_transaction_ids.map((id, i) => (
-          <span key={id}>{i > 0 ? ', ' : 'Expense: '}<span className="kk-mono">{id.slice(0, 16)}…</span></span>
-        ))}
-      </p>
+    <DetailPage
+      className="p-4 md:p-6 max-w-3xl mx-auto"
+      heading={
+        <>
+          <h1 className="text-2xl font-bold text-fg mb-1">{split.notes ?? 'Split Detail'}</h1>
+          <p className="text-sm text-fg-muted mb-6">
+            {split.expense_transaction_ids.map((id, i) => (
+              <span key={id}>{i > 0 ? ', ' : 'Expense: '}<span className="kk-mono">{id.slice(0, 16)}…</span></span>
+            ))}
+          </p>
+        </>
+      }
+    >
 
       <div className="rounded-lg border border-border overflow-hidden mb-6">
         <div className="bg-surface-2 px-4 py-3 flex justify-between text-sm border-b border-border">
@@ -473,6 +480,6 @@ export default function SplitDetail() {
       {split.notes && (
         <p className="text-sm text-fg-muted italic">Notes: {split.notes}</p>
       )}
-    </main>
+    </DetailPage>
   )
 }

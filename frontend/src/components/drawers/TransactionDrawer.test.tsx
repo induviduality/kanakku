@@ -65,10 +65,10 @@ const mockTransferTxn: Transaction = {
 
 describe('TransactionDrawer component', () => {
   it('does not render when transaction is null', () => {
-    const { container } = renderWithQuery(
+    renderWithQuery(
       <TransactionDrawer transaction={null} onClose={vi.fn()} />
     )
-    expect(container.firstChild).toBeNull()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('renders expense transaction details correctly', async () => {

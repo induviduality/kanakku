@@ -1,3 +1,4 @@
+import { DetailPage } from '../ui/templates/DetailPage'
 import { Pencil } from 'lucide-react'
 import { useParams, Link } from '@tanstack/react-router'
 import { useGetSubscription, useGetSubscriptionHistory, type SubscriptionStatus } from '../api/subscriptions'
@@ -17,56 +18,62 @@ export default function SubscriptionDetail() {
   if (!sub) return <p className="p-8 text-red-500">Subscription not found.</p>
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <div className="mb-4">
-        <Link to="/subscriptions" className="text-sm text-indigo-600 hover:underline">
-          ← Back to subscriptions
-        </Link>
-      </div>
-
-      <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm mb-6">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">{sub.name}</h1>
-            <p className="mt-1 text-gray-600">
-              {sub.currency} {sub.amount} · {sub.billing_cycle} (day {sub.billing_day})
-            </p>
-            {sub.next_billing_date && (
-              <p className="mt-1 text-sm text-gray-500">Next billing: {sub.next_billing_date}</p>
-            )}
-          </div>
-          {sub.status && (
-            <span
-              className={`rounded-full px-3 py-1 text-sm font-medium ${STATUS_STYLES[sub.status]}`}
-              aria-label={`status: ${sub.status}`}
-            >
-              {sub.status.replace('_', ' ')}
-            </span>
-          )}
-        </div>
-        {sub.url && (
-          <a
-            href={sub.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 block text-sm text-indigo-600 hover:underline"
-          >
-            {sub.url}
-          </a>
-        )}
-        {sub.notes && <p className="mt-2 text-sm text-gray-500">{sub.notes}</p>}
-
-        <div className="mt-4 flex gap-2">
-          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          <Link
-            to={`/subscriptions/${sub.id}/edit` as any}
-            className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
-            title="Edit"
-          >
-            <Pencil className="w-4 h-4" />
+    <DetailPage
+      as="div"
+      className="p-6 max-w-3xl mx-auto"
+      back={
+        <div className="mb-4">
+          <Link to="/subscriptions" className="text-sm text-indigo-600 hover:underline">
+            ← Back to subscriptions
           </Link>
         </div>
-      </div>
+      }
+      heading={
+        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm mb-6">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">{sub.name}</h1>
+              <p className="mt-1 text-gray-600">
+                {sub.currency} {sub.amount} · {sub.billing_cycle} (day {sub.billing_day})
+              </p>
+              {sub.next_billing_date && (
+                <p className="mt-1 text-sm text-gray-500">Next billing: {sub.next_billing_date}</p>
+              )}
+            </div>
+            {sub.status && (
+              <span
+                className={`rounded-full px-3 py-1 text-sm font-medium ${STATUS_STYLES[sub.status]}`}
+                aria-label={`status: ${sub.status}`}
+              >
+                {sub.status.replace('_', ' ')}
+              </span>
+            )}
+          </div>
+          {sub.url && (
+            <a
+              href={sub.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 block text-sm text-indigo-600 hover:underline"
+            >
+              {sub.url}
+            </a>
+          )}
+          {sub.notes && <p className="mt-2 text-sm text-gray-500">{sub.notes}</p>}
+
+          <div className="mt-4 flex gap-2">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <Link
+              to={`/subscriptions/${sub.id}/edit` as any}
+              className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+              title="Edit"
+            >
+              <Pencil className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      }
+    >
 
       <h2 className="text-lg font-semibold text-gray-800 mb-3">Transaction history</h2>
       {histLoading ? (
@@ -90,6 +97,6 @@ export default function SubscriptionDetail() {
           ))}
         </ul>
       )}
-    </div>
+    </DetailPage>
   )
 }

@@ -1,3 +1,4 @@
+import { DetailPage } from '../ui/templates/DetailPage'
 import { useState } from 'react'
 import { useParams, Link } from '@tanstack/react-router'
 import { useGetBudget, useGetBudgetTransactions, type BudgetTransactionItem } from '../api/budgets'
@@ -63,18 +64,26 @@ export default function BudgetDetail() {
   const barColor = pct >= 90 ? 'bg-red-500' : pct >= 70 ? 'bg-amber-400' : 'bg-green-500'
 
   return (
-    <main className="p-6 max-w-3xl mx-auto">
-      <div className="flex items-center gap-3 mb-1">
-        <Link to="/budgets" className="text-sm text-indigo-600 hover:underline">
-          ← Budgets
-        </Link>
-      </div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-1">{budget.name}</h1>
-      <p className="text-sm text-gray-500 mb-4">
-        {budget.type === 'recurring' ? `Recurring${budget.period ? ` · ${budget.period}` : ''}` : 'Ad-hoc'}
-        {budget.start_date && ` · From ${budget.start_date}`}
-        {budget.end_date && ` to ${budget.end_date}`}
-      </p>
+    <DetailPage
+      className="p-6 max-w-3xl mx-auto"
+      back={
+        <div className="flex items-center gap-3 mb-1">
+          <Link to="/budgets" className="text-sm text-indigo-600 hover:underline">
+            ← Budgets
+          </Link>
+        </div>
+      }
+      heading={
+        <>
+          <h1 className="text-2xl font-bold text-gray-900 mb-1">{budget.name}</h1>
+          <p className="text-sm text-gray-500 mb-4">
+            {budget.type === 'recurring' ? `Recurring${budget.period ? ` · ${budget.period}` : ''}` : 'Ad-hoc'}
+            {budget.start_date && ` · From ${budget.start_date}`}
+            {budget.end_date && ` to ${budget.end_date}`}
+          </p>
+        </>
+      }
+    >
 
       {/* Progress */}
       <div className="bg-white border border-gray-200 rounded-lg p-4 mb-6 shadow-sm">
@@ -127,6 +136,6 @@ export default function BudgetDetail() {
       )}
 
       <TransactionDrawer transaction={selectedTxn} onClose={() => setSelectedTxn(null)} />
-    </main>
+    </DetailPage>
   )
 }

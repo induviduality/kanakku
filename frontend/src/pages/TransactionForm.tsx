@@ -1,3 +1,4 @@
+import { FormPage } from '../ui/templates/FormPage'
 import { Button } from '../ui/atoms/Button'
 import { useState } from 'react'
 import { useRouter, useSearch } from '@tanstack/react-router'
@@ -44,18 +45,22 @@ export default function TransactionFormPage() {
   if (isEditing && isLoading) return <div className="p-8 text-gray-500">Loading transaction…</div>
 
   return (
-    <main className="p-6 max-w-lg mx-auto">
-      <div className="mb-6 flex items-center gap-3">
-        <Button variant="unstyled"
-          onClick={() => router.history.back()}
-          className="text-sm text-gray-500 hover:text-gray-700"
-        >
-          ← Back
-        </Button>
-        <h1 className="text-2xl font-bold text-gray-900">
-          {isEditing ? 'Edit Transaction' : 'New Transaction'}
-        </h1>
-      </div>
+    <FormPage
+      className="p-6 max-w-lg mx-auto"
+      heading={
+        <div className="mb-6 flex items-center gap-3">
+          <Button variant="unstyled"
+            onClick={() => router.history.back()}
+            className="text-sm text-gray-500 hover:text-gray-700"
+          >
+            ← Back
+          </Button>
+          <h1 className="text-2xl font-bold text-gray-900">
+            {isEditing ? 'Edit Transaction' : 'New Transaction'}
+          </h1>
+        </div>
+      }
+    >
 
       <TransactionFormComponent
         initial={txn}
@@ -63,6 +68,6 @@ export default function TransactionFormPage() {
         submitLabel={isEditing ? 'Update' : 'Add transaction'}
         isSubmitting={createTxn.isPending || patchTxn.isPending}
       />
-    </main>
+    </FormPage>
   )
 }

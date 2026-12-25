@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import CashFlowChart from './CashFlowChart'
 import { renderWithQuery } from '../../test/render-utils'
@@ -129,10 +129,10 @@ describe('CashFlowChart helpers', () => {
   })
 
   it('CustomTooltip returns null if inactive or no payload', () => {
-    const { container } = renderWithQuery(<CustomTooltip active={false} />)
+    const { container } = render(<CustomTooltip active={false} />)
     expect(container.firstChild).toBeNull()
 
-    const { container: c2 } = renderWithQuery(<CustomTooltip active={true} payload={[]} />)
+    const { container: c2 } = render(<CustomTooltip active={true} payload={[]} />)
     expect(c2.firstChild).toBeNull()
   })
 

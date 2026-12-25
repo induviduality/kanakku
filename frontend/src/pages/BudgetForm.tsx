@@ -1,3 +1,4 @@
+import { FormPage } from '../ui/templates/FormPage'
 import { Input } from '../ui/atoms/Input'
 import { Button } from '../ui/atoms/Button'
 import { Select } from '../ui/atoms/Select'
@@ -165,10 +166,14 @@ export default function BudgetFormPage() {
   }
 
   return (
-    <main className="p-6 max-w-xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        {isEdit ? 'Edit budget' : 'New budget'}
-      </h1>
+    <FormPage
+      className="p-6 max-w-xl mx-auto"
+      heading={
+        <h1 className="text-2xl font-bold text-gray-900 mb-6">
+          {isEdit ? 'Edit budget' : 'New budget'}
+        </h1>
+      }
+    >
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -309,6 +314,6 @@ export default function BudgetFormPage() {
         onConfirm={handleScopeConfirm}
         onCancel={() => setScopeOpen(false)}
       />
-    </main>
+    </FormPage>
   )
 }

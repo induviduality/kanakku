@@ -1,7 +1,7 @@
-import { FormField } from '../ui/molecules/FormField'
+import { CategoryFields } from '../features/categories/CategoryFields'
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { Button } from '../ui/atoms/Button'
-import { Input } from '../ui/atoms/Input'
-import { Select } from '../ui/atoms/Select'
 import { useState } from 'react'
 import {
   useCategories,
@@ -104,24 +104,31 @@ export default function Categories() {
   const active = categories.filter((c) => !c.deleted_at)
 
   return (
-    <main className="p-4 md:p-6 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-bold text-fg">Categories</h1>
-        <div className="flex gap-2">
-          {active.length === 0 && (
-            <Button variant="ghost"
-              onClick={handleSeedDefaults}
-              disabled={seedDefaults.isPending}
-              className="disabled:opacity-50 text-sm"
-            >
-              {seedDefaults.isPending ? 'Seeding…' : 'Seed defaults'}
-            </Button>
-          )}
-          <Button onClick={() => setCreateOpen(true)} className="text-sm">
-            + Add category
-          </Button>
-        </div>
-      </div>
+    <CollectionPage
+      className="p-4 md:p-6 max-w-3xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Categories"
+          variant="compact"
+          actions={
+            <div className="flex gap-2">
+              {active.length === 0 && (
+                <Button variant="ghost"
+                  onClick={handleSeedDefaults}
+                  disabled={seedDefaults.isPending}
+                  className="disabled:opacity-50 text-sm"
+                >
+                  {seedDefaults.isPending ? 'Seeding…' : 'Seed defaults'}
+                </Button>
+              )}
+              <Button onClick={() => setCreateOpen(true)} className="text-sm">
+                + Add category
+              </Button>
+            </div>
+          }
+        />
+      }
+    >
 
       {isLoading ? (
         <div className="space-y-2">
@@ -266,60 +273,6 @@ export default function Categories() {
         }}
         onCancel={() => setDeleteTarget(null)}
       />
-    </main>
-  )
-}
-
-function CategoryFields({
-  name, setName,
-  icon, setIcon,
-  color, setColor,
-  applicability, setApplicability,
-}: {
-  name: string; setName: (v: string) => void
-  icon: string; setIcon: (v: string) => void
-  color: string; setColor: (v: string) => void
-  applicability: Category['applicability']; setApplicability: (v: Category['applicability']) => void
-}) {
-  return (
-    <>
-      <FormField label="Name" labelVariant="muted-spaced">
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          placeholder="e.g. Groceries"
-        />
-      </FormField>
-      <div className="flex gap-3">
-        <div className="flex-1">
-          <label className="block text-sm font-medium text-fg-muted mb-1">Icon (emoji)</label>
-          <Input
-            value={icon}
-            onChange={(e) => setIcon(e.target.value)}
-            placeholder="🛒"
-          />
-        </div>
-        <div className="flex-1">
-          <label className="block text-sm font-medium text-fg-muted mb-1">Color</label>
-          <Input
-            value={color}
-            onChange={(e) => setColor(e.target.value)}
-            placeholder="#6366F1"
-          />
-        </div>
-      </div>
-      <FormField label="Applies to" labelVariant="muted-spaced">
-        <Select
-          value={applicability ?? ''}
-          onChange={(e) => setApplicability((e.target.value as Category['applicability']) || null)}
-        >
-          <option value="">Any transaction</option>
-          <option value="expense">Expenses only</option>
-          <option value="income">Income only</option>
-          <option value="both">Both</option>
-        </Select>
-      </FormField>
-    </>
+    </CollectionPage>
   )
 }

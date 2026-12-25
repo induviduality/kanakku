@@ -1,3 +1,5 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { FormField } from '../ui/molecules/FormField'
 import { ProgressRing } from '../ui/atoms/ProgressRing'
 import { Input } from '../ui/atoms/Input'
@@ -129,16 +131,23 @@ export default function PiggyBanks() {
   if (isLoading) return <p className="p-8 text-gray-500">Loading piggy banks…</p>
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Piggy Banks</h1>
-        <Button variant="unstyled"
-          onClick={() => setShowForm(true)}
-          className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
-        >
-          Add piggy bank
-        </Button>
-      </div>
+    <CollectionPage
+      as="div"
+      className="p-6 max-w-3xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Piggy Banks"
+          actions={
+            <Button variant="unstyled"
+              onClick={() => setShowForm(true)}
+              className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
+            >
+              Add piggy bank
+            </Button>
+          }
+        />
+      }
+    >
 
       {showForm && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
@@ -228,6 +237,6 @@ export default function PiggyBanks() {
       )}
 
       <PiggyBankDrawer piggyId={drawerPiggyId} onClose={() => setDrawerPiggyId(null)} />
-    </div>
+    </CollectionPage>
   )
 }

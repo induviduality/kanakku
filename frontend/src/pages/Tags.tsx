@@ -1,11 +1,12 @@
-import { FormField } from '../ui/molecules/FormField'
+import { TagFields } from '../features/tags/TagFields'
+import { CollectionPage } from '../ui/templates/CollectionPage'
+import { CollectionHeader } from '../ui/templates/CollectionHeader'
 import { useState } from 'react'
 import { useCreateTag, useDeleteTag, usePatchTag, useTags, type Tag } from '../api/tags'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { useToast } from '../lib/toast'
 import { Button } from '../ui/atoms/Button'
 import { IconButton } from '../ui/atoms/IconButton'
-import { Input } from '../ui/atoms/Input'
 
 export default function Tags() {
   const { data: tags = [], isLoading } = useTags()
@@ -61,13 +62,20 @@ export default function Tags() {
   const active = tags.filter((t) => !t.deleted_at)
 
   return (
-    <main className="p-4 md:p-6 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-bold text-fg">Tags</h1>
-        <Button onClick={() => setCreateOpen(true)} className="text-sm">
-          + Add tag
-        </Button>
-      </div>
+    <CollectionPage
+      className="p-4 md:p-6 max-w-3xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Tags"
+          variant="compact"
+          actions={
+            <Button onClick={() => setCreateOpen(true)} className="text-sm">
+              + Add tag
+            </Button>
+          }
+        />
+      }
+    >
 
       {isLoading ? (
         <div className="flex flex-wrap gap-3">
@@ -183,34 +191,6 @@ export default function Tags() {
         }}
         onCancel={() => setDeleteTarget(null)}
       />
-    </main>
-  )
-}
-
-function TagFields({
-  name, setName, color, setColor,
-}: {
-  name: string; setName: (v: string) => void
-  color: string; setColor: (v: string) => void
-}) {
-  return (
-    <>
-      <FormField label="Name" labelVariant="muted-spaced">
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          placeholder="e.g. weekend, work"
-          autoFocus
-        />
-      </FormField>
-      <FormField label="Color (optional)" labelVariant="muted-spaced">
-        <Input
-          value={color}
-          onChange={(e) => setColor(e.target.value)}
-          placeholder="#6366F1"
-        />
-      </FormField>
-    </>
+    </CollectionPage>
   )
 }

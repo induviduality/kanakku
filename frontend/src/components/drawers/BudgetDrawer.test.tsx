@@ -21,6 +21,7 @@ vi.mock('../../api/budgets', () => ({
 
 vi.mock('../../lib/period-context', () => ({
   usePeriod: vi.fn(),
+  PeriodProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
 
 describe('BudgetDrawer', () => {

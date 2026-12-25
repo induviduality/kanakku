@@ -1,3 +1,4 @@
+import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { useState } from 'react'
@@ -60,20 +61,25 @@ export default function Reports() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Reports</h1>
-          <p className="text-sm text-gray-500 mt-0.5">Custom dashboards with SQL-powered widgets</p>
+    <CollectionPage
+      as="div"
+      className="p-4 md:p-6 max-w-4xl mx-auto space-y-6"
+      header={
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold text-gray-900">Reports</h1>
+            <p className="text-sm text-gray-500 mt-0.5">Custom dashboards with SQL-powered widgets</p>
+          </div>
+          <Button variant="unstyled"
+            onClick={() => setShowCreate(true)}
+            className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
+            aria-label="Create new dashboard"
+          >
+            + New Dashboard
+          </Button>
         </div>
-        <Button variant="unstyled"
-          onClick={() => setShowCreate(true)}
-          className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
-          aria-label="Create new dashboard"
-        >
-          + New Dashboard
-        </Button>
-      </div>
+      }
+    >
 
       {showCreate && (
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 space-y-3" role="form" aria-label="Create dashboard form">
@@ -147,6 +153,6 @@ export default function Reports() {
         }}
         onCancel={() => setDeleteTarget(null)}
       />
-    </div>
+    </CollectionPage>
   )
 }
