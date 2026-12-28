@@ -1,6 +1,6 @@
 import type { DuplicateTxnSummary,PotentialDuplicateGroup } from '../../../../api/disputes'
-import ConfirmDialog from '../../../../components/ConfirmDialog'
-import InfoDialog from '../../../../components/InfoDialog'
+import ConfirmDialog from '../../../../ui/components/overlays/ConfirmDialog'
+import InfoDialog from '../../../../ui/components/overlays/InfoDialog'
 import type { DisputeResolveModalModel } from '../../../../features/disputes/useDisputeResolveModalController'
 import { Button } from '../../../../ui/atoms/Button'
 import { ReviewDialog } from '../../../../ui/components/overlays/ReviewDialog'

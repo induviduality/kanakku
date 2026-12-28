@@ -1,9 +1,18 @@
-import { Input } from '../../../../ui/atoms/Input'
-import { Money } from '../../../../ui/atoms/Money'
+import type { Transaction } from '../../api/transactions'
+import { Input } from '../../ui/atoms/Input'
+import { Money } from '../../ui/atoms/Money'
 
-import type { TransactionRowProps } from '../../../../features/transactions/TransactionRow'
+export interface TransactionPickerRowProps {
+  transaction: Transaction
+  accountName: string
+  toAccountName?: string
+  payeeName?: string
+  isSelected: boolean
+  onClick: () => void
+  showCheckbox: boolean
+}
 
-export function ClassicTransactionRow({
+export function TransactionPickerRow({
   transaction,
   accountName,
   toAccountName,
@@ -11,7 +20,7 @@ export function ClassicTransactionRow({
   isSelected,
   onClick,
   showCheckbox,
-}: TransactionRowProps) {
+}: TransactionPickerRowProps) {
   const date = new Date(transaction.transacted_at).toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
@@ -31,9 +40,7 @@ export function ClassicTransactionRow({
       role="option"
       aria-selected={isSelected}
       onClick={onClick}
-      className={`flex items-start gap-2 px-3 py-2 cursor-pointer hover:bg-surface-2 transition-colors ${
-        isSelected ? 'bg-accent/10 border-l-2 border-accent' : ''
-      }`}
+      className="transaction-picker-row"
     >
       {showCheckbox && (
         <Input variant="unstyled"
@@ -41,19 +48,19 @@ export function ClassicTransactionRow({
           checked={isSelected}
           onChange={() => {}}
           onClick={(e) => e.stopPropagation()}
-          className="mt-1 shrink-0 accent-accent"
+          className="transaction-picker-checkbox"
           tabIndex={-1}
         />
       )}
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-xs text-fg-muted shrink-0 tabular-nums">{date}</span>
-          <span className="text-sm text-fg truncate flex-1 ml-2">
+      <div className="transaction-picker-row-body">
+        <div className="transaction-picker-row-line">
+          <span className="transaction-picker-date">{date}</span>
+          <span className="transaction-picker-description">
             {transaction.description ?? '—'}
           </span>
-          <Money className="text-sm font-medium text-fg shrink-0 kk-mono" prefix="₹" value={parseFloat(transaction.amount)} format={{ minimumFractionDigits: 2 }} />
+          <Money className="transaction-picker-amount" prefix="₹" value={parseFloat(transaction.amount)} format={{ minimumFractionDigits: 2 }} />
         </div>
-        <p className="text-xs text-fg-muted truncate mt-0.5">{sourceDest}</p>
+        <p className="transaction-picker-account">{sourceDest}</p>
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import ConfirmDialog from '../../../components/ConfirmDialog'
-import { EmptyState } from '../../../components/EmptyState'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
+import { EmptyState } from '../../../ui/molecules/EmptyState'
 import { SplitCard } from '../../../features/splits/SplitCard'
 import type { SplitsAllPageModel } from '../../../features/splits/useSplitsAllPageController'
 import { CollectionPage } from '../../../ui/templates/CollectionPage'

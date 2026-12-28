@@ -1,10 +1,20 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { Button } from '../../../../ui/atoms/Button'
-import { DialogFrame } from '../../../../ui/components/overlays/DialogFrame'
+import { Button } from '../../atoms/Button'
+import { DialogFrame } from './DialogFrame'
 
-import type { ConfirmDialogProps } from '../../../../components/ConfirmDialog'
+interface Props {
+  open: boolean
+  onConfirm: () => void
+  onCancel: () => void
+  title: string
+  description: string
+  confirmLabel?: string
+  isDestructive?: boolean
+}
 
-export function ClassicConfirmDialog({
+export type ConfirmDialogProps = Props
+
+export default function ConfirmDialog({
   open,
   onConfirm,
   onCancel,
@@ -15,9 +25,9 @@ export function ClassicConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <DialogFrame open={open} onClose={onCancel} variant="compact" descriptionId="confirm-desc">
-      <Dialog.Title className="text-lg font-semibold text-gray-900">{title}</Dialog.Title>
-      <p id="confirm-desc" className="mt-2 text-sm text-gray-600">{description}</p>
-      <div className="mt-6 flex justify-end gap-3">
+      <Dialog.Title className="dialog-title">{title}</Dialog.Title>
+      <p id="confirm-desc" className="dialog-description">{description}</p>
+      <div className="dialog-confirm-actions">
         <Button
           onClick={onCancel}
           variant="outline"

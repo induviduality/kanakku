@@ -1,4 +1,4 @@
-import { PasswordInput } from '../../../components/PasswordInput'
+import { PasswordInput } from '../../../ui/atoms/PasswordInput'
 import type { AcceptInvitePageModel } from '../../../features/auth/useAcceptInvitePageController'
 import { Button } from '../../../ui/atoms/Button'
 import { Input } from '../../../ui/atoms/Input'

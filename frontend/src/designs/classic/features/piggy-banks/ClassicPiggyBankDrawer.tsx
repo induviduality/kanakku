@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react'
-import ConfirmDialog from '../../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../../ui/components/overlays/ConfirmDialog'
 import { Drawer,DrawerRow,DrawerSection } from '../../../../ui/components/overlays/Drawer'
 import { ContributionList } from '../../../../features/piggy-banks/ContributionList'
 import type { PiggyBankDrawerModel } from '../../../../features/piggy-banks/usePiggyBankDrawerController'

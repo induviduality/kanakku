@@ -5,8 +5,8 @@ import { DesignProvider } from '../designs/provider'
 import { Button } from '../ui/atoms/Button'
 import { IconButton } from '../ui/atoms/IconButton'
 import { Input } from '../ui/atoms/Input'
-import ConfirmDialog from '../components/ConfirmDialog'
-import { EmptyState } from '../components/EmptyState'
+import ConfirmDialog from '../ui/components/overlays/ConfirmDialog'
+import { EmptyState } from '../ui/molecules/EmptyState'
 import '../index.css'
 
 export function Gallery() {

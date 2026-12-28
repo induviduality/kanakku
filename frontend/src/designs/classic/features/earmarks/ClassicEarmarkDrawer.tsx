@@ -1,7 +1,7 @@
 import { Check,Power,Trash2 } from 'lucide-react'
 import type { Account } from '../../../../api/accounts'
 import type { PiggyBank } from '../../../../api/piggy_banks'
-import ConfirmDialog from '../../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../../ui/components/overlays/ConfirmDialog'
 import { Drawer } from '../../../../ui/components/overlays/Drawer'
 import type { EarmarkDrawerModel } from '../../../../features/earmarks/useEarmarkDrawerController'
 import { Button } from '../../../../ui/atoms/Button'

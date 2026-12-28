@@ -1,9 +1,18 @@
-import { TransactionRow } from '../../../../features/transactions/TransactionRow'
-import type { TransactionPickerModel } from '../../../../features/transactions/useTransactionPickerController'
-import { Button } from '../../../../ui/atoms/Button'
-import { Input } from '../../../../ui/atoms/Input'
+import { useTransactionPickerController } from '../../features/transactions/useTransactionPickerController'
+import { TransactionPickerRow } from './TransactionPickerRow'
+import type { TransactionPickerModel } from '../../features/transactions/useTransactionPickerController'
+import { Button } from '../../ui/atoms/Button'
+import { Input } from '../../ui/atoms/Input'
 
-export function ClassicTransactionPicker({
+export function TransactionPicker(props: Parameters<typeof useTransactionPickerController>[0]) {
+  const model = useTransactionPickerController(props)
+
+  return <TransactionPickerContent {...model} />
+}
+
+export type { TransactionPickerProps } from '../../features/transactions/useTransactionPickerController'
+
+function TransactionPickerContent({
   className,
   query,
   setQuery,
@@ -28,31 +37,31 @@ export function ClassicTransactionPicker({
 }: TransactionPickerModel) {
 
   return (
-    <div className={`rounded-lg border border-border bg-surface overflow-hidden ${className}`}>
-      <div className="px-2 pt-2 pb-1">
+    <div className={`transaction-picker ${className}`}>
+      <div className="transaction-picker-search">
         <Input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
-          className="text-sm w-full"
+          className="transaction-picker-input"
         />
       </div>
 
       {statusLabel && (
-        <p className="px-3 py-1 text-xs text-fg-faint">{statusLabel}</p>
+        <p className="transaction-picker-status">{statusLabel}</p>
       )}
 
       {isFetching && (
-        <div className="flex items-center gap-2 px-3 py-2 text-xs text-fg-muted">
-          <span className="w-3 h-3 border border-fg-muted border-t-transparent rounded-full animate-spin" />
+        <div className="transaction-picker-loading">
+          <span className="transaction-picker-spinner" />
           {tier === 'all' ? 'Searching all transactions…' : 'Searching last year…'}
         </div>
       )}
 
-      <div className="max-h-64 overflow-y-auto py-1">
+      <div className="transaction-picker-results">
         {activeItems.map((t) => (
-          <TransactionRow
+          <TransactionPickerRow
             key={t.id}
             transaction={t}
             accountName={accountMap[t.account_id] ?? t.account_id.slice(0, 8)}
@@ -67,12 +76,12 @@ export function ClassicTransactionPicker({
         ))}
 
         {showSearchAllButton && (
-          <div className="px-3 py-3 text-center space-y-1">
-            <p className="text-xs text-fg-muted">No results in the last year.</p>
+          <div className="transaction-picker-search-all">
+            <p className="transaction-picker-message">No results in the last year.</p>
             <Button variant="unstyled"
               type="button"
               onClick={() => setTier('all')}
-              className="text-xs text-accent hover:underline"
+              className="transaction-picker-extend"
             >
               Search all transactions
             </Button>
@@ -80,11 +89,11 @@ export function ClassicTransactionPicker({
         )}
 
         {tier === 'all' && !tier3Fetching && tier3Data && tier3Items.length === 0 && (
-          <p className="px-3 py-3 text-center text-xs text-fg-muted">No results found.</p>
+          <p className="transaction-picker-empty">No results found.</p>
         )}
 
         {!debouncedQuery && activeItems.length === 0 && !isFetching && tier1Data && (
-          <p className="px-3 py-3 text-center text-xs text-fg-muted">
+          <p className="transaction-picker-empty">
             No {type} transactions in the last 3 months.
           </p>
         )}

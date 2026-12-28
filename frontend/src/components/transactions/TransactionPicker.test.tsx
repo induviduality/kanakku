@@ -2,10 +2,10 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { http, HttpResponse } from 'msw'
-import { server } from '../test/server'
-import { renderWithQuery } from '../test/render-utils'
+import { server } from '../../test/server'
+import { renderWithQuery } from '../../test/render-utils'
 import { TransactionPicker } from './TransactionPicker'
-import { TRANSACTIONS_RESPONSE } from '../test/handlers'
+import { TRANSACTIONS_RESPONSE } from '../../test/handlers'
 
 // Helper: only income items from the fixture
 const incomeItems = TRANSACTIONS_RESPONSE.items.filter((t) => t.type === 'income')

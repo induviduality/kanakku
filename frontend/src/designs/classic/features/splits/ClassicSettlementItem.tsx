@@ -1,4 +1,4 @@
-import ConfirmDialog from '../../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../../ui/components/overlays/ConfirmDialog'
 import { formatSplitAmount } from '../../../../features/splits/splitDisplay'
 import type { SettlementItemModel } from '../../../../features/splits/useSettlementItemController'
 import { Button } from '../../../../ui/atoms/Button'

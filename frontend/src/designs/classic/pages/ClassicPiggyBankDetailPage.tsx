@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Pencil,Trash2 } from 'lucide-react'
-import ConfirmDialog from '../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
 import { AddContributionForm } from '../../../features/piggy-banks/AddContributionForm'
 import { ContributionList } from '../../../features/piggy-banks/ContributionList'
 import type { PiggyBankDetailPageModel } from '../../../features/piggy-banks/usePiggyBankDetailPageController'

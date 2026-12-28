@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import { ClassicDataTable } from '../../../designs/classic/components/ClassicDataTable'
-import { useDesign } from '../../../designs/context'
 
 export interface Column<T> {
   key: string
@@ -16,8 +14,38 @@ export interface DataTableProps<T> {
   emptyMessage?: string
 }
 
-export default function DataTable<T>(props: DataTableProps<T>) {
-  const { renderers } = useDesign()
-  const View = renderers?.DataTable ?? ClassicDataTable
-  return <View {...props} />
+export default function DataTable<T>({
+  columns,
+  rows,
+  keyField,
+  actions,
+  emptyMessage = 'No items found.',
+}: DataTableProps<T>) {
+  if (rows.length === 0) return <p className="data-table-empty">{emptyMessage}</p>
+
+  return (
+    <div className="data-table-container">
+      <table className="data-table" role="table">
+        <thead className="data-table-header" role="rowgroup">
+          <tr>
+            {columns.map(col => <th key={col.key} scope="col" className="data-table-heading">{col.header}</th>)}
+            {actions && <th className="data-table-action-heading" />}
+          </tr>
+        </thead>
+        <tbody className="data-table-body" role="rowgroup">
+          {rows.map(row => (
+            <tr key={String(row[keyField])} className="data-table-row" role="row">
+              {columns.map(col => (
+                <td key={col.key} className="data-table-cell" role="cell">
+                  <span className="data-table-mobile-label">{col.header}</span>
+                  <span className="data-table-value">{col.render(row)}</span>
+                </td>
+              ))}
+              {actions && <td className="data-table-actions" role="cell">{actions(row)}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
 }

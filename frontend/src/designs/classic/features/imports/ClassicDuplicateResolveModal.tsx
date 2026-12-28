@@ -1,4 +1,4 @@
-import ConfirmDialog from '../../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../../ui/components/overlays/ConfirmDialog'
 import { parsedField } from '../../../../features/imports/importFields'
 import { ImportTransactionComparison } from '../../../../features/imports/ImportTransactionComparison'
 import { MatchedTransaction } from '../../../../features/imports/MatchedTransaction'

@@ -22,7 +22,7 @@ import type { WidgetCardProps } from '../features/reports/ReportWidget'
 import type { DashboardCardProps } from '../features/reports/DashboardCard'
 import type { ItemRowProps } from '../features/recovery/DeletedItemRow'
 import type { ContributionListProps } from '../features/piggy-banks/ContributionList'
-import type { TransactionRowProps } from '../features/transactions/TransactionRow'
+
 import type { SplitCardProps } from '../features/splits/SplitCard'
 import type { SubscriptionStatusBadgeProps } from '../features/subscriptions/SubscriptionStatusBadge'
 import type { TagFieldsProps } from '../features/tags/TagFields'
@@ -31,23 +31,11 @@ import type { PiggyBankProgressRingProps } from '../components/dashboard/PiggyBa
 import type { PayeeDrawerProps } from '../components/drawers/PayeeDrawer'
 import type { QueryEditorProps } from '../components/reports/QueryEditor'
 import type { StarterQueryLibraryProps } from '../components/reports/StarterQueryLibrary'
-import type { ConfirmDialogProps } from '../components/ConfirmDialog'
-import type { InfoDialogProps } from '../components/InfoDialog'
-import type { EntityModalProps } from '../components/EntityModal'
+
 import type { CategoryBreakdownChartModel } from '../features/dashboard/categoryBreakdownChartModel'
 import type { WidgetRendererModel } from '../features/reports/widgetRendererModel'
 import type { CashFlowChartModel } from '../features/dashboard/cashFlowChartModel'
-import type { ProgressRingProps } from '../ui/atoms/ProgressRing'
-import type { ProgressBarProps } from '../ui/atoms/ProgressBar'
-import type { ReviewDialogProps } from '../ui/components/overlays/ReviewDialog'
-import type { GuestLayoutProps } from '../ui/templates/GuestLayout'
-import type { WidgetPanelProps } from '../ui/components/WidgetPanel'
-import type { DataTableProps } from '../ui/components/collections/DataTable'
-import type { SegmentedControlProps } from '../ui/molecules/SegmentedControl'
-import type { AutocompleteModel } from '../ui/components/selection/useAutocompleteController'
-import type { MultiAutocompleteModel } from '../ui/components/selection/useMultiAutocompleteController'
-import type { MultiSelectModel } from '../ui/components/collections/useMultiSelectController'
-import type { PasswordInputModel } from '../ui/atoms/usePasswordInputController'
+
 import type { EditShareFormModel } from '../features/splits/useEditShareFormController'
 import type { MatchedTransactionModel } from '../features/imports/useMatchedTransactionController'
 import type { AccountDrawerModel } from '../features/accounts/useAccountDrawerController'
@@ -60,7 +48,7 @@ import type { EarmarkDrawerModel } from '../features/earmarks/useEarmarkDrawerCo
 import type { RecordRowModel } from '../features/imports/useRecordRowController'
 import type { DrawerShareRowModel } from '../features/splits/useDrawerShareRowController'
 import type { SettlementItemModel } from '../features/splits/useSettlementItemController'
-import type { TransactionPickerModel } from '../features/transactions/useTransactionPickerController'
+
 import type { DisputeResolveModalModel } from '../features/disputes/useDisputeResolveModalController'
 import type { DuplicateResolveModalModel } from '../features/imports/useDuplicateResolveModalController'
 import type { DetailShareRowModel } from '../features/splits/useDetailShareRowController'
@@ -68,7 +56,7 @@ import type { SchemaReferencePanelModel } from '../features/reports/useSchemaRef
 import type { MobileNavModel } from '../features/navigation/useMobileNavController'
 import type { ProfileMenuModel } from '../features/navigation/useProfileMenuController'
 import type { TopNavModel } from '../features/navigation/useTopNavController'
-import type { PeriodPickerModel } from '../features/period/usePeriodPickerController'
+
 import type { AcceptInvitePageModel } from '../features/auth/useAcceptInvitePageController'
 import type { AccountsPageModel } from '../features/accounts/useAccountsPageController'
 import type { BudgetDetailPageModel } from '../features/budgets/useBudgetDetailPageController'
@@ -100,13 +88,13 @@ import type { SubscriptionDetailPageModel } from '../features/subscriptions/useS
 import type { SubscriptionFormPageModel } from '../features/subscriptions/useSubscriptionFormPageController'
 import type { SubscriptionsPageModel } from '../features/subscriptions/useSubscriptionsPageController'
 import type { TagsPageModel } from '../features/tags/useTagsPageController'
-import type { TransactionFormPageModel } from '../features/transactions/useTransactionFormPageController'
-import type { ComponentType, ReactNode } from 'react'
+
+import type { ComponentType } from 'react'
 import type { PiggyBankFormModel } from '../features/piggy-banks/usePiggyBankFormController'
 import type { SubscriptionFormModel } from '../features/subscriptions/useSubscriptionFormController'
 import type { AddContributionFormModel } from '../features/piggy-banks/useAddContributionFormController'
 import type { SettingsFormModel } from '../features/settings/useSettingsFormController'
-import type { TransactionFormModel } from '../features/transactions/useTransactionFormController'
+
 import type { WidgetEditorModel } from '../features/reports/useWidgetEditorController'
 
 export interface RendererModels {
@@ -134,7 +122,6 @@ export interface RendererModels {
   DashboardCard: DashboardCardProps
   ItemRow: ItemRowProps
   ContributionList: ContributionListProps
-  TransactionRow: TransactionRowProps
   SplitCard: SplitCardProps
   SubscriptionStatusBadge: SubscriptionStatusBadgeProps
   TagFields: TagFieldsProps
@@ -143,21 +130,9 @@ export interface RendererModels {
   PayeeDrawer: PayeeDrawerProps
   QueryEditor: QueryEditorProps
   StarterQueryLibrary: StarterQueryLibraryProps
-  ConfirmDialog: ConfirmDialogProps
-  InfoDialog: InfoDialogProps
-  EntityModal: EntityModalProps
   CategoryBreakdownChart: CategoryBreakdownChartModel
   WidgetRenderer: WidgetRendererModel
   CashFlowChart: CashFlowChartModel
-  ProgressRing: ProgressRingProps
-  ProgressBar: ProgressBarProps
-  ReviewDialog: ReviewDialogProps
-  GuestLayout: GuestLayoutProps
-  WidgetPanel: WidgetPanelProps
-  Autocomplete: AutocompleteModel
-  MultiAutocomplete: MultiAutocompleteModel
-  MultiSelect: MultiSelectModel
-  PasswordInput: PasswordInputModel
   EditShareForm: EditShareFormModel
   MatchedTransaction: MatchedTransactionModel
   AccountDrawer: AccountDrawerModel
@@ -170,7 +145,6 @@ export interface RendererModels {
   RecordRow: RecordRowModel
   DrawerShareRow: DrawerShareRowModel
   SettlementItem: SettlementItemModel
-  TransactionPicker: TransactionPickerModel
   DisputeResolveModal: DisputeResolveModalModel
   DuplicateResolveModal: DuplicateResolveModalModel
   DetailShareRow: DetailShareRowModel
@@ -178,7 +152,6 @@ export interface RendererModels {
   MobileNav: MobileNavModel
   ProfileMenu: ProfileMenuModel
   TopNav: TopNavModel
-  PeriodPicker: PeriodPickerModel
   AcceptInvitePage: AcceptInvitePageModel
   AccountsPage: AccountsPageModel
   BudgetDetailPage: BudgetDetailPageModel
@@ -210,18 +183,14 @@ export interface RendererModels {
   SubscriptionFormPage: SubscriptionFormPageModel
   SubscriptionsPage: SubscriptionsPageModel
   TagsPage: TagsPageModel
-  TransactionFormPage: TransactionFormPageModel
   PiggyBankForm: PiggyBankFormModel
   SubscriptionForm: SubscriptionFormModel
   AddContributionForm: AddContributionFormModel
   SettingsForm: SettingsFormModel
-  TransactionForm: TransactionFormModel
   WidgetEditor: WidgetEditorModel
 }
 
 export type RendererMap = {
   [K in keyof RendererModels]: ComponentType<RendererModels[K]>
 } & {
-  DataTable: <T>(props: DataTableProps<T>) => ReactNode
-  SegmentedControl: <T extends string>(props: SegmentedControlProps<T>) => ReactNode
 }

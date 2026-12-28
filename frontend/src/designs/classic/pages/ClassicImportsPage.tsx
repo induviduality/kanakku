@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { ImportBatch,ImportBatchStatus } from '../../../api/imports'
-import { EmptyState } from '../../../components/EmptyState'
+import { EmptyState } from '../../../ui/molecules/EmptyState'
 import type { ImportsPageModel } from '../../../features/imports/useImportsPageController'
 import { CollectionPage } from '../../../ui/templates/CollectionPage'
 

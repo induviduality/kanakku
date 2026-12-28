@@ -1,4 +1,4 @@
-import { PasswordInput } from '../../../components/PasswordInput'
+import { PasswordInput } from '../../../ui/atoms/PasswordInput'
 import type { SetupPageModel } from '../../../features/auth/useSetupPageController'
 import { Button } from '../../../ui/atoms/Button'
 import { Input } from '../../../ui/atoms/Input'

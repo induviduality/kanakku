@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import PeriodPicker from '../../../../components/nav/PeriodPicker'
+import PeriodPicker from '../../../../ui/components/selection/PeriodPicker'
 import ProfileMenu from '../../../../components/nav/ProfileMenu'
 import type { TopNavModel } from '../../../../features/navigation/useTopNavController'
 

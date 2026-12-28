@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { renderWithQuery } from '../../test/render-utils'
+import { renderWithQuery } from '../../../test/render-utils'
 import PeriodPicker from './PeriodPicker'
-import { type PeriodSelection } from '../../lib/period'
+import { type PeriodSelection } from '../../../lib/period'
 
 beforeAll(() => {
   global.ResizeObserver = class ResizeObserver {

@@ -1,6 +1,6 @@
 import { Pencil } from 'lucide-react'
 import type { SplitShareStatus } from '../../../../api/splits'
-import ConfirmDialog from '../../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../../ui/components/overlays/ConfirmDialog'
 import { EditShareForm } from '../../../../features/splits/EditShareForm'
 import { SettlementItem } from '../../../../features/splits/SettlementItem'
 import { formatSplitAmount as fmt } from '../../../../features/splits/splitDisplay'

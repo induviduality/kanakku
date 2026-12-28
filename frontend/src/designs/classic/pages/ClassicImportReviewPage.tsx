@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import ConfirmDialog from '../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
 import { DuplicateResolveModal } from '../../../features/imports/DuplicateResolveModal'
 import { ImportReviewActions } from '../../../features/imports/ImportReviewActions'
 import { RecordRow } from '../../../features/imports/RecordRow'

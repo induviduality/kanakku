@@ -1,4 +1,4 @@
-import ConfirmDialog from '../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
 import { TagFields } from '../../../features/tags/TagFields'
 import type { TagsPageModel } from '../../../features/tags/useTagsPageController'
 import { Button } from '../../../ui/atoms/Button'

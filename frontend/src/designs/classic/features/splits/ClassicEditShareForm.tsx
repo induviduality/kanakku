@@ -1,4 +1,4 @@
-import Autocomplete from '../../../../components/Autocomplete'
+import Autocomplete from '../../../../ui/components/selection/Autocomplete'
 import type { EditShareFormModel } from '../../../../features/splits/useEditShareFormController'
 import { Button } from '../../../../ui/atoms/Button'
 import { Input } from '../../../../ui/atoms/Input'

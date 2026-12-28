@@ -829,3 +829,7 @@ Extend the renderer map across nested forms, drawer features, charts and generic
 ## Classic PR review — CSS-first reusable composition
 
 The owner requested reusable atoms, molecules and generic components that compose domain components and screens. Ordinary components now expose stable semantic classes and state/variant attributes, with all theme-specific declarations in the Classic stylesheet. The document root selects CSS; it does not select per-button, input, dialog, table or transaction renderer implementations. Radix behavior and state stay in the shared shell. TransactionRow accepts one transaction plus display values and callbacks; ResponsiveTable owns table structure, while responsive CSS arranges the same row as a mobile card. The feature controller remains responsible for query state, URL filters, financial formatting and mutations. Use separate renderers only where distinct layout composition is genuinely necessary. Existing renderer slots for unmigrated features are transitional. The migration tree and sequence are in [component-architecture.md](../plans/component-architecture.md).
+
+## CSS-first shared widgets and transaction forms
+
+Move ordinary generic and transaction renderers into canonical modules and retire forwarding files. Shared selection controls expose selected-state attributes; calendar classNames and progress-ring tones are semantic theme contracts. DataTable emits each row and action once, with responsive CSS providing mobile field labels. Preserve the current period picker behaviors and Classic visual styles.

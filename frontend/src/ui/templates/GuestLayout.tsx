@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
-import { ClassicGuestLayout } from '../../designs/classic/components/ClassicGuestLayout';
-import { useDesign } from '../../designs/context';
+import type { ReactNode } from 'react'
 
 export type GuestLayoutProps = { children: ReactNode; card?: boolean }
 
-export function GuestLayout(props: GuestLayoutProps) {
-  const { renderers } = useDesign()
-  const View = renderers?.GuestLayout ?? ClassicGuestLayout
-  return <View {...props} />
+export function GuestLayout({ children, card = true }: GuestLayoutProps) {
+  return (
+    <main className="guest-layout">
+      {card ? <div className="guest-card">{children}</div> : children}
+    </main>
+  )
 }

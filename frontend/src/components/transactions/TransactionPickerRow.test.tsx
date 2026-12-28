@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
-import { TransactionRow } from './TransactionRow'
-import type { Transaction } from '../api/transactions'
+import { TransactionPickerRow } from './TransactionPickerRow'
+import type { Transaction } from '../../api/transactions'
 
 const BASE_TXN: Transaction = {
   id: 'txn-1',
@@ -33,10 +33,10 @@ const BASE_TXN: Transaction = {
   updated_at: '2026-05-01T10:00:00Z',
 }
 
-describe('TransactionRow', () => {
+describe('TransactionPickerRow', () => {
   it('renders description and amount', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         isSelected={false}
@@ -50,7 +50,7 @@ describe('TransactionRow', () => {
 
   it('renders date as "01 May"', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         isSelected={false}
@@ -63,7 +63,7 @@ describe('TransactionRow', () => {
 
   it('shows payee → account for income', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         payeeName="Employer Corp"
@@ -77,7 +77,7 @@ describe('TransactionRow', () => {
 
   it('shows account → payee for expense', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={{ ...BASE_TXN, type: 'expense' }}
         accountName="HDFC Credit"
         payeeName="Swiggy"
@@ -91,7 +91,7 @@ describe('TransactionRow', () => {
 
   it('shows account → toAccount for transfer', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={{ ...BASE_TXN, type: 'transfer', to_account_id: 'acc-2' }}
         accountName="HDFC Savings"
         toAccountName="ICICI Current"
@@ -105,7 +105,7 @@ describe('TransactionRow', () => {
 
   it('shows only account name when no payee', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={{ ...BASE_TXN, payee_id: null }}
         accountName="HDFC Savings"
         isSelected={false}
@@ -119,7 +119,7 @@ describe('TransactionRow', () => {
 
   it('renders checkbox when showCheckbox is true', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         isSelected={false}
@@ -132,7 +132,7 @@ describe('TransactionRow', () => {
 
   it('does not render checkbox when showCheckbox is false', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         isSelected={false}
@@ -145,7 +145,7 @@ describe('TransactionRow', () => {
 
   it('applies selection highlight when isSelected is true', () => {
     const { container } = render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         isSelected={true}
@@ -153,13 +153,14 @@ describe('TransactionRow', () => {
         showCheckbox={false}
       />,
     )
-    expect(container.firstChild).toHaveClass('bg-accent/10')
+    expect(container.firstChild).toHaveClass('transaction-picker-row')
+    expect(container.firstChild).toHaveAttribute('aria-selected', 'true')
   })
 
   it('calls onClick when the row is clicked', async () => {
     const onClick = vi.fn()
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={BASE_TXN}
         accountName="HDFC Savings"
         isSelected={false}
@@ -173,7 +174,7 @@ describe('TransactionRow', () => {
 
   it('shows dash when description is null', () => {
     render(
-      <TransactionRow
+      <TransactionPickerRow
         transaction={{ ...BASE_TXN, description: null }}
         accountName="HDFC Savings"
         isSelected={false}

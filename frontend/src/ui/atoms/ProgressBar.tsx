@@ -1,6 +1,4 @@
 
-import { ClassicProgressBar } from '../../designs/classic/components/ClassicProgressBar'
-import { useDesign } from '../../designs/context'
 
 export interface ProgressBarProps {
   percent: number
@@ -9,8 +7,10 @@ export interface ProgressBarProps {
   fillClassName: string
 }
 
-export function ProgressBar(props: ProgressBarProps) {
-  const { renderers } = useDesign()
-  const View = renderers?.ProgressBar ?? ClassicProgressBar
-  return <View {...props} />
+export function ProgressBar({ percent, label, trackClassName, fillClassName }: ProgressBarProps) {
+  return (
+    <div className={trackClassName} aria-label={label}>
+      <div className={fillClassName} style={{ width: `${percent}%` }} />
+    </div>
+  )
 }

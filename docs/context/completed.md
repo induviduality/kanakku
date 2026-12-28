@@ -1,3 +1,8 @@
+## UI overhaul — CSS-first shared widgets and transaction form/picker
+
+- Finished the transaction form, transaction picker and selection row; moved generic dialogs, password, autocomplete, multi-select, period picker, progress ring, segmented controls, guest layout and review dialog into canonical UI modules with semantic CSS. DataTable uses one set of rows for desktop and mobile. Removed 19 renderer slots and eight forwarding modules.
+- Production build passed. Mock financial and populated transaction smoke workflows passed. Of 16 desktop/mobile route screenshots, 15 were identical above intensity threshold 8 and the dashboard differed by 0.003%. The suite exposed one assertion tied to the old picker highlight class; the assertion now checks the semantic selected-row state, consistent with the new CSS contract.
+
 ## UI overhaul — CSS-first component composition, initial slice
 
 - Replaced the JavaScript style map with theme-scoped semantic CSS for native controls, form labels, Radix dialogs/drawers, shell and toast. The generic drawer lives in the overlay library. Shared cards, badges, action groups, detail rows, empty/loading states, pagination and responsive table compose independent of theme registration.

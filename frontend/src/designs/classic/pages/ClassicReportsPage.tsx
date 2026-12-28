@@ -1,4 +1,4 @@
-import ConfirmDialog from '../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
 import { DashboardCard } from '../../../features/reports/DashboardCard'
 import type { ReportsPageModel } from '../../../features/reports/useReportsPageController'
 import { Button } from '../../../ui/atoms/Button'

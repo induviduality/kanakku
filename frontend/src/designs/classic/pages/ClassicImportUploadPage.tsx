@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { PasswordInput } from '../../../components/PasswordInput'
+import { PasswordInput } from '../../../ui/atoms/PasswordInput'
 import type { ImportUploadPageModel } from '../../../features/imports/useImportUploadPageController'
 import { Button } from '../../../ui/atoms/Button'
 import { Input } from '../../../ui/atoms/Input'

@@ -1,4 +1,4 @@
-import ConfirmDialog from '../../../components/ConfirmDialog'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
 import { CategoryFields } from '../../../features/categories/CategoryFields'
 import type { CategoriesPageModel } from '../../../features/categories/useCategoriesPageController'
 import { Button } from '../../../ui/atoms/Button'

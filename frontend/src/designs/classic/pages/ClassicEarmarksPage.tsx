@@ -1,6 +1,6 @@
 import { AlertTriangle,Plus } from 'lucide-react'
-import ConfirmDialog from '../../../components/ConfirmDialog'
-import { EmptyState } from '../../../components/EmptyState'
+import ConfirmDialog from '../../../ui/components/overlays/ConfirmDialog'
+import { EmptyState } from '../../../ui/molecules/EmptyState'
 import { EarmarkCard } from '../../../features/earmarks/EarmarkCard'
 import type { EarmarksPageModel } from '../../../features/earmarks/useEarmarksPageController'
 import { Button } from '../../../ui/atoms/Button'
