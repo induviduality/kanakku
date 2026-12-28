@@ -6,6 +6,7 @@ import { useCreatePayee,usePayees } from '../../api/payees'
 import { useGetPiggyBanks } from '../../api/piggy_banks'
 import { useCreateTag,useTags } from '../../api/tags'
 import type { SpendingClassification,Transaction,TransactionCreate,TransactionPatch,TransactionType } from '../../api/transactions'
+import { SPENDING_CLASSIFICATION_LABELS } from '../../api/transactions'
 
 interface TransactionFormProps {
   initial?: Partial<Transaction>
@@ -228,6 +229,7 @@ export function useTransactionFormController({
     selectedPiggyBankId,
     setSelectedPiggyBankId,
     spendingClassification,
+    classificationOptions: Object.entries(SPENDING_CLASSIFICATION_LABELS) as [SpendingClassification, string][],
     setSpendingClassification,
     error,
     isSubmitting,

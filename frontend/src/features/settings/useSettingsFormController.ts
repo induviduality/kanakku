@@ -17,19 +17,20 @@ const DATE_FORMATS = ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD']
 const NUMBER_FORMATS = ['en-IN', 'en-US', 'en-GB', 'de-DE']
 
 interface Props {
-  settings: UserSettings
+  settings?: UserSettings
   onSave: (patch: SettingsPatch) => Promise<void>
   isSaving: boolean
 }
 
 export function useSettingsFormController({ settings, onSave, isSaving }: Props) {
-  const [currency, setCurrency] = useState(settings.primary_currency)
-  const [timezone, setTimezone] = useState(settings.timezone)
-  const [dateFormat, setDateFormat] = useState(settings.date_format)
-  const [numberFormat, setNumberFormat] = useState(settings.number_format)
+  const [currency, setCurrency] = useState(settings?.primary_currency ?? '')
+  const [timezone, setTimezone] = useState(settings?.timezone ?? '')
+  const [dateFormat, setDateFormat] = useState(settings?.date_format ?? '')
+  const [numberFormat, setNumberFormat] = useState(settings?.number_format ?? '')
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
+    if (!settings) return
     setCurrency(settings.primary_currency)
     setTimezone(settings.timezone)
     setDateFormat(settings.date_format)

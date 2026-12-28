@@ -9,10 +9,11 @@ interface Props {
   onSubmit: (data: SubscriptionCreate) => void
   cancel: ReactNode
   submitLabel: string
+  active?: boolean
 }
 
-export function useSubscriptionFormController({ initial: existing, variant, isLoading, onSubmit, cancel, submitLabel }: Props) {
-  const { data: accounts = [] } = useAccounts()
+export function useSubscriptionFormController({ initial: existing, variant, isLoading, onSubmit, cancel, submitLabel, active = true }: Props) {
+  const { data: accounts = [] } = useAccounts(active)
   const fieldIds = variant === 'inline' ? {
     name: 'sub-name',
     amount: 'sub-amount',
@@ -50,6 +51,17 @@ export function useSubscriptionFormController({ initial: existing, variant, isLo
     }
   }, [existing])
 
+  function resetDraft() {
+    setName('')
+    setAmount('')
+    setCurrency('INR')
+    setBillingCycle('monthly')
+    setBillingDay('1')
+    setAccountId('')
+    setUrl('')
+    setNotes('')
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (variant === 'inline' && !accountId) return
@@ -66,6 +78,7 @@ export function useSubscriptionFormController({ initial: existing, variant, isLo
   }
 
   return {
+    resetDraft,
     handleSubmit,
     fieldIds,
     name,

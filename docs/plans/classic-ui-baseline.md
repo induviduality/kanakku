@@ -71,3 +71,22 @@ Fixture-only desktop/mobile browser flows passed tag creation and delete confirm
 Local artifacts: classic-a6 contains 60 comparable screenshots, four additional interaction/detail screenshots and the mobile Playwright failure evidence. The session's classic-a1/gate-results.json contains the full final unit test results.
 
 **Gate status:** local validation is complete; Classic approval remains pending. Docker is unavailable on this host, so real-API end-to-end tests, authenticated idle timeout, actual financial persistence and boundary cases, and export/import roundtrip remain to be checked on an isolated seeded preview. User validation is required before starting Whimsy.
+
+
+## A7 — Classic design-separation validation
+
+| Check | A6 Classic gate | A7 separation |
+| --- | --- | --- |
+| Production build | Pass | Pass |
+| Frontend tests | 470 passed / 60 failed | 476 passed / 60 failed |
+| Full lint | 70 errors / 16 warnings | 62 errors / 11 warnings |
+| Mobile Playwright | 4 passed / 1 failed | 4 passed / 1 failed |
+| Design-switch regression tests | Not present | 6 passed / 0 failed |
+
+The final 60 failing test identities exactly match A6. No architectural boundary lint violations remain. The existing 36px mobile login tap target versus the 44px assertion persists.
+
+Compared the 60 baseline screenshot states directly with A6, which uses the same corrected split and earmark fixtures. Fifty-nine match exactly above intensity 8. The desktop dashboard differs by 0.005% of pixels. Additional import and report interaction screenshots were captured. An asynchronous mobile import comparison was reviewed before/after confirmation and recaptured in the selected state; the remaining difference is localized to the controls/table capture state. Desktop/mobile mock review and financial smoke checks passed for confirmations, toast, import selection/confirmation, the report editor, goal/subscription/recurring budget creation, transaction filtering, quarter selection, splits and earmarks.
+
+The six design-switch tests cover shell and open portal identity, a replacement financial form renderer, a replacement route renderer with a cached query and fixture mutation, an entire goal form page with an unsaved draft, a replacement page and split form behind a persistent open drawer, and active toast styling. No real alternative design is included. The actual Whimsy implementation must exercise its structural overrides against these same contracts and keep nested controller owners stable when changing presentation.
+
+Artifacts are stored in the session's classic-separation-final screenshot directory and classic-separation-foundation/verified-results.json. Real-API validation is still pending because Docker is unavailable on this host. No backend code, dependency lockfile or Whimsy file changes were made.

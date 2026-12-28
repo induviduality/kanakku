@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
+import { ClassicKeyValueRow } from '../../designs/classic/components/ClassicKeyValueRow';
+import { useDesign } from '../../designs/context';
 
-export function KeyValueRow({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div className="flex items-start justify-between gap-4 py-2.5 border-b border-border last:border-0">
-      <span className="text-xs text-fg-muted shrink-0">{label}</span>
-      <span className="text-xs text-fg text-right">{value}</span>
-    </div>
-  )
+export type KeyValueRowProps = { label: string; value: ReactNode }
+
+export function KeyValueRow(props: KeyValueRowProps) {
+  const { renderers } = useDesign()
+  const View = renderers?.KeyValueRow ?? ClassicKeyValueRow
+  return <View {...props} />
 }

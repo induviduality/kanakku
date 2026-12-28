@@ -1,10 +1,7 @@
-import {
-type TransactionType
-} from '../../../api/transactions'
+import type { TransactionType } from '../../../api/transactions'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
 import InfoDialog from '../../../components/InfoDialog'
-import { TransactionDrawer } from '../../../components/drawers/TransactionDrawer'
 import { TransactionActions } from '../../../features/transactions/TransactionActions'
 import { TransactionDescription } from '../../../features/transactions/TransactionDescription'
 import { TransactionFilters as TransactionFilterPanel } from '../../../features/transactions/TransactionFilters'
@@ -73,12 +70,6 @@ export function ClassicTransactionsPage({
   deleteTarget,
   setDeleteBlockedMessage,
   deleteBlockedMessage,
-  drawerTransaction,
-  drawerSplitId,
-  drawerSplitTitle,
-  setDrawerTransaction,
-  setDrawerSplitId,
-  setDrawerSplitTitle,
 }: TransactionsPageModel) {
 
   return (
@@ -299,12 +290,6 @@ export function ClassicTransactionsPage({
         onClose={() => setDeleteBlockedMessage(null)}
       />
 
-      <TransactionDrawer
-        transaction={drawerTransaction}
-        splitId={drawerSplitId}
-        splitTitle={drawerSplitTitle}
-        onClose={() => { setDrawerTransaction(null); setDrawerSplitId(null); setDrawerSplitTitle(null) }}
-      />
     </CollectionPage>
   )
 }

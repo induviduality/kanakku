@@ -25,6 +25,10 @@ export function DashboardSkeleton() {
   )
 }
 
+export function DashboardError() {
+  return <div className="p-6 text-center text-negative-dim">Failed to load dashboard. Please refresh.</div>
+}
+
 function Section({ title, linkTo, linkLabel, children }: { title: string; linkTo?: string; linkLabel?: string; children: React.ReactNode }) {
   return (
     <WidgetPanel title={title} action={linkTo && <Link to={linkTo} className="text-xs text-accent hover:text-accent-dim transition-colors">{linkLabel ?? 'View all →'}</Link>}>
@@ -41,7 +45,7 @@ function asOfLabel(periodEndDateStr: string): string {
   return end.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
 }
 
-export function ClassicDashboard({ data, summary, label, dashboardParams, isFetching }: DashboardViewProps) {
+export function ClassicDashboard({ data, summary, label, dashboardParams, isFetching, balanceHidden, onToggleBalance }: DashboardViewProps) {
   const { inflow, outflow, netWorth, cash, owed, savingsRateDelta, totalEarmarked, availableCash, isOvercommitted } = summary
 
   return (
@@ -50,6 +54,8 @@ export function ClassicDashboard({ data, summary, label, dashboardParams, isFetc
       {/* Row 1 — summary stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <BalanceCard
+          hidden={balanceHidden}
+          onToggleHidden={onToggleBalance}
           netWorth={netWorth}
           cash={cash}
           owed={owed}

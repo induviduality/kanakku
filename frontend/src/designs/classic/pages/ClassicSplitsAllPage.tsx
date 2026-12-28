@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
-import { SplitDrawer } from '../../../components/drawers/SplitDrawer'
 import { SplitCard } from '../../../features/splits/SplitCard'
 import type { SplitsAllPageModel } from '../../../features/splits/useSplitsAllPageController'
 import { CollectionPage } from '../../../ui/templates/CollectionPage'
@@ -18,7 +17,6 @@ export function ClassicSplitsAllPage({
   emptyDesc,
   setSelectedSplitId,
   setDeleteTarget,
-  selectedSplitId,
   deleteTarget,
 }: SplitsAllPageModel) {
 
@@ -63,7 +61,6 @@ export function ClassicSplitsAllPage({
         </p>
       )}
 
-      <SplitDrawer splitId={selectedSplitId} onClose={() => setSelectedSplitId(null)} />
 
       <ConfirmDialog
         open={!!deleteTarget}

@@ -1,6 +1,5 @@
 import { AlertTriangle,Plus } from 'lucide-react'
 import ConfirmDialog from '../../../components/ConfirmDialog'
-import { EarmarkDrawer } from '../../../components/earmarks/EarmarkDrawer'
 import { EmptyState } from '../../../components/EmptyState'
 import { EarmarkCard } from '../../../features/earmarks/EarmarkCard'
 import type { EarmarksPageModel } from '../../../features/earmarks/useEarmarksPageController'
@@ -21,9 +20,6 @@ export function ClassicEarmarksPage({
   handleEdit,
   setDeleteTarget,
   inactiveEarmarks,
-  drawerOpen,
-  selectedEarmarkId,
-  setDrawerOpen,
   deleteTarget,
 }: EarmarksPageModel) {
 
@@ -163,13 +159,6 @@ export function ClassicEarmarksPage({
           )}
         </div>
       )}
-
-      {/* Drawer */}
-      <EarmarkDrawer
-        open={drawerOpen}
-        earmarkId={selectedEarmarkId}
-        onClose={() => setDrawerOpen(false)}
-      />
 
       {/* Delete Confirmation */}
       {deleteTarget && (

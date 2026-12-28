@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { Widget } from '../../api/reports'
 import { useRunQuery } from '../../api/reports'
 
@@ -30,16 +30,30 @@ export function useWidgetEditorController({ initial, onSave, onCancel }: WidgetE
   const [previewError, setPreviewError] = useState<string | null>(null)
 
   const runQuery = useRunQuery()
+  const previewSession = useRef(0)
+
+  function resetDraft(widget?: Partial<Widget>) {
+    previewSession.current += 1
+    runQuery.reset()
+    setTitle(widget?.title ?? '')
+    setQuery(widget?.query ?? '')
+    setVizType((widget?.viz_type as VizType) ?? 'table')
+    setVizConfig(widget?.viz_config ? JSON.stringify(widget.viz_config, null, 2) : '{}')
+    setShowSchema(false)
+    setPreviewData(null)
+    setPreviewError(null)
+  }
 
   function handleColumnClick(col: string, table: string) {
     setQuery((prev) => prev + (prev ? '\n' : '') + `${table}.${col}`)
   }
 
   async function handlePreview() {
+    const session = previewSession.current
     setPreviewError(null)
     try {
       const result = await runQuery.mutateAsync({ sql: query })
-      setPreviewData({ columns: result.columns, rows: result.rows })
+      if (session === previewSession.current) setPreviewData({ columns: result.columns, rows: result.rows })
     } catch (err) {
       let msg = 'Query failed'
       if (err instanceof Response) {
@@ -48,7 +62,7 @@ export function useWidgetEditorController({ initial, onSave, onCancel }: WidgetE
           msg = body.detail ?? msg
         } catch { /* empty */ }
       }
-      setPreviewError(msg)
+      if (session === previewSession.current) setPreviewError(msg)
     }
   }
 
@@ -67,6 +81,7 @@ export function useWidgetEditorController({ initial, onSave, onCancel }: WidgetE
   }
 
   return {
+    resetDraft,
     initial,
     onCancel,
     showSchema,

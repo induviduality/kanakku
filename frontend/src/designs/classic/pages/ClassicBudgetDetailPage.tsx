@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import { TransactionDrawer } from '../../../components/drawers/TransactionDrawer'
 import { BudgetTransactionList } from '../../../features/budgets/BudgetTransactionList'
 import type { BudgetDetailPageModel } from '../../../features/budgets/useBudgetDetailPageController'
 import { DetailPage } from '../../../ui/templates/DetailPage'
@@ -13,7 +12,6 @@ export function ClassicBudgetDetailPage({
   txnsData,
   txnsLoading,
   setSelectedTxn,
-  selectedTxn,
 }: BudgetDetailPageModel) {
 
   if (budgetLoading) {
@@ -71,7 +69,6 @@ export function ClassicBudgetDetailPage({
         <BudgetTransactionList items={txnsData.items} onSelect={setSelectedTxn} />
       )}
 
-      <TransactionDrawer transaction={selectedTxn} onClose={() => setSelectedTxn(null)} />
     </DetailPage>
   )
 }

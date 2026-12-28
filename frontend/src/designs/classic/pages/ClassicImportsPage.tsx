@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { type ImportBatch,type ImportBatchStatus } from '../../../api/imports'
+import type { ImportBatch,ImportBatchStatus } from '../../../api/imports'
 import { EmptyState } from '../../../components/EmptyState'
 import type { ImportsPageModel } from '../../../features/imports/useImportsPageController'
 import { CollectionPage } from '../../../ui/templates/CollectionPage'
@@ -43,9 +43,8 @@ function BatchCard({ batch }: { batch: ImportBatch }) {
           </div>
           <p className="text-xs text-fg-faint">{imported}</p>
         </div>
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         <Link
-          to={`/imports/${batch.id}` as any}
+          to="/imports/$batchId" params={{ batchId: batch.id }}
           className="kk-btn-ghost shrink-0"
           onClick={e => e.stopPropagation()}
         >

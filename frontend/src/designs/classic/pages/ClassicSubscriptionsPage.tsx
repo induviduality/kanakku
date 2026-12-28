@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Pencil,Trash2 } from 'lucide-react'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
-import { SubscriptionForm } from '../../../features/subscriptions/SubscriptionForm'
+import { SubscriptionFormView } from '../../../features/subscriptions/SubscriptionForm'
 import { SubscriptionStatusBadge } from '../../../features/subscriptions/SubscriptionStatusBadge'
 import type { SubscriptionsPageModel } from '../../../features/subscriptions/useSubscriptionsPageController'
 import { Button } from '../../../ui/atoms/Button'
@@ -11,11 +11,11 @@ import { CollectionPage } from '../../../ui/templates/CollectionPage'
 
 export function ClassicSubscriptionsPage({
   confirmDelete,
-  createSubscription,
+  form,
+  openForm,
   isLoading,
   setShowForm,
   showForm,
-  createMutationPending,
   subscriptions,
   setDeleteTarget,
   deleteTarget,
@@ -32,7 +32,7 @@ export function ClassicSubscriptionsPage({
           title="Subscriptions"
           actions={
             <Button variant="unstyled"
-              onClick={() => setShowForm(true)}
+              onClick={openForm}
               className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
             >
               Add subscription
@@ -46,12 +46,9 @@ export function ClassicSubscriptionsPage({
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
             <h2 className="text-lg font-semibold mb-4">New subscription</h2>
-            <SubscriptionForm
-              variant="inline"
-              submitLabel="Add"
-              onSubmit={createSubscription}
+            <SubscriptionFormView
+              model={form}
               cancel={<Button variant="unstyled" type="button" onClick={() => setShowForm(false)} className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100">Cancel</Button>}
-              isLoading={createMutationPending}
             />
           </div>
         </div>
@@ -66,8 +63,7 @@ export function ClassicSubscriptionsPage({
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                    <Link to={`/subscriptions/${sub.id}` as any} className="font-medium text-indigo-700 hover:underline">
+                    <Link to="/subscriptions/$subId" params={{ subId: sub.id }} className="font-medium text-indigo-700 hover:underline">
                       {sub.name}
                     </Link>
                     <SubscriptionStatusBadge status={sub.status} />
@@ -78,9 +74,8 @@ export function ClassicSubscriptionsPage({
                   </p>
                 </div>
                 <div className="flex gap-1 shrink-0">
-                  {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                   <Link
-                    to={`/subscriptions/${sub.id}/edit` as any}
+                    to="/subscriptions/$subId/edit" params={{ subId: sub.id }}
                     className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                     title="Edit"
                   >

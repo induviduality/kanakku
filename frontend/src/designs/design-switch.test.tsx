@@ -1,5 +1,17 @@
 import { useState } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { createMemoryHistory, createRootRoute, createRoute, createRouter, RouterProvider } from '@tanstack/react-router'
+import PiggyBankFormPage from '../pages/PiggyBankForm'
+import Splits from '../pages/Splits'
+import type { SplitFormModel } from '../features/splits/useSplitFormController'
+import type { PiggyBankFormPageModel } from '../features/piggy-banks/usePiggyBankFormPageController'
+import { http, HttpResponse } from 'msw'
+import { server } from '../test/server'
+import { ToastProvider, useToast } from '../lib/toast'
+import { PeriodProvider } from '../lib/period-context'
+import Payees from '../pages/Payees'
+import type { PayeesPageModel } from '../features/payees/usePayeesPageController'
 import { describe, expect, it, vi } from 'vitest'
 import { PiggyBankForm } from '../features/piggy-banks/PiggyBankForm'
 import type { PiggyBankFormModel } from '../features/piggy-banks/usePiggyBankFormController'
@@ -49,6 +61,20 @@ function AlternativeGoalForm({ name, setName, targetAmount, setTargetAmount, han
       <input aria-label="Goal amount" value={targetAmount} onChange={e => setTargetAmount(e.target.value)} />
       <button type="submit">Save alternative goal</button>
     </form>
+  )
+}
+
+function AlternativePayees({ payees, createOpen, name, setName, handleCreate }: PayeesPageModel) {
+  return (
+    <>
+      <div>{payees.map(payee => <span key={payee.id}>{payee.name}</span>)}</div>
+      {createOpen && (
+        <form onSubmit={handleCreate}>
+          <input aria-label="Alternate payee name" value={name} onChange={e => setName(e.target.value)} required />
+          <button type="submit">Save alternate payee</button>
+        </form>
+      )}
+    </>
   )
 }
 
@@ -104,6 +130,138 @@ describe('design switching', () => {
     rerender(tree(classicDesign))
     expect(screen.getByLabelText('Name', { exact: true })).toHaveValue('Holiday')
     expect(screen.getByLabelText('Target amount')).toHaveValue(1250)
+  })
+
+
+  it('preserves route query data and the pending create action across a page renderer replacement', async () => {
+    let created: unknown
+    server.use(http.post('/api/v1/payees', async ({ request }) => {
+      created = await request.json()
+      return HttpResponse.json({ id: 'test-payee', name: 'Draft merchant', type: 'merchant', is_active: true }, { status: 201 })
+    }))
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
+    const design: Design = { ...alternative, renderers: { PayeesPage: AlternativePayees } }
+    const tree = (selected: Design) => (
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <PeriodProvider>
+            <DesignProvider design={selected}><Payees /></DesignProvider>
+          </PeriodProvider>
+        </ToastProvider>
+      </QueryClientProvider>
+    )
+    const { rerender } = render(tree(classicDesign))
+    await screen.findAllByText('Swiggy')
+    fireEvent.click(screen.getByRole('button', { name: /add payee/i }))
+    fireEvent.change(await screen.findByLabelText(/^name$/i), { target: { value: 'Draft merchant' } })
+    rerender(tree(design))
+
+    expect(screen.getByText('Swiggy')).toBeInTheDocument()
+    expect(screen.getByLabelText('Alternate payee name')).toHaveValue('Draft merchant')
+    fireEvent.click(screen.getByRole('button', { name: 'Save alternate payee' }))
+    await waitFor(() => expect(created).toEqual(expect.objectContaining({ name: 'Draft merchant', type: 'merchant' })))
+    await waitFor(() => expect(screen.queryByLabelText('Alternate payee name')).not.toBeInTheDocument())
+  })
+
+
+  it('keeps a nested goal form draft when the entire form page renderer changes', async () => {
+    function AlternateGoalPage({ form }: PiggyBankFormPageModel) {
+      return <AlternativeGoalForm {...form} />
+    }
+    const root = createRootRoute()
+    const route = createRoute({
+      getParentRoute: () => root,
+      path: '/piggy-banks/new',
+      component: PiggyBankFormPage,
+    })
+    const router = createRouter({
+      routeTree: root.addChildren([route]),
+      history: createMemoryHistory({ initialEntries: ['/piggy-banks/new'] }),
+    })
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const design: Design = { ...alternative, renderers: { PiggyBankFormPage: AlternateGoalPage } }
+    const tree = (selected: Design) => (
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <PeriodProvider>
+            <DesignProvider design={selected}><RouterProvider router={router} /></DesignProvider>
+          </PeriodProvider>
+        </ToastProvider>
+      </QueryClientProvider>
+    )
+    const { rerender } = render(tree(classicDesign))
+    fireEvent.change(await screen.findByLabelText('Name', { exact: true }), { target: { value: 'New laptop' } })
+    fireEvent.change(screen.getByLabelText('Target amount'), { target: { value: '20000' } })
+    rerender(tree(design))
+    expect(screen.getByLabelText('Goal name')).toHaveValue('New laptop')
+    expect(screen.getByLabelText('Goal amount')).toHaveValue('20000')
+    rerender(tree(classicDesign))
+    expect(screen.getByLabelText('Name', { exact: true })).toHaveValue('New laptop')
+    expect(screen.getByLabelText('Target amount')).toHaveValue(20000)
+  })
+
+
+  it('keeps the create-split drawer and its unsubmitted draft mounted across replacement of the page and form renderers', async () => {
+    function AlternateSplits() {
+      return <p>Alternative split collection</p>
+    }
+    function AlternateSplitForm({ notes, setNotes }: SplitFormModel) {
+      return <input aria-label="Alternate split notes" value={notes} onChange={e => setNotes(e.target.value)} />
+    }
+    const root = createRootRoute()
+    const route = createRoute({ getParentRoute: () => root, path: '/splits', component: Splits })
+    const router = createRouter({
+      routeTree: root.addChildren([route]),
+      history: createMemoryHistory({ initialEntries: ['/splits'] }),
+    })
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const design: Design = {
+      ...alternative,
+      styles: { ...alternative.styles, drawer: { ...alternative.styles.drawer, body: 'test-drawer-body' } },
+      renderers: { SplitsPage: AlternateSplits, SplitForm: AlternateSplitForm },
+    }
+    const tree = (selected: Design) => (
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <PeriodProvider>
+            <DesignProvider design={selected}><RouterProvider router={router} /></DesignProvider>
+          </PeriodProvider>
+        </ToastProvider>
+      </QueryClientProvider>
+    )
+    const { rerender } = render(tree(classicDesign))
+    fireEvent.click(await screen.findByRole('button', { name: /create split/i }))
+    fireEvent.change(await screen.findByLabelText('Notes'), { target: { value: 'Unsubmitted dinner split' } })
+    const dialog = screen.getByRole('dialog', { name: 'Create Split' })
+    rerender(tree(design))
+    expect(screen.getByText('Alternative split collection')).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Create Split' })).toBe(dialog)
+    expect(screen.getByLabelText('Alternate split notes')).toHaveValue('Unsubmitted dinner split')
+    expect(dialog.querySelector('.test-drawer-body')).toBeTruthy()
+    rerender(tree(classicDesign))
+    expect(screen.getByLabelText('Notes')).toHaveValue('Unsubmitted dinner split')
+  })
+
+
+  it('updates active toast styling without restarting or losing the notification', () => {
+    function Notify() {
+      const { toast } = useToast()
+      return <button onClick={() => toast('Saved draft')}>Notify</button>
+    }
+    const design: Design = {
+      ...alternative,
+      styles: { ...alternative.styles, toast: { ...alternative.styles.toast, root: 'test-toast' } },
+    }
+    const tree = (selected: Design) => (
+      <DesignProvider design={selected}><ToastProvider><Notify /></ToastProvider></DesignProvider>
+    )
+    const { rerender } = render(tree(classicDesign))
+    fireEvent.click(screen.getByRole('button', { name: 'Notify' }))
+    const toast = screen.getByText('Saved draft').closest('li')
+    expect(toast).toBeInTheDocument()
+    rerender(tree(design))
+    expect(screen.getByText('Saved draft').closest('li')).toBe(toast)
+    expect(toast).toHaveClass('test-toast')
   })
 
 })

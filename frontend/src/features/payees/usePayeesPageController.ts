@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useCreatePayee,useDeletePayee,usePatchPayee,usePayees,type Payee } from '../../api/payees'
-import { type Column } from '../../components/DataTable'
 import { useToast } from '../../lib/toast'
 
 export function usePayeesPageController() {
@@ -57,12 +56,6 @@ export function usePayeesPageController() {
     }
   }
 
-  const columns: Column<Payee>[] = [
-    { key: 'name', header: 'Name', render: (p) => p.name },
-    { key: 'type', header: 'Type', render: (p) => p.type },
-    { key: 'notes', header: 'Notes', render: (p) => p.notes ?? '—' },
-    { key: 'status', header: 'Status', render: (p) => (p.is_active ? 'Active' : 'Inactive') },
-  ]
   async function confirmDelete() {
     if (deleteTarget) {
       try {
@@ -81,7 +74,6 @@ export function usePayeesPageController() {
     search,
     setSearch,
     isLoading,
-    columns,
     payees,
     setDrawerPayee,
     openEdit,

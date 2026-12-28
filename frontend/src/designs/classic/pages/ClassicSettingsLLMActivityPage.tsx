@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type LLMActivityLog } from '../../../api/settings'
+import type { LLMActivityLog } from '../../../api/settings'
 import type { SettingsLLMActivityPageModel } from '../../../features/settings/useSettingsLLMActivityPageController'
 import { Button } from '../../../ui/atoms/Button'
 import { Select } from '../../../ui/atoms/Select'

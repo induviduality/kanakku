@@ -1,3 +1,4 @@
+import { useSettingsFormController } from './useSettingsFormController'
 import { usePatchSettings,useSettings } from '../../api/settings'
 
 export function useSettingsPageController() {
@@ -7,12 +8,13 @@ export function useSettingsPageController() {
     await patch.mutateAsync(settings)
   }
 
+  const form = useSettingsFormController({ settings: data, onSave: saveSettings, isSaving: patch.isPending })
+
   return {
-    saveSettings,
+    form,
     isLoading,
     isError,
     data,
-    patchPending: patch.isPending,
   }
 }
 

@@ -1,21 +1,11 @@
-import { useGetDashboard } from '../api/dashboard'
-import { usePeriod } from '../lib/period-context'
 import { useDesign } from '../designs/context'
-import { getDashboardSummary } from '../features/dashboard/dashboardModel'
+import { useDashboardPageController } from '../features/dashboard/useDashboardPageController'
 
 export default function Dashboard() {
-  const { Dashboard: DashboardView, DashboardSkeleton } = useDesign()
-  const { dashboardParams, label, rangeStart, rangeEndExclusive } = usePeriod()
-  const { data, isLoading, isFetching, isError } = useGetDashboard({
-    ...dashboardParams,
-    start_date: rangeStart,
-    end_date: rangeEndExclusive,
-  })
+  const { Dashboard: DashboardView, DashboardSkeleton, DashboardError } = useDesign()
+  const state = useDashboardPageController()
 
-  if (isLoading) return <DashboardSkeleton />
-  if (isError || !data) {
-    return <div className="p-6 text-center text-negative-dim">Failed to load dashboard. Please refresh.</div>
-  }
-
-  return <DashboardView data={data} summary={getDashboardSummary(data)} label={label} dashboardParams={dashboardParams} isFetching={isFetching} />
+  if (state.status === 'loading') return <DashboardSkeleton />
+  if (state.status === 'error') return <DashboardError />
+  return <DashboardView {...state.model} />
 }

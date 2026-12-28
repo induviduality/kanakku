@@ -1,7 +1,7 @@
 import { Eye,Pencil,Trash2 } from 'lucide-react'
+import type { Payee } from '../../../api/payees'
 import ConfirmDialog from '../../../components/ConfirmDialog'
-import DataTable from '../../../components/DataTable'
-import { PayeeDrawer } from '../../../components/drawers/PayeeDrawer'
+import DataTable,{ type Column } from '../../../components/DataTable'
 import EntityModal from '../../../components/EntityModal'
 import { PayeeFields } from '../../../features/payees/PayeeFields'
 import type { PayeesPageModel } from '../../../features/payees/usePayeesPageController'
@@ -17,7 +17,6 @@ export function ClassicPayeesPage({
   search,
   setSearch,
   isLoading,
-  columns,
   payees,
   setDrawerPayee,
   openEdit,
@@ -42,9 +41,14 @@ export function ClassicPayeesPage({
   setEditNotes,
   patchPayeePending,
   deleteTarget,
-  drawerPayee,
 }: PayeesPageModel) {
 
+  const columns: Column<Payee>[] = [
+    { key: 'name', header: 'Name', render: (p) => p.name },
+    { key: 'type', header: 'Type', render: (p) => p.type },
+    { key: 'notes', header: 'Notes', render: (p) => p.notes ?? '—' },
+    { key: 'status', header: 'Status', render: (p) => (p.is_active ? 'Active' : 'Inactive') },
+  ]
   return (
     <CollectionPage
       className="p-6 max-w-4xl mx-auto"
@@ -141,7 +145,6 @@ export function ClassicPayeesPage({
         onCancel={() => setDeleteTarget(null)}
       />
 
-      <PayeeDrawer payee={drawerPayee} onClose={() => setDrawerPayee(null)} />
     </CollectionPage>
   )
 }

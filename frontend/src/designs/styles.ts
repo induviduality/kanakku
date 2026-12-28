@@ -13,6 +13,21 @@ export interface DesignStyles {
     motion: string
   }
   dialog: Record<DialogVariant, { overlay: string; content: string }>
+  toast: {
+    root: string
+    tone: Record<'default' | 'error', string>
+    description: string
+    close: string
+    viewport: string
+  }
+  drawer: {
+    header: string
+    title: string
+    actions: string
+    close: string
+    closeIcon: string
+    body: string
+  }
   shell: {
     root: string
     authenticated: string

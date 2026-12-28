@@ -1,7 +1,4 @@
 import * as Tabs from '@radix-ui/react-tabs'
-import {
-ENTITY_TYPE_LABELS
-} from '../../../api/recentlyDeleted'
 import { ItemRow } from '../../../features/recovery/DeletedItemRow'
 import type { RecentlyDeletedPageModel } from '../../../features/recovery/useRecentlyDeletedPageController'
 import { CollectionPage } from '../../../ui/templates/CollectionPage'
@@ -12,6 +9,7 @@ export function ClassicRecentlyDeletedPage({
   isLoading,
   error,
   TABS,
+  entityLabels,
   activeTab,
   setActiveTab,
 }: RecentlyDeletedPageModel) {
@@ -56,7 +54,7 @@ export function ClassicRecentlyDeletedPage({
                 value={tab}
                 className="shrink-0 px-3 py-1.5 text-xs font-medium rounded-full border transition-colors data-[state=active]:bg-violet-600 data-[state=active]:text-white data-[state=active]:border-violet-600 border-gray-300 text-gray-600 hover:border-violet-400"
               >
-                {ENTITY_TYPE_LABELS[tab]}
+                {entityLabels[tab]}
                 {count > 0 && (
                   <span className="ml-1.5 bg-red-100 text-red-700 data-[state=active]:bg-violet-400 data-[state=active]:text-white rounded-full px-1.5 py-0.5 text-[10px]">
                     {count}
@@ -71,7 +69,7 @@ export function ClassicRecentlyDeletedPage({
           <Tabs.Content key={tab} value={tab}>
             {byType[tab]?.length === 0 ? (
               <p className="text-sm text-gray-400 py-6 text-center">
-                No deleted {ENTITY_TYPE_LABELS[tab].toLowerCase()} in the last 30 days.
+                No deleted {entityLabels[tab].toLowerCase()} in the last 30 days.
               </p>
             ) : (
               <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100 overflow-hidden">

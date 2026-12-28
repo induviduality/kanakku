@@ -1,9 +1,10 @@
-import { useRenderer } from '../designs/useRenderer'
-import { useSettingsLLMActivityPageController } from '../features/settings/useSettingsLLMActivityPageController'
 import { ClassicSettingsLLMActivityPage } from '../designs/classic/pages/ClassicSettingsLLMActivityPage'
+import { useDesign } from '../designs/context'
+import { useSettingsLLMActivityPageController } from '../features/settings/useSettingsLLMActivityPageController'
 
 export default function SettingsLLMActivity() {
   const model = useSettingsLLMActivityPageController()
-  const View = useRenderer('SettingsLLMActivityPage', ClassicSettingsLLMActivityPage)
+  const { renderers } = useDesign()
+  const View = renderers?.SettingsLLMActivityPage ?? ClassicSettingsLLMActivityPage
   return <View {...model} />
 }

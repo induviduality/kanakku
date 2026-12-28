@@ -1,5 +1,4 @@
 import type { SpendingClassification } from '../../../../api/transactions'
-import { SPENDING_CLASSIFICATION_LABELS } from '../../../../api/transactions'
 import Autocomplete from '../../../../components/Autocomplete'
 import MultiAutocomplete from '../../../../components/MultiAutocomplete'
 import type { TransactionFormModel } from '../../../../features/transactions/useTransactionFormController'
@@ -54,6 +53,7 @@ export function ClassicTransactionForm({
   selectedPiggyBankId,
   setSelectedPiggyBankId,
   spendingClassification,
+  classificationOptions,
   setSpendingClassification,
   error,
   isSubmitting,
@@ -303,7 +303,7 @@ export function ClassicTransactionForm({
             className="mt-1"
           >
             <option value="">— unclassified —</option>
-            {(Object.entries(SPENDING_CLASSIFICATION_LABELS) as [SpendingClassification, string][]).map(
+            {classificationOptions.map(
               ([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               )

@@ -42,6 +42,15 @@ export function usePiggyBankFormController({ initial: existing, variant, isLoadi
     }
   }, [existing])
 
+  function resetDraft() {
+    setName('')
+    setTargetAmount('')
+    setCurrency('INR')
+    setDateStarted('')
+    setTargetDate('')
+    setNotes('')
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const data: PiggyBankCreate = {
@@ -56,6 +65,7 @@ export function usePiggyBankFormController({ initial: existing, variant, isLoadi
   }
 
   return {
+    resetDraft,
     handleSubmit,
     fieldIds,
     name,

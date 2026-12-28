@@ -1,0 +1,130 @@
+import { Trash2 } from 'lucide-react'
+import ConfirmDialog from '../../../../components/ConfirmDialog'
+import { Drawer,DrawerRow,DrawerSection } from '../../../../components/Drawer'
+import { ContributionList } from '../../../../features/piggy-banks/ContributionList'
+import type { PiggyBankDrawerModel } from '../../../../features/piggy-banks/usePiggyBankDrawerController'
+import { Button } from '../../../../ui/atoms/Button'
+import { ProgressRing } from '../../../../ui/atoms/ProgressRing'
+
+export function ClassicPiggyBankDrawer({
+  confirmDelete,
+  confirmRemoveContribution,
+  piggyId,
+  onClose,
+  pig,
+  isLoading,
+  contributions,
+  contribLoading,
+  setRemoveTarget,
+  setDeleteOpen,
+  removeTarget,
+  deleteOpen,
+}: PiggyBankDrawerModel) {
+
+  return (
+    <Drawer open={!!piggyId} onClose={onClose} title={pig?.name ?? 'Savings goal'}>
+      {isLoading ? (
+        <div className="space-y-3 p-5">
+          {[0, 1, 2].map(i => <div key={i} className="h-14 animate-pulse rounded-lg bg-surface-2" />)}
+        </div>
+      ) : pig ? (
+        <div className="space-y-6 p-5">
+          {/* Hero */}
+          <div className="kk-panel flex items-center gap-5">
+            <div className="relative shrink-0">
+              <ProgressRing pct={pig.progress_pct} variant="goal-drawer" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-xs font-bold text-fg kk-mono">{pig.progress_pct.toFixed(0)}%</span>
+              </div>
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-fg">{pig.name}</p>
+              {pig.is_completed && (
+                <span className="kk-chip kk-chip-positive mt-1">Completed</span>
+              )}
+              <p className="mt-2 text-xs text-fg-faint kk-mono">
+                {pig.currency} {parseFloat(pig.current_amount).toLocaleString('en-IN')}
+                {' '}<span className="text-fg-muted">/ {parseFloat(pig.target_amount).toLocaleString('en-IN')}</span>
+              </p>
+              {pig.target_date && (
+                <p className="mt-1 text-xs text-fg-faint">Target: {pig.target_date}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Details */}
+          <DrawerSection label="Details">
+            <div className="kk-panel">
+              <DrawerRow label="Currency" value={pig.currency} />
+              <DrawerRow
+                label="Progress"
+                value={<span className="kk-mono">{pig.progress_pct.toFixed(1)}%</span>}
+              />
+              {parseFloat(pig.amount_from_transactions || '0') > 0 && (
+                <DrawerRow
+                  label="From transactions"
+                  value={<span className="kk-mono">₹{parseFloat(pig.amount_from_transactions || '0').toLocaleString('en-IN')}</span>}
+                />
+              )}
+              {parseFloat(pig.amount_from_earmarks || '0') > 0 && (
+                <DrawerRow
+                  label="From earmarks"
+                  value={<span className="kk-mono text-accent">₹{parseFloat(pig.amount_from_earmarks || '0').toLocaleString('en-IN')} 🏷️</span>}
+                />
+              )}
+              {pig.target_date && <DrawerRow label="Target date" value={pig.target_date} />}
+              {pig.notes && <DrawerRow label="Notes" value={pig.notes} />}
+            </div>
+          </DrawerSection>
+
+          {/* Contributions */}
+          <DrawerSection label={`Contributions (${contributions.length})`}>
+            {contribLoading ? (
+              <div className="h-10 animate-pulse rounded-lg bg-surface-2" />
+            ) : contributions.length === 0 ? (
+              <p className="text-xs text-fg-faint">No contributions yet.</p>
+            ) : (
+              <ContributionList contributions={contributions} onRemove={setRemoveTarget} variant="drawer" />
+            )}
+          </DrawerSection>
+
+          {/* Danger zone */}
+          <div className="pt-2 border-t border-border">
+            <Button variant="unstyled"
+              onClick={() => setDeleteOpen(true)}
+              className="flex items-center gap-1.5 text-xs text-negative-dim hover:underline"
+            >
+              <Trash2 className="w-3.5 h-3.5" /> Delete piggy bank
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <p className="p-5 text-sm text-negative-dim">Savings goal not found.</p>
+      )}
+
+      {removeTarget && pig && (
+        <ConfirmDialog
+          open
+          title="Remove contribution"
+          description="Remove this contribution? The amount will be deducted from the total."
+          confirmLabel="Remove"
+          isDestructive
+          onConfirm={confirmRemoveContribution}
+          onCancel={() => setRemoveTarget(null)}
+        />
+      )}
+
+      {pig && (
+        <ConfirmDialog
+          open={deleteOpen}
+          title="Delete piggy bank"
+          description={`Delete "${pig.name}"? Contributions will be unlinked but the linked transactions will not be deleted. This can be undone within 30 days.`}
+          confirmLabel="Delete"
+          isDestructive
+          onConfirm={confirmDelete}
+          onCancel={() => setDeleteOpen(false)}
+        />
+      )}
+    </Drawer>
+  )
+}

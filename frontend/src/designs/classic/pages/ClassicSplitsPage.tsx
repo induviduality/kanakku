@@ -2,8 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
-import { CreateSplitDrawer } from '../../../components/drawers/CreateSplitDrawer'
-import { SplitDrawer } from '../../../components/drawers/SplitDrawer'
 import { SplitCard } from '../../../features/splits/SplitCard'
 import type { SplitsPageModel } from '../../../features/splits/useSplitsPageController'
 import { Button } from '../../../ui/atoms/Button'
@@ -32,8 +30,6 @@ export function ClassicSplitsPage({
   setSelectedSplitId,
   setDeleteTarget,
   shortLabel,
-  selectedSplitId,
-  createOpen,
   deleteTarget,
 }: SplitsPageModel) {
 
@@ -117,12 +113,6 @@ export function ClassicSplitsPage({
       </section>
     </CollectionPage>
 
-    <SplitDrawer splitId={selectedSplitId} onClose={() => setSelectedSplitId(null)} />
-    <CreateSplitDrawer
-      open={createOpen}
-      onClose={() => setCreateOpen(false)}
-      onCreated={id => setSelectedSplitId(id)}
-    />
 
     <ConfirmDialog
       open={!!deleteTarget}

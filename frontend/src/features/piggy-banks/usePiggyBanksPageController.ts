@@ -1,3 +1,4 @@
+import { usePiggyBankFormController } from './usePiggyBankFormController'
 import { useState } from 'react'
 import {
 useCreatePiggyBank,
@@ -30,13 +31,26 @@ export function usePiggyBanksPageController() {
     })
   }
 
+  const form = usePiggyBankFormController({
+    variant: 'inline',
+    isLoading: createMutation.isPending,
+    onSubmit: createPiggyBank,
+    submitLabel: 'Add',
+    cancel: null,
+  })
+
+  function openForm() {
+    form.resetDraft()
+    setShowForm(true)
+  }
+
   return {
+    form,
+    openForm,
     confirmDelete,
-    createPiggyBank,
     isLoading,
     setShowForm,
     showForm,
-    createMutationPending: createMutation.isPending,
     piggyBanks,
     setDrawerPiggyId,
     setDeleteTarget,

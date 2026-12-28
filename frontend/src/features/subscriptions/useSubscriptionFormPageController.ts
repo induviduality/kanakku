@@ -1,3 +1,4 @@
+import { useSubscriptionFormController } from './useSubscriptionFormController'
 import { useNavigate,useParams } from '@tanstack/react-router'
 import {
 useCreateSubscription,
@@ -35,12 +36,15 @@ export function useSubscriptionFormPageController() {
       })
     }
   }
-  return {
-    isEdit,
-    existing,
+  const form = useSubscriptionFormController({
+    initial: existing,
+    variant: 'page',
     isLoading,
-    handleSubmit,
-  }
+    onSubmit: handleSubmit,
+    submitLabel: isEdit ? 'Save' : 'Create',
+    cancel: null,
+  })
+  return { isEdit, form }
 }
 
 export type SubscriptionFormPageModel = ReturnType<typeof useSubscriptionFormPageController>

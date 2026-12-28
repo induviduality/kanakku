@@ -1,3 +1,11 @@
-export function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse bg-surface-2 rounded-lg ${className}`} />
+
+import { ClassicSkeleton } from '../../designs/classic/components/ClassicSkeleton'
+import { useDesign } from '../../designs/context'
+
+export type SkeletonProps = { className?: string }
+
+export function Skeleton(props: SkeletonProps) {
+  const { renderers } = useDesign()
+  const View = renderers?.Skeleton ?? ClassicSkeleton
+  return <View {...props} />
 }

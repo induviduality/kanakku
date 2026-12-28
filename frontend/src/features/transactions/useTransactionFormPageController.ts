@@ -1,3 +1,4 @@
+import { useTransactionFormController } from './useTransactionFormController'
 import { useRouter,useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
 import {
@@ -38,15 +39,19 @@ export function useTransactionFormPageController() {
     return result
   }
 
+  const form = useTransactionFormController({
+    initial: txn,
+    onSubmit: handleSubmit,
+    submitLabel: isEditing ? 'Update' : 'Add transaction',
+    isSubmitting: createTxn.isPending || patchTxn.isPending,
+  })
+
   if (done) return null
   return {
     isEditing,
     isLoading,
-    router,
-    txn,
-    handleSubmit,
-    createTxnPending: createTxn.isPending,
-    patchTxnPending: patchTxn.isPending,
+    form,
+    onBack: () => router.history.back(),
   }
 }
 

@@ -1,9 +1,10 @@
-import { useRenderer } from '../designs/useRenderer'
-import { useSubscriptionFormPageController } from '../features/subscriptions/useSubscriptionFormPageController'
 import { ClassicSubscriptionFormPage } from '../designs/classic/pages/ClassicSubscriptionFormPage'
+import { useDesign } from '../designs/context'
+import { useSubscriptionFormPageController } from '../features/subscriptions/useSubscriptionFormPageController'
 
 export default function SubscriptionFormPage() {
   const model = useSubscriptionFormPageController()
-  const View = useRenderer('SubscriptionFormPage', ClassicSubscriptionFormPage)
+  const { renderers } = useDesign()
+  const View = renderers?.SubscriptionFormPage ?? ClassicSubscriptionFormPage
   return <View {...model} />
 }

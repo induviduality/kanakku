@@ -1,4 +1,4 @@
-import { type ContributionType } from '../../../../api/piggy_banks'
+import type { ContributionType } from '../../../../api/piggy_banks'
 import type { AddContributionFormModel } from '../../../../features/piggy-banks/useAddContributionFormController'
 import { Button } from '../../../../ui/atoms/Button'
 import { Input } from '../../../../ui/atoms/Input'

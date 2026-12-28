@@ -41,6 +41,21 @@ export const classicStyles: DesignStyles = {
       content: 'fixed inset-y-0 right-0 z-50 flex w-full max-w-[480px] flex-col border-l border-border bg-surface-1 shadow-2xl focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right duration-300',
     },
   },
+  toast: {
+    root: 'flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg text-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)]',
+    tone: { error: 'bg-surface border-negative/30 text-negative-dim', default: 'bg-surface border-border/50 text-fg' },
+    description: 'flex-1',
+    close: 'shrink-0 text-fg-faint hover:text-fg transition-colors',
+    viewport: 'fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-[360px] max-w-[calc(100vw-2rem)]',
+  },
+  drawer: {
+    header: 'flex shrink-0 items-center justify-between border-b border-border px-5 py-4',
+    title: 'text-sm font-semibold text-fg',
+    actions: 'flex items-center gap-1',
+    close: 'rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg',
+    closeIcon: 'h-4 w-4',
+    body: 'flex-1 overflow-y-auto',
+  },
   shell: {
     root: 'relative z-[2] min-h-svh flex flex-col',
     authenticated: ' pb-14 md:pb-0',

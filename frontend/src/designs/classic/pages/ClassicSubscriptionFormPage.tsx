@@ -1,13 +1,11 @@
 import { Link } from '@tanstack/react-router'
-import { SubscriptionForm } from '../../../features/subscriptions/SubscriptionForm'
+import { SubscriptionFormView } from '../../../features/subscriptions/SubscriptionForm'
 import type { SubscriptionFormPageModel } from '../../../features/subscriptions/useSubscriptionFormPageController'
 import { FormPage } from '../../../ui/templates/FormPage'
 
 export function ClassicSubscriptionFormPage({
   isEdit,
-  existing,
-  isLoading,
-  handleSubmit,
+  form,
 }: SubscriptionFormPageModel) {
 
   return (
@@ -27,12 +25,8 @@ export function ClassicSubscriptionFormPage({
         </h1>
       }
     >
-      <SubscriptionForm
-        initial={existing}
-        variant="page"
-        isLoading={isLoading}
-        onSubmit={handleSubmit}
-        submitLabel={isEdit ? 'Save' : 'Create'}
+      <SubscriptionFormView
+        model={form}
         cancel={<Link to="/subscriptions" className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100">Cancel</Link>}
       />
     </FormPage>

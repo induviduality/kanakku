@@ -28,6 +28,7 @@ export function useRecentlyDeletedPageController() {
     isLoading,
     error,
     TABS,
+    entityLabels: ENTITY_TYPE_LABELS,
     activeTab,
     setActiveTab,
   }

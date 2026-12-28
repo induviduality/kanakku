@@ -1,15 +1,10 @@
-import { Pencil, Trash2 } from 'lucide-react'
-import { Button } from '../../ui/atoms/Button'
+import { ClassicTransactionActions } from '../../designs/classic/features/transactions/ClassicTransactionActions'
+import { useDesign } from '../../designs/context'
 
-export function TransactionActions({ onEdit, onDelete, mobile = false }: { onEdit: () => void; onDelete: () => void; mobile?: boolean }) {
-  return (
-    <div className={mobile ? 'mt-2 flex gap-1.5' : 'flex gap-1.5'} onClick={mobile ? e => e.stopPropagation() : undefined}>
-      <Button variant="unstyled" onClick={onEdit} className="p-1.5 rounded text-fg-faint hover:text-accent hover:bg-accent/10 transition-colors" title="Edit">
-        <Pencil className="w-3.5 h-3.5" />
-      </Button>
-      <Button variant="unstyled" onClick={onDelete} className="p-1.5 rounded text-fg-faint hover:text-negative-dim hover:bg-negative/10 transition-colors" title="Delete">
-        <Trash2 className="w-3.5 h-3.5" />
-      </Button>
-    </div>
-  )
+export type TransactionActionsProps = { onEdit: () => void; onDelete: () => void; mobile?: boolean }
+
+export function TransactionActions(props: TransactionActionsProps) {
+  const { renderers } = useDesign()
+  const View = renderers?.TransactionActions ?? ClassicTransactionActions
+  return <View {...props} />
 }

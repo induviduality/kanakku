@@ -2,8 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Pencil,Trash2 } from 'lucide-react'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
-import { PiggyBankDrawer } from '../../../components/drawers/PiggyBankDrawer'
-import { PiggyBankForm } from '../../../features/piggy-banks/PiggyBankForm'
+import { PiggyBankFormView } from '../../../features/piggy-banks/PiggyBankForm'
 import type { PiggyBanksPageModel } from '../../../features/piggy-banks/usePiggyBanksPageController'
 import { Button } from '../../../ui/atoms/Button'
 import { ProgressRing } from '../../../ui/atoms/ProgressRing'
@@ -12,16 +11,15 @@ import { CollectionPage } from '../../../ui/templates/CollectionPage'
 
 export function ClassicPiggyBanksPage({
   confirmDelete,
-  createPiggyBank,
+  form,
+  openForm,
   isLoading,
   setShowForm,
   showForm,
-  createMutationPending,
   piggyBanks,
   setDrawerPiggyId,
   setDeleteTarget,
   deleteTarget,
-  drawerPiggyId,
 }: PiggyBanksPageModel) {
 
   if (isLoading) return <p className="p-8 text-gray-500">Loading piggy banks…</p>
@@ -35,7 +33,7 @@ export function ClassicPiggyBanksPage({
           title="Piggy Banks"
           actions={
             <Button variant="unstyled"
-              onClick={() => setShowForm(true)}
+              onClick={openForm}
               className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
             >
               Add piggy bank
@@ -49,12 +47,9 @@ export function ClassicPiggyBanksPage({
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
             <h2 className="text-lg font-semibold mb-4">New piggy bank</h2>
-            <PiggyBankForm
-              variant="inline"
-              submitLabel="Add"
-              onSubmit={createPiggyBank}
+            <PiggyBankFormView
+              model={form}
               cancel={<Button variant="unstyled" type="button" onClick={() => setShowForm(false)} className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100">Cancel</Button>}
-              isLoading={createMutationPending}
             />
           </div>
         </div>
@@ -91,9 +86,8 @@ export function ClassicPiggyBanksPage({
                 </div>
               </div>
               <div className="mt-3 flex justify-end gap-1" onClick={e => e.stopPropagation()}>
-                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                 <Link
-                  to={`/piggy-banks/${pig.id}/edit` as any}
+                  to="/piggy-banks/$piggyId/edit" params={{ piggyId: pig.id }}
                   className="p-1.5 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
                   title="Edit"
                 >
@@ -124,7 +118,6 @@ export function ClassicPiggyBanksPage({
         />
       )}
 
-      <PiggyBankDrawer piggyId={drawerPiggyId} onClose={() => setDrawerPiggyId(null)} />
     </CollectionPage>
   )
 }

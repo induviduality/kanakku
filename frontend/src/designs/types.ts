@@ -12,10 +12,8 @@ export interface Design {
   id: string
   styles: DesignStyles
   renderers?: Partial<RendererMap>
-  TopNav: ComponentType
-  SideNav: ComponentType
-  MobileNav: ComponentType
   Backdrop: ComponentType
   Dashboard: ComponentType<DashboardViewProps>
   DashboardSkeleton: ComponentType
+  DashboardError: ComponentType
 }

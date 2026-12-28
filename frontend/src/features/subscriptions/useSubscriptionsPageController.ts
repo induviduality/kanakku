@@ -1,3 +1,4 @@
+import { useSubscriptionFormController } from './useSubscriptionFormController'
 import { useState } from 'react'
 import {
 useCreateSubscription,
@@ -29,13 +30,27 @@ export function useSubscriptionsPageController() {
     })
   }
 
+  const form = useSubscriptionFormController({
+    variant: 'inline',
+    isLoading: createMutation.isPending,
+    onSubmit: createSubscription,
+    submitLabel: 'Add',
+    cancel: null,
+    active: showForm,
+  })
+
+  function openForm() {
+    form.resetDraft()
+    setShowForm(true)
+  }
+
   return {
+    form,
+    openForm,
     confirmDelete,
-    createSubscription,
     isLoading,
     setShowForm,
     showForm,
-    createMutationPending: createMutation.isPending,
     subscriptions,
     setDeleteTarget,
     deleteTarget,

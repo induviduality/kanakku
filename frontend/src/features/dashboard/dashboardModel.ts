@@ -24,4 +24,6 @@ export interface DashboardViewProps {
   label: string
   dashboardParams: DashboardParams
   isFetching: boolean
+  balanceHidden: boolean
+  onToggleBalance: () => void
 }

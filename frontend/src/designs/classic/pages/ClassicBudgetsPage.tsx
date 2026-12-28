@@ -1,14 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { Pencil,Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import {
-type Budget,
-type DeleteScope
-} from '../../../api/budgets'
+import type { Budget,DeleteScope } from '../../../api/budgets'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
 import EntityModal from '../../../components/EntityModal'
-import { BudgetDrawer } from '../../../components/drawers/BudgetDrawer'
 import { BudgetCoreFields,BudgetDateFields } from '../../../features/budgets/BudgetFields'
 import { BudgetScheduleFields } from '../../../features/budgets/BudgetRecurrenceFields'
 import type { BudgetsPageModel } from '../../../features/budgets/useBudgetsPageController'
@@ -136,7 +132,6 @@ export function ClassicBudgetsPage({
   createBudgetPending,
   deleteTarget,
   handleDelete,
-  drawerBudgetId,
 }: BudgetsPageModel) {
 
   return (
@@ -268,7 +263,6 @@ export function ClassicBudgetsPage({
         />
       )}
 
-      <BudgetDrawer budgetId={drawerBudgetId} onClose={() => setDrawerBudgetId(null)} />
     </CollectionPage>
   )
 }

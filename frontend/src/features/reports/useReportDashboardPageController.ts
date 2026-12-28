@@ -1,3 +1,4 @@
+import { useWidgetEditorController } from './useWidgetEditorController'
 import { useParams } from '@tanstack/react-router'
 import { useEffect,useRef,useState } from 'react'
 import type { Widget } from '../../api/reports'
@@ -70,6 +71,23 @@ export function useReportDashboardPageController() {
     }
   }
 
+  function closeEditor() {
+    setShowCreate(false)
+    setEditingWidget(null)
+  }
+
+  const editor = useWidgetEditorController({
+    initial: editingWidget ?? undefined,
+    onSave: handleSaveWidget,
+    onCancel: closeEditor,
+  })
+
+  function openEditor(widget?: Widget) {
+    editor.resetDraft(widget)
+    setEditingWidget(widget ?? null)
+    setShowCreate(true)
+  }
+
   const layout = (widgets ?? []).map((w) => ({
     i: w.id,
     x: w.position?.x ?? 0,
@@ -98,8 +116,8 @@ export function useReportDashboardPageController() {
     saveWidgetLayout,
     confirmDelete,
     dashboard,
-    setEditingWidget,
-    setShowCreate,
+    openEditor,
+    editor,
     isLoading,
     widgets,
     layout,
@@ -107,7 +125,6 @@ export function useReportDashboardPageController() {
     setDeleteTarget,
     showCreate,
     editingWidget,
-    handleSaveWidget,
     deleteTarget,
   }
 }

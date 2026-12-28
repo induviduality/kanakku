@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
+import { ClassicGuestLayout } from '../../designs/classic/components/ClassicGuestLayout';
+import { useDesign } from '../../designs/context';
 
-export function GuestLayout({ children, card = true }: { children: ReactNode; card?: boolean }) {
-  return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50">
-      {card ? <div className="w-full max-w-sm space-y-6 p-8 bg-white rounded-xl shadow">{children}</div> : children}
-    </main>
-  )
+export type GuestLayoutProps = { children: ReactNode; card?: boolean }
+
+export function GuestLayout(props: GuestLayoutProps) {
+  const { renderers } = useDesign()
+  const View = renderers?.GuestLayout ?? ClassicGuestLayout
+  return <View {...props} />
 }

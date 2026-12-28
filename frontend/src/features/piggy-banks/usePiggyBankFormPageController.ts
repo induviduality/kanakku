@@ -1,3 +1,4 @@
+import { usePiggyBankFormController } from './usePiggyBankFormController'
 import { useNavigate,useParams } from '@tanstack/react-router'
 import {
 useCreatePiggyBank,
@@ -35,12 +36,15 @@ export function usePiggyBankFormPageController() {
       })
     }
   }
-  return {
-    isEdit,
-    existing,
+  const form = usePiggyBankFormController({
+    initial: existing,
+    variant: 'page',
     isLoading,
-    handleSubmit,
-  }
+    onSubmit: handleSubmit,
+    submitLabel: isEdit ? 'Save' : 'Create',
+    cancel: null,
+  })
+  return { isEdit, form }
 }
 
 export type PiggyBankFormPageModel = ReturnType<typeof usePiggyBankFormPageController>

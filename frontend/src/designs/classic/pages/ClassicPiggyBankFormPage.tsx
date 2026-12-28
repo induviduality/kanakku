@@ -1,13 +1,11 @@
 import { Link } from '@tanstack/react-router'
-import { PiggyBankForm } from '../../../features/piggy-banks/PiggyBankForm'
+import { PiggyBankFormView } from '../../../features/piggy-banks/PiggyBankForm'
 import type { PiggyBankFormPageModel } from '../../../features/piggy-banks/usePiggyBankFormPageController'
 import { FormPage } from '../../../ui/templates/FormPage'
 
 export function ClassicPiggyBankFormPage({
   isEdit,
-  existing,
-  isLoading,
-  handleSubmit,
+  form,
 }: PiggyBankFormPageModel) {
 
   return (
@@ -27,12 +25,8 @@ export function ClassicPiggyBankFormPage({
         </h1>
       }
     >
-      <PiggyBankForm
-        initial={existing}
-        variant="page"
-        isLoading={isLoading}
-        onSubmit={handleSubmit}
-        submitLabel={isEdit ? 'Save' : 'Create'}
+      <PiggyBankFormView
+        model={form}
         cancel={<Link to="/piggy-banks" className="rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100">Cancel</Link>}
       />
     </FormPage>

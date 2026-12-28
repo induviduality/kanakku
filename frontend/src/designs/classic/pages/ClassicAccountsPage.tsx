@@ -1,11 +1,8 @@
 import { ChevronDown,ChevronRight,Pencil,Trash2 } from 'lucide-react'
-import {
-type Account
-} from '../../../api/accounts'
+import type { Account } from '../../../api/accounts'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { EmptyState } from '../../../components/EmptyState'
 import EntityModal from '../../../components/EntityModal'
-import { AccountDrawer } from '../../../components/drawers/AccountDrawer'
 import { PaymentMethodsPanel } from '../../../features/accounts/PaymentMethodsPanel'
 import type { AccountsPageModel } from '../../../features/accounts/useAccountsPageController'
 import { formatAccountBalance,TONE_CLASS } from '../../../lib/balance'
@@ -46,7 +43,6 @@ export function ClassicAccountsPage({
   setEditActive,
   patchAccountPending,
   deleteTarget,
-  drawerAccount,
 }: AccountsPageModel) {
 
   return (
@@ -248,7 +244,6 @@ export function ClassicAccountsPage({
         onCancel={() => setDeleteTarget(null)}
       />
 
-      <AccountDrawer account={drawerAccount} onClose={() => setDrawerAccount(null)} />
     </CollectionPage>
   )
 }

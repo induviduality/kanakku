@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import {
-type EditScope
-} from '../../../api/budgets'
+import type { EditScope } from '../../../api/budgets'
 import Autocomplete from '../../../components/Autocomplete'
 import EntityModal from '../../../components/EntityModal'
 import { BudgetCoreFields,BudgetDateFields } from '../../../features/budgets/BudgetFields'

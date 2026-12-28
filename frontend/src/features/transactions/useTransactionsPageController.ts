@@ -17,7 +17,7 @@ import { getErrorDetail } from '../../lib/api-client'
 import { formatMoneyAmount } from '../../lib/money'
 import { usePeriod } from '../../lib/period-context'
 import { useToast } from '../../lib/toast'
-import { type FiltersState } from './TransactionFilters'
+import type { FiltersState } from './TransactionFilters'
 
 function formatAmount(t: Transaction): string {
   const sign = t.type === 'expense' ? '-' : t.type === 'transfer' ? '⇄' : '+'

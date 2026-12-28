@@ -1,21 +1,33 @@
+import type { ComponentType, ReactNode } from 'react'
 import GridLayout from 'react-grid-layout'
 import 'react-grid-layout/css/styles.css'
 import 'react-resizable/css/styles.css'
 import ConfirmDialog from '../../../components/ConfirmDialog'
-import WidgetEditor from '../../../components/reports/WidgetEditor'
+import { WidgetEditorView } from '../../../components/reports/WidgetEditor'
 import { WidgetCard,type WidgetWithData } from '../../../features/reports/ReportWidget'
 import type { ReportDashboardPageModel } from '../../../features/reports/useReportDashboardPageController'
 import { Button } from '../../../ui/atoms/Button'
 import { CollectionPage } from '../../../ui/templates/CollectionPage'
 
-const GridLayoutAsAny = GridLayout as any
+interface ReportGridLayoutProps {
+  className: string
+  layout: ReportDashboardPageModel['layout']
+  cols: number
+  rowHeight: number
+  width: number
+  onLayoutChange: ReportDashboardPageModel['saveWidgetLayout']
+  children: ReactNode
+}
+
+// Preserve the grid's existing legacy layout prop contract.
+const ReportGridLayout = GridLayout as unknown as ComponentType<ReportGridLayoutProps>
 
 export function ClassicReportDashboardPage({
   saveWidgetLayout,
   confirmDelete,
   dashboard,
-  setEditingWidget,
-  setShowCreate,
+  openEditor,
+  editor,
   isLoading,
   widgets,
   layout,
@@ -23,7 +35,6 @@ export function ClassicReportDashboardPage({
   setDeleteTarget,
   showCreate,
   editingWidget,
-  handleSaveWidget,
   deleteTarget,
 }: ReportDashboardPageModel) {
 
@@ -40,7 +51,7 @@ export function ClassicReportDashboardPage({
             )}
           </div>
           <Button variant="unstyled"
-            onClick={() => { setEditingWidget(null); setShowCreate(true) }}
+            onClick={() => openEditor()}
             className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700"
             aria-label="Add widget"
           >
@@ -65,7 +76,7 @@ export function ClassicReportDashboardPage({
 
       {widgets && widgets.length > 0 && (
         <div className="overflow-x-auto">
-          <GridLayoutAsAny
+          <ReportGridLayout
             className="layout"
             layout={layout}
             cols={12}
@@ -84,22 +95,18 @@ export function ClassicReportDashboardPage({
                 <div key={widget.id}>
                   <WidgetCard
                     widget={withData}
-                    onEdit={() => { setEditingWidget(widget); setShowCreate(true) }}
+                    onEdit={() => openEditor(widget)}
                     onDelete={() => setDeleteTarget(widget)}
                   />
                 </div>
               )
             })}
-          </GridLayoutAsAny>
+          </ReportGridLayout>
         </div>
       )}
 
       {(showCreate || editingWidget) && (
-        <WidgetEditor
-          initial={editingWidget ?? undefined}
-          onSave={handleSaveWidget}
-          onCancel={() => { setShowCreate(false); setEditingWidget(null) }}
-        />
+        <WidgetEditorView model={editor} />
       )}
 
       <ConfirmDialog

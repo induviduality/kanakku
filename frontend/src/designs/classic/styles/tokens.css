@@ -87,4 +87,6 @@
   --kk-warning-tint-25: rgba(245, 158, 11, 0.25);
   --kk-orange-tint-10: rgba(249, 115, 22, 0.10);
   --kk-orange-tint-15: rgba(249, 115, 22, 0.15);
+  --kk-pulse-glow-transparent: rgba(167, 139, 250, 0);
+  --kk-pulse-glow-color: rgba(167, 139, 250, 0.15);
 }

@@ -46,6 +46,12 @@
 - Added a design-owned class contract and scoped Classic compatibility CSS. The persistent application shell keeps route/provider state and native controls mounted across a style switch. Added typed renderer overrides for 33 route views and six forms/editors with controller-owned state and actions. Classic remains the production selection; test-only renderers confirm draft preservation and portal styling across switches.
 - Production build succeeds. Full frontend suite 472 passed/60 failed with identical failure names versus the Classic gate and two new passing switch tests. 56 matching route comparisons show at most 0.167% changed pixels excluding the previously documented mock split/earmark differences.
 
+## Classic design separation — feature controllers, renderers and state ownership
+
+- Moved remaining financial drawer, split, import, dispute, transaction selection, chart, navigation and period-picker orchestration into shared controllers/models. Extracted remaining domain and shared UI renderers into Classic, with typed optional override slots, including generic collections. Common native controls, Radix shell/drawer frames, and active notifications retain stable owners with design-specific styles.
+- Hoisted full-page transaction, subscription, goal and settings drafts, inline goal/subscription drafts and report widget editor state into their route controllers. Entity drawers mount outside replaceable page views to preserve their controller lifetime. The existing Classic workflows, default design, calendar engine and API contracts remain in place. The accounts query gains an optional enabled flag to preserve inline-form query timing.
+- ESLint boundaries prohibit runtime API access in design implementations and presentation dependencies in feature controllers. Six switching tests verify shell/portal identity, form values, route data and mutations, nested full-page and drawer drafts, and active notifications. All 60 A6 screenshot states compare within 0.005%; final full suite 476 passed/60 failed, zero new failures, build passes and lint is 62 errors/11 warnings with no boundary violations. Mobile and mock workflow results recorded in the baseline report. Real-API validation remains pending.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

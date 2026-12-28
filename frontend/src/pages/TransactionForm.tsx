@@ -1,10 +1,11 @@
-import { useRenderer } from '../designs/useRenderer'
-import { useTransactionFormPageController } from '../features/transactions/useTransactionFormPageController'
 import { ClassicTransactionFormPage } from '../designs/classic/pages/ClassicTransactionFormPage'
+import { useDesign } from '../designs/context'
+import { useTransactionFormPageController } from '../features/transactions/useTransactionFormPageController'
 
 export default function TransactionFormPage() {
   const model = useTransactionFormPageController()
-  const View = useRenderer('TransactionFormPage', ClassicTransactionFormPage)
+  const { renderers } = useDesign()
+  const View = renderers?.TransactionFormPage ?? ClassicTransactionFormPage
   if (!model) return null
   return <View {...model} />
 }
