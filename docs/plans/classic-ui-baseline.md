@@ -50,3 +50,24 @@ Use `ui-overhaul.md` sections 2 and 3 for the route/feature inventory. Begin wit
 - Build passes; targeted feature/UI lint passes with three pre-existing hook warnings. Full suite 442 passed / 88 failed, zero new failure identities versus A3 and seven prior failing tests resolved.
 - Mock browser smoke verifies inline goal, subscription and recurring budget creation with success feedback, transaction URL filter application, quarter selection, split list and earmark empty state. No production API contacted.
 - Comparable desktop/mobile financial screens: maximum changed pixels above intensity 8 was 0.167% excluding split and earmark routes whose earlier mock captures showed errors due to absent fixture fields/handler. Those mock fixtures were corrected, and detail-route reference images were also captured. Real API verification remains part of the Classic gate.
+
+
+## A5 and A6 final local validation
+
+| Check | A0 | Final |
+| --- | --- | --- |
+| Production build | Pass | Pass |
+| Frontend tests | 308 passed / 222 failed | 470 passed / 60 failed |
+| Full lint | 78 errors / 17 warnings | 70 errors / 16 warnings |
+| Mobile Playwright | 4 passed / 1 failed | 4 passed / 1 failed |
+| Review/report targeted tests | Existing fixture failures | 28 passed / 0 failed |
+
+The final 60 failed test names are all present in the initial A1 and A4 JSON reports; the final run resolves 28 additional failures versus A4. Remaining failures are concentrated in pre-existing transaction, split, CRUD and navigation assertions or incomplete fixtures. The mobile failure is the existing login submit target (36px, expected 44px). The full lint result still contains pre-existing findings. The A5 extracted features, design registry, UI modules and relevant updated tests passed targeted lint.
+
+All 60 baseline screenshots were recaptured at fixed time and matching viewports. At intensity 8, 53 screenshots show 0.000% difference and three comparable images show at most 0.167% difference (desktop dashboard and pending splits). The four split/earmark screenshots show larger differences caused by the A4 mock-only fixture corrections documented above; the baseline split screen errored and the earmark list had no mock endpoint. This does not establish real-API parity for these features.
+
+Fixture-only desktop/mobile browser flows passed tag creation and delete confirmation, import selection/confirm, and report widget editor opening. Financial smoke passed goal, subscription and recurring budget creation, transaction URL filtering, quarter selection, split and earmark states. The full suite passes the dashboard, period and recurrence, recovery, portability, import review, reports and widget tests. No application API contract, backend, dependency lockfile or Whimsy reference file was changed.
+
+Local artifacts: classic-a6 contains 60 comparable screenshots, four additional interaction/detail screenshots and the mobile Playwright failure evidence. The session's classic-a1/gate-results.json contains the full final unit test results.
+
+**Gate status:** local validation is complete; Classic approval remains pending. Docker is unavailable on this host, so real-API end-to-end tests, authenticated idle timeout, actual financial persistence and boundary cases, and export/import roundtrip remain to be checked on an isolated seeded preview. User validation is required before starting Whimsy.

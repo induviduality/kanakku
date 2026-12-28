@@ -35,6 +35,12 @@
 - Registered the Classic dashboard layout and loading state, preserving the data owner, period query, summary calculations and widget rendering. Extracted dashboard sections, report cards/widgets, import record fields/rows and bulk actions, duplicate/dispute comparison dialogs and deleted-item rows. Existing report query/grid/editor and portability workflows keep their previous logic.
 - Build and targeted lint pass. The full pre-fixture-update result matches A4 at 442 passed/88 failed; restoring the existing application providers and replacement confirmation to review/report tests gives 28/28 targeted passes. Fourteen desktop/mobile comparisons have a maximum of 0.109% changed pixels at the baseline threshold.
 
+## UI overhaul — A6 local Classic validation
+
+- Production build succeeds. Full suite improved from A0's 308 passed/222 failed to 470 passed/60 failed; the final failure identities are a subset of initial A1 and A4. Full lint improved from 78 errors/17 warnings to 70/16; targeted A5 checks pass. Mobile Playwright repeats the baseline four passes and the existing 36px versus 44px target-height failure.
+- Compared 60 screenshots under the baseline viewport, timezone and fixture settings. 53 are identical above the intensity-8 threshold; three comparable screenshots differ by at most 0.167%. Four comparisons reflect the documented mock-only split and earmark corrections.
+- Both viewport sizes passed tag create/confirmation, import selection/confirm, and report widget editor mock smoke. Financial mock checks and dashboard, period, recurrence, portability, recovery and review/report unit suites also pass. Real-API persistence and financial/authentication edge cases remain pending on an isolated preview. Classic approval is still required.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.
