@@ -833,3 +833,7 @@ The owner requested reusable atoms, molecules and generic components that compos
 ## CSS-first shared widgets and transaction forms
 
 Move ordinary generic and transaction renderers into canonical modules and retire forwarding files. Shared selection controls expose selected-state attributes; calendar classNames and progress-ring tones are semantic theme contracts. DataTable emits each row and action once, with responsive CSS providing mobile field labels. Preserve the current period picker behaviors and Classic visual styles.
+
+## CSS-first financial domain compositions
+
+Canonical domain components consume independent controller data and callback contracts. Financial collections use independent row/card presentations; their shared shell and form primitives stay in the UI library. Progress bars and balance/status tones are semantic data attributes; user-selected entity colors remain dynamic data. Theme tests now verify ordinary financial components remain mounted while the document theme changes.

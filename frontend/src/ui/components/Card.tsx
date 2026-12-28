@@ -1,5 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 
-export function Card({ children, align = 'start' }: { children: ReactNode; align?: 'start' | 'center' }) {
-  return <div className="card" data-align={align}>{children}</div>
+interface CardProps extends ComponentPropsWithRef<'div'> {
+  variant?: 'panel' | 'interactive'
+  align?: 'start' | 'center'
+}
+
+export function Card({ variant = 'panel', align = 'start', className, ...props }: CardProps) {
+  return <div {...props} className={['card', className].filter(Boolean).join(' ')} data-variant={variant} data-align={align} />
 }

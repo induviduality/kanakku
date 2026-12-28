@@ -9,7 +9,7 @@
   /* ── Surfaces ──────────────────────────────────────────────────────── */
 
   /* Card — the standard content block with subtle hover lift */
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-card {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-card, .card[data-variant="interactive"], .interactive-card) {
     background-color: var(--kk-bg-1);
     border: 1px solid var(--kk-border);
     border-radius: var(--kk-radius-xl);
@@ -21,14 +21,14 @@
       transform 0.3s cubic-bezier(0.3, 0.7, 0.4, 1),
       background-color 0.3s;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-card:hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-card, .card[data-variant="interactive"], .interactive-card):hover {
     border-color: rgba(255, 255, 255, 0.12);
     transform: translateY(-1px);
     background-color: var(--kk-bg-2);
   }
 
   /* Panel — larger content area, no hover lift */
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-panel, .card, .linked-entity) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-panel, .card:not([data-variant="interactive"]), .surface-panel, .linked-entity) {
     background-color: var(--kk-bg-1);
     border: 1px solid var(--kk-border);
     border-radius: var(--kk-radius-xl);
@@ -40,7 +40,7 @@
   /* ── Buttons ───────────────────────────────────────────────────────── */
 
   /* Primary button — accent gradient */
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-primary, .button[data-variant="primary"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-primary, .primary-action), .button[data-variant="primary"]) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -58,17 +58,17 @@
     box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.05), var(--kk-shadow-accent);
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-primary, .button[data-variant="primary"]):hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-primary, .primary-action), .button[data-variant="primary"]):hover {
     background: linear-gradient(180deg, rgba(167, 139, 250, 0.28), rgba(139, 92, 246, 0.18));
     border-color: rgba(167, 139, 250, 0.6);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-primary, .button[data-variant="primary"]):focus-visible {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-primary, .primary-action), .button[data-variant="primary"]):focus-visible {
     outline: 2px solid var(--kk-accent);
     outline-offset: 2px;
   }
 
   /* Ghost button — low-emphasis action */
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-ghost, .button[data-variant="ghost"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-ghost, .secondary-action), .button[data-variant="ghost"]) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -85,18 +85,18 @@
     transition: border-color 0.2s, color 0.2s, background-color 0.2s;
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-ghost, .button[data-variant="ghost"]):hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-ghost, .secondary-action), .button[data-variant="ghost"]):hover {
     border-color: var(--kk-border-strong);
     color: var(--kk-fg);
     background-color: var(--kk-bg-2);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-ghost, .button[data-variant="ghost"]):focus-visible {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-ghost, .secondary-action), .button[data-variant="ghost"]):focus-visible {
     outline: 2px solid var(--kk-accent);
     outline-offset: 2px;
   }
 
   /* Destructive button */
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-danger, .button[data-variant="destructive"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-danger, .danger-action), .button[data-variant="destructive"]) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -113,7 +113,7 @@
     transition: background 0.2s, border-color 0.2s;
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-danger, .button[data-variant="destructive"]):hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-btn-danger, .danger-action), .button[data-variant="destructive"]):hover {
     background: rgba(239, 68, 68, 0.18);
     border-color: rgba(239, 68, 68, 0.6);
   }
@@ -132,24 +132,24 @@
     line-height: 1.6;
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-positive, .badge[data-tone="positive"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-positive, .badge[data-tone="positive"], .badge-positive) {
     background: rgba(34, 197, 94, 0.10);
     color: var(--kk-positive-dim);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-negative, .badge[data-tone="negative"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-negative, .badge[data-tone="negative"], .badge-negative) {
     background: rgba(239, 68, 68, 0.10);
     color: var(--kk-negative-dim);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-warning, .badge[data-tone="warning"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-warning, .badge[data-tone="warning"], .badge-warning) {
     background: rgba(245, 158, 11, 0.10);
     color: var(--kk-warning-dim);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-neutral, .badge[data-tone="neutral"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-neutral, .badge[data-tone="neutral"], .badge-neutral) {
     background: rgba(255, 255, 255, 0.04);
     color: var(--kk-fg-muted);
     border: 1px solid var(--kk-border);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-accent, .badge[data-tone="accent"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-accent, .badge[data-tone="accent"], .badge-accent) {
     background: var(--kk-accent-subtle);
     color: var(--kk-accent);
   }
@@ -169,22 +169,22 @@
 
   /* ── Progress bar ──────────────────────────────────────────────────── */
 
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-bar {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-bar, .progress-bar[data-variant="compact"]) {
     height: 6px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.05);
     position: relative;
     overflow: hidden;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-bar-fill {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-bar-fill, .progress-bar[data-variant="compact"] .progress-bar-fill) {
     height: 100%;
     border-radius: 999px;
     background: var(--kk-accent);
     max-width: 100%;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-bar-fill--positive { background: var(--kk-positive); }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-bar-fill--positive, .progress-bar[data-variant="compact"] .progress-bar-fill[data-tone="positive"]) { background: var(--kk-positive); }
   :where(:root[data-design="classic"], :root:not([data-design])) .kk-bar-fill--warning  { background: var(--kk-warning); }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-bar-fill--negative { background: var(--kk-negative); }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-bar-fill--negative, .progress-bar[data-variant="compact"] .progress-bar-fill[data-tone="negative"]) { background: var(--kk-negative); }
 
   /* ── Segmented control ─────────────────────────────────────────────── */
 
@@ -219,7 +219,7 @@
 
   /* ── Form inputs ───────────────────────────────────────────────────── */
 
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-input, .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-input, .field-input), .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]) {
     width: 100%;
     height: 38px;
     padding: 0 12px;
@@ -232,13 +232,13 @@
     outline: none;
     transition: border-color 0.2s, background 0.2s;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-input, .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]):focus {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-input, .field-input), .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]):focus {
     border-color: rgba(167, 139, 250, 0.5);
     background: var(--kk-bg-3);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-input, .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"])::placeholder { color: var(--kk-fg-faint); }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-input, .field-input), .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"])::placeholder { color: var(--kk-fg-faint); }
 
-  :where(:root[data-design="classic"], :root:not([data-design])) select:is(.kk-input, .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) select:is(:is(.kk-input, .field-input), .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]) {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -246,12 +246,12 @@
     padding-right: 32px;
     cursor: pointer;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) select:is(.kk-input, .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]) option {
+  :where(:root[data-design="classic"], :root:not([data-design])) select:is(:is(.kk-input, .field-input), .autocomplete-multi-control, :is(.input, .select, .textarea)[data-variant="default"]) option {
     background: var(--kk-bg-3);
     color: var(--kk-fg);
   }
 
-  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-label, .form-field-label[data-variant="caption"]) {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(:is(.kk-label, .field-caption), .form-field-label[data-variant="caption"]) {
     display: block;
     font-size: 11.5px;
     font-weight: 500;

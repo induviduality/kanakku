@@ -1,5 +1,5 @@
 import { Drawer } from '../../ui/components/overlays/Drawer'
-import { SplitForm } from '../SplitForm'
+import { SplitForm } from '../forms/SplitForm'
 
 interface Props {
   open: boolean

@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import BudgetProgressCard from '../../../../components/dashboard/BudgetProgressCard'
 import PiggyBankProgressRing from '../../../../components/dashboard/PiggyBankProgressRing'
-import { formatAccountBalance,TONE_CLASS } from '../../../../lib/balance'
+import { formatAccountBalance } from '../../../../lib/balance'
 
 import type { AccountBalancesProps,BudgetSummaryListProps,PendingSplitsProps,RecentTransactionsProps,SavingsGoalListProps } from '../../../../features/dashboard/DashboardWidgets'
 
@@ -120,7 +120,7 @@ export function ClassicAccountBalances({ items }: AccountBalancesProps) {
                   </Link>
                 )}
               </div>
-              <p className={`text-base font-bold kk-mono mt-1 ${TONE_CLASS[disp.tone]}`}>
+              <p className="text-base font-bold kk-mono mt-1 balance-value" data-tone={disp.tone}>
                 ₹{disp.label}
               </p>
             </div>

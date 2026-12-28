@@ -1,0 +1,55 @@
+import { Input } from '../../ui/atoms/Input'
+import { FormField } from '../../ui/molecules/FormField'
+
+export interface BudgetCoreFieldsProps {
+  name: string
+  amount: string
+  currency: string
+  onNameChange: (value: string) => void
+  onAmountChange: (value: string) => void
+  onCurrencyChange: (value: string) => void
+}
+
+export interface BudgetDateFieldsProps {
+  startDate: string
+  endDate: string
+  onStartChange: (value: string) => void
+  onEndChange: (value: string) => void
+  startLabel?: string
+  showEnd?: boolean
+}
+
+const inputClass = 'field-control-focus'
+
+export function BudgetCoreFields({ name, amount, currency, onNameChange, onAmountChange, onCurrencyChange }: BudgetCoreFieldsProps) {
+  return (
+    <>
+      <FormField label="Name" htmlFor="budget-name">
+        <Input variant="unstyled" id="budget-name" value={name} onChange={e => onNameChange(e.target.value)} required className={inputClass} />
+      </FormField>
+      <div className="form-field-grid">
+        <FormField label="Amount" htmlFor="budget-amount">
+          <Input variant="unstyled" id="budget-amount" type="number" min="0.01" step="0.01" value={amount} onChange={e => onAmountChange(e.target.value)} required className={inputClass} />
+        </FormField>
+        <FormField label="Currency" htmlFor="budget-currency">
+          <Input variant="unstyled" id="budget-currency" value={currency} onChange={e => onCurrencyChange(e.target.value)} required className={inputClass} />
+        </FormField>
+      </div>
+    </>
+  )
+}
+
+export function BudgetDateFields({ startDate, endDate, onStartChange, onEndChange, startLabel = 'Start date', showEnd = true }: BudgetDateFieldsProps) {
+  return (
+    <div className="form-field-grid">
+      <FormField label={startLabel} htmlFor="budget-start">
+        <Input variant="unstyled" id="budget-start" type="date" value={startDate} onChange={e => onStartChange(e.target.value)} className={inputClass} />
+      </FormField>
+      {showEnd && (
+        <FormField label="End date" htmlFor="budget-end">
+          <Input variant="unstyled" id="budget-end" type="date" value={endDate} onChange={e => onEndChange(e.target.value)} className={inputClass} />
+        </FormField>
+      )}
+    </div>
+  )
+}

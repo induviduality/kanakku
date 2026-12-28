@@ -46,9 +46,3 @@ export function formatAccountBalance(balance: number, type: string): BalanceDisp
   // Asset account: plain signed figure, negative in red.
   return { amount, label: amount, tone: balance < 0 ? 'negative' : 'neutral' }
 }
-
-export const TONE_CLASS: Record<BalanceTone, string> = {
-  positive: 'text-positive-dim',
-  negative: 'text-negative-dim',
-  neutral: 'text-fg',
-}

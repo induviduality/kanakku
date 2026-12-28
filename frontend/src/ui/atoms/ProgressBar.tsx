@@ -1,16 +1,16 @@
-
+export type ProgressTone = 'positive' | 'warning' | 'negative' | 'accent'
 
 export interface ProgressBarProps {
   percent: number
   label: string
-  trackClassName: string
-  fillClassName: string
+  tone: ProgressTone
+  variant?: 'list' | 'detail' | 'compact'
 }
 
-export function ProgressBar({ percent, label, trackClassName, fillClassName }: ProgressBarProps) {
+export function ProgressBar({ percent, label, tone, variant = 'list' }: ProgressBarProps) {
   return (
-    <div className={trackClassName} aria-label={label}>
-      <div className={fillClassName} style={{ width: `${percent}%` }} />
+    <div className="progress-bar" data-variant={variant} aria-label={label}>
+      <div className="progress-bar-fill" data-tone={tone} style={{ width: `${percent}%` }} />
     </div>
   )
 }

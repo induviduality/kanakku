@@ -1,3 +1,9 @@
+## UI overhaul — CSS-first financial domain compositions
+
+- Migrated 45 financial renderer slots across accounts, budgets, categories, earmarks, payees, savings goals, splits, subscriptions and tags into canonical domain modules and route compositions. Extracted reusable AccountRow, BudgetCard, PiggyBankCard, SubscriptionRow, CategoryCard and TagItem with entity data and callbacks. Shared drawer, Card, Badge and ProgressBar provide semantic presentation contracts.
+- Moved financial utility chains into scoped Classic CSS, and kept dynamic entity data (such as user-selected category/tag colors) in the domain presentation. Reworked theme-switch tests to assert mounted DOM, draft state and real mutation payload across CSS theme changes.
+- Build passed. Full suite found one loading assertion on the prior utility class, corrected to the semantic loading row. Focused rerun 82 passed and the identical 16 baseline failures. Financial and populated transaction smoke passed. All 24 comparable financial route images plus 12 post-extraction collection comparisons were identical above intensity threshold 8; two splits-all states lacked a prior screenshot.
+
 ## UI overhaul — CSS-first shared widgets and transaction form/picker
 
 - Finished the transaction form, transaction picker and selection row; moved generic dialogs, password, autocomplete, multi-select, period picker, progress ring, segmented controls, guest layout and review dialog into canonical UI modules with semantic CSS. DataTable uses one set of rows for desktop and mobile. Removed 19 renderer slots and eight forwarding modules.
