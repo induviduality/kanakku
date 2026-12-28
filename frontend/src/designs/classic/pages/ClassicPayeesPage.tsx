@@ -1,0 +1,147 @@
+import { Eye,Pencil,Trash2 } from 'lucide-react'
+import ConfirmDialog from '../../../components/ConfirmDialog'
+import DataTable from '../../../components/DataTable'
+import { PayeeDrawer } from '../../../components/drawers/PayeeDrawer'
+import EntityModal from '../../../components/EntityModal'
+import { PayeeFields } from '../../../features/payees/PayeeFields'
+import type { PayeesPageModel } from '../../../features/payees/usePayeesPageController'
+import { Button } from '../../../ui/atoms/Button'
+import { IconButton } from '../../../ui/atoms/IconButton'
+import { Input } from '../../../ui/atoms/Input'
+import { CollectionHeader } from '../../../ui/templates/CollectionHeader'
+import { CollectionPage } from '../../../ui/templates/CollectionPage'
+
+export function ClassicPayeesPage({
+  confirmDelete,
+  setCreateOpen,
+  search,
+  setSearch,
+  isLoading,
+  columns,
+  payees,
+  setDrawerPayee,
+  openEdit,
+  setDeleteTarget,
+  createOpen,
+  handleCreate,
+  name,
+  type,
+  notes,
+  setName,
+  setType,
+  setNotes,
+  createPayeePending,
+  editTarget,
+  setEditTarget,
+  handleEdit,
+  editName,
+  editType,
+  editNotes,
+  setEditName,
+  setEditType,
+  setEditNotes,
+  patchPayeePending,
+  deleteTarget,
+  drawerPayee,
+}: PayeesPageModel) {
+
+  return (
+    <CollectionPage
+      className="p-6 max-w-4xl mx-auto"
+      header={
+        <CollectionHeader
+          title="Payees"
+          actions={
+            <Button variant="unstyled"
+              onClick={() => setCreateOpen(true)}
+              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              Add payee
+            </Button>
+          }
+        />
+      }
+    >
+
+      <div className="mb-4">
+        <Input
+          variant="unstyled"
+          type="search"
+          placeholder="Search payees…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full max-w-xs rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          aria-label="Search payees"
+        />
+      </div>
+
+      {isLoading ? (
+        <p className="text-gray-500">Loading payees…</p>
+      ) : (
+        <DataTable
+          columns={columns}
+          rows={payees}
+          keyField="id"
+          emptyMessage="No payees found."
+          actions={(p) => (
+            <div className="flex gap-1">
+              <IconButton onClick={() => setDrawerPayee(p)} title="View">
+                <Eye className="w-4 h-4" />
+              </IconButton>
+              <IconButton onClick={() => openEdit(p)} title="Edit">
+                <Pencil className="w-4 h-4" />
+              </IconButton>
+              <IconButton onClick={() => setDeleteTarget(p)} tone="destructive" title="Delete">
+                <Trash2 className="w-4 h-4" />
+              </IconButton>
+            </div>
+          )}
+        />
+      )}
+
+      <EntityModal open={createOpen} onClose={() => setCreateOpen(false)} title="Add payee">
+        <form onSubmit={handleCreate} className="space-y-4">
+          <PayeeFields idPrefix="payee" name={name} type={type} notes={notes} setName={setName} setType={setType} setNotes={setNotes} />
+          <div className="flex justify-end gap-2">
+            <Button variant="unstyled" type="button" onClick={() => setCreateOpen(false)} className="text-sm text-gray-500">Cancel</Button>
+            <Button variant="unstyled"
+              type="submit"
+              disabled={createPayeePending}
+              className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {createPayeePending ? 'Adding…' : 'Add'}
+            </Button>
+          </div>
+        </form>
+      </EntityModal>
+
+      <EntityModal open={!!editTarget} onClose={() => setEditTarget(null)} title="Edit payee">
+        <form onSubmit={handleEdit} className="space-y-4">
+          <PayeeFields idPrefix="edit-payee" name={editName} type={editType} notes={editNotes} setName={setEditName} setType={setEditType} setNotes={setEditNotes} />
+          <div className="flex justify-end gap-2">
+            <Button variant="unstyled" type="button" onClick={() => setEditTarget(null)} className="text-sm text-gray-500">Cancel</Button>
+            <Button variant="unstyled"
+              type="submit"
+              disabled={patchPayeePending}
+              className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {patchPayeePending ? 'Saving…' : 'Save'}
+            </Button>
+          </div>
+        </form>
+      </EntityModal>
+
+      <ConfirmDialog
+        open={!!deleteTarget}
+        title="Delete payee"
+        description={`Delete "${deleteTarget?.name}"? This can be undone within 30 days.`}
+        confirmLabel="Delete"
+        isDestructive
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+
+      <PayeeDrawer payee={drawerPayee} onClose={() => setDrawerPayee(null)} />
+    </CollectionPage>
+  )
+}

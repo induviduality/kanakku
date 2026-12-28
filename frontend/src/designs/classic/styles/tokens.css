@@ -70,4 +70,21 @@
   --kk-topbar-bg:     #0b0c11;
   --kk-content-pad-x: clamp(16px, 4vw, 28px);
   --kk-content-pad-y: 24px;
+
+  /* Legacy palette tints shared by semantic Tailwind utilities. */
+  --kk-accent-tint-10: rgba(139, 92, 246, 0.10);
+  --kk-accent-tint-15: rgba(139, 92, 246, 0.15);
+  --kk-accent-tint-20: rgba(139, 92, 246, 0.20);
+  --kk-accent-tint-30: rgba(139, 92, 246, 0.30);
+  --kk-positive-tint-10: rgba(34, 197, 94, 0.10);
+  --kk-positive-tint-15: rgba(34, 197, 94, 0.15);
+  --kk-positive-tint-25: rgba(34, 197, 94, 0.25);
+  --kk-negative-tint-10: rgba(239, 68, 68, 0.10);
+  --kk-negative-tint-15: rgba(239, 68, 68, 0.15);
+  --kk-negative-tint-25: rgba(239, 68, 68, 0.25);
+  --kk-warning-tint-10: rgba(245, 158, 11, 0.10);
+  --kk-warning-tint-15: rgba(245, 158, 11, 0.15);
+  --kk-warning-tint-25: rgba(245, 158, 11, 0.25);
+  --kk-orange-tint-10: rgba(249, 115, 22, 0.10);
+  --kk-orange-tint-15: rgba(249, 115, 22, 0.15);
 }

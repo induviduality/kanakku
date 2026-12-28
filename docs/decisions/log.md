@@ -817,3 +817,7 @@ Renamed `AccountBalanceItem.current_balance` → `.balance` (schema + frontend t
 ## Classic UI overhaul — A5 dashboard and domain review composition
 
 Register the dashboard layout and skeleton beside the Classic shell with a typed view model. Keep API requests, period selection and derived balances in the shared page/model; the layout consumes the data and composes domain widgets. Extract a comparison dialog that preserves the existing backdrop and confirmation behavior, and retain report-specific presentation and query/grid ownership so the Classic report editor and persistence behave as before. Test fixtures use the application providers and exercise the replacement confirmation.
+
+## Classic design separation — persistent shell and typed renderer slots
+
+Maintain the application shell as a stable controller-owned DOM tree whose class contract and navigation renderers come from the active design. Native actions, inputs, field labels and Radix overlay class contracts are design-owned, allowing styling updates without remounting controlled fields or dialogs. Feature controllers own API state, draft state and mutation callbacks; distinct route/form compositions consume typed renderer models. A design may override individual slots while the existing Classic renderer serves as a fallback. Structural overrides preserve their owning controller state; nested component state must remain in a stable owner when a parent renderer is replaced.

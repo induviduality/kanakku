@@ -41,6 +41,11 @@
 - Compared 60 screenshots under the baseline viewport, timezone and fixture settings. 53 are identical above the intensity-8 threshold; three comparable screenshots differ by at most 0.167%. Four comparisons reflect the documented mock-only split and earmark corrections.
 - Both viewport sizes passed tag create/confirmation, import selection/confirm, and report widget editor mock smoke. Financial mock checks and dashboard, period, recurrence, portability, recovery and review/report unit suites also pass. Real-API persistence and financial/authentication edge cases remain pending on an isolated preview. Classic approval is still required.
 
+## Classic design separation — stable shell, route controllers and shared forms
+
+- Added a design-owned class contract and scoped Classic compatibility CSS. The persistent application shell keeps route/provider state and native controls mounted across a style switch. Added typed renderer overrides for 33 route views and six forms/editors with controller-owned state and actions. Classic remains the production selection; test-only renderers confirm draft preservation and portal styling across switches.
+- Production build succeeds. Full frontend suite 472 passed/60 failed with identical failure names versus the Classic gate and two new passing switch tests. 56 matching route comparisons show at most 0.167% changed pixels excluding the previously documented mock split/earmark differences.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

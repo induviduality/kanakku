@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react'
 import { Button } from './Button'
+import { useDesign } from '../../designs/context'
 
 interface IconButtonProps extends ComponentPropsWithRef<'button'> {
   tone?: 'default' | 'destructive'
@@ -7,11 +8,12 @@ interface IconButtonProps extends ComponentPropsWithRef<'button'> {
 }
 
 export function IconButton({ tone = 'default', size = 'default', className, ...props }: IconButtonProps) {
+  const { styles: { iconButton } } = useDesign()
   const classes = [
-    size === 'compact' ? 'p-1' : 'p-1.5',
-    'rounded text-fg-muted',
-    tone === 'destructive' ? 'hover:text-negative-dim hover:bg-negative/10' : 'hover:text-fg hover:bg-surface-2',
-    'transition-colors',
+    iconButton.size[size],
+    iconButton.base,
+    iconButton.tone[tone],
+    iconButton.motion,
     className,
   ].filter(Boolean).join(' ')
   return <Button {...props} variant="unstyled" className={classes} />

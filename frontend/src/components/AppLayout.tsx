@@ -1,5 +1,6 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
 import { useDesign } from '../designs/context'
+import { ApplicationShell } from '../designs/ApplicationShell'
 import AuthGuard from './AuthGuard'
 import { PeriodProvider } from '../lib/period-context'
 import { ToastProvider } from '../lib/toast'
@@ -17,12 +18,12 @@ function AuthenticatedShell({ children }: { children: React.ReactNode }) {
 }
 
 export default function AppLayout() {
-  const { Layout, Backdrop } = useDesign()
+  const { Backdrop } = useDesign()
   const routerState = useRouterState()
   const path = routerState.location.pathname
   const isGuest = GUEST_PATHS.some((p) => path === p || path.startsWith(p))
 
-  const content = <Layout isGuest={isGuest}><Outlet /></Layout>
+  const content = <ApplicationShell isGuest={isGuest}><Outlet /></ApplicationShell>
 
   return (
     <>

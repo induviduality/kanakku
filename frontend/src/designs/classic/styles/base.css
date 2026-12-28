@@ -1,7 +1,7 @@
 /* Classic body, controls, legacy compatibility and decorative styles. */
 
-html,
-body {
+html:where([data-design="classic"], :not([data-design])),
+:where(:root[data-design="classic"], :root:not([data-design])) body {
   margin: 0;
   padding: 0;
   background-color: var(--kk-bg-0);
@@ -13,26 +13,31 @@ body {
   min-height: 100svh;
 }
 
-::selection {
+:where(:root[data-design="classic"], :root:not([data-design]))::selection,
+:where(:root[data-design="classic"], :root:not([data-design])) ::selection {
   background: rgba(167, 139, 250, 0.35);
   color: #fff;
 }
 
 /* ── Scrollbars ────────────────────────────────────────────────────────── */
-::-webkit-scrollbar {
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
-::-webkit-scrollbar-track {
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar-track,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar-track {
   background: transparent;
 }
-::-webkit-scrollbar-thumb {
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar-thumb,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar-thumb {
   background: var(--kk-border);
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
-::-webkit-scrollbar-thumb:hover {
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar-thumb:hover,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.12);
   background-clip: content-box;
   border: 2px solid transparent;
@@ -43,7 +48,7 @@ body {
  * remap --color-white in @theme inline because text-white is used on dark
  * buttons and must remain literal white. This rule sits outside @layer so
  * it wins over Tailwind's utility layer without specificity tricks. */
-.bg-white {
+:where(:root[data-design="classic"], :root:not([data-design])) .bg-white {
   background-color: var(--kk-bg-1);
 }
 
@@ -52,36 +57,36 @@ body {
  * background that bypasses Tailwind's color remapping.  These rules give
  * every form element a sensible dark-themed default so pages that don't
  * apply kk-input still look correct. */
-select,
-input[type="text"],
-input[type="number"],
-input[type="email"],
-input[type="password"],
-input[type="date"],
-input[type="datetime-local"],
-input[type="search"],
-input[type="url"],
-textarea {
+:where(:root[data-design="classic"], :root:not([data-design])) select,
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="text"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="number"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="email"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="password"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="date"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="datetime-local"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="search"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="url"],
+:where(:root[data-design="classic"], :root:not([data-design])) textarea {
   background-color: var(--kk-bg-2);
   color: var(--kk-fg);
   border-color: var(--kk-border);
 }
 
-select:focus,
-input:focus,
-textarea:focus {
+:where(:root[data-design="classic"], :root:not([data-design])) select:focus,
+:where(:root[data-design="classic"], :root:not([data-design])) input:focus,
+:where(:root[data-design="classic"], :root:not([data-design])) textarea:focus {
   outline-color: var(--kk-accent);
   border-color: rgba(167, 139, 250, 0.5);
   background-color: var(--kk-bg-3);
 }
 
-select option {
+:where(:root[data-design="classic"], :root:not([data-design])) select option {
   background-color: var(--kk-bg-3);
   color: var(--kk-fg);
 }
 
 /* Placeholder text */
-::placeholder {
+:where(:root[data-design="classic"], :root:not([data-design])) ::placeholder {
   color: var(--kk-fg-faint);
   opacity: 1;
 }
@@ -90,7 +95,7 @@ select option {
  * These are rendered by AppLayout for authenticated pages.
  * Purely decorative. Controlled by .kk-ambient and .kk-grain classes. */
 
-.kk-ambient {
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -98,7 +103,7 @@ select option {
   overflow: hidden;
 }
 
-.kk-ambient-glow {
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient-glow {
   position: absolute;
   width: 900px;
   height: 900px;
@@ -115,7 +120,7 @@ select option {
   animation: kk-drift-a 22s ease-in-out infinite alternate;
 }
 
-.kk-ambient-glow--b {
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient-glow--b {
   left: 60%;
   top: 30%;
   width: 700px;
@@ -136,7 +141,7 @@ select option {
   100% { transform: translate3d(-30px, 20px, 0) scale(0.98); }
 }
 
-.kk-grain {
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-grain {
   position: fixed;
   inset: -50%;
   pointer-events: none;
@@ -158,14 +163,14 @@ select option {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kk-ambient-glow,
-  .kk-grain {
+  :where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient-glow,
+  :where(:root[data-design="classic"], :root:not([data-design])) .kk-grain {
     animation: none;
   }
 }
 
 /* ── Mono numeric helper ─────────────────────────────────────────────── */
-.kk-mono {
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-mono {
   font-family: var(--kk-font-mono);
   font-feature-settings: 'zero', 'tnum';
   font-variant-numeric: tabular-nums;
