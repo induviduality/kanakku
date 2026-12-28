@@ -1,4 +1,4 @@
-import { Drawer,DrawerRow,DrawerSection } from '../../../../components/Drawer'
+import { Drawer,DrawerRow,DrawerSection } from '../../../../ui/components/overlays/Drawer'
 import { PaymentMethodsList } from '../../../../features/accounts/PaymentMethodsList'
 import type { AccountDrawerModel } from '../../../../features/accounts/useAccountDrawerController'
 import { TONE_CLASS } from '../../../../lib/balance'

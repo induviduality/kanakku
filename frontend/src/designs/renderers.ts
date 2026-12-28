@@ -22,9 +22,6 @@ import type { WidgetCardProps } from '../features/reports/ReportWidget'
 import type { DashboardCardProps } from '../features/reports/DashboardCard'
 import type { ItemRowProps } from '../features/recovery/DeletedItemRow'
 import type { ContributionListProps } from '../features/piggy-banks/ContributionList'
-import type { TransactionActionsProps } from '../features/transactions/TransactionActions'
-import type { TransactionDescriptionProps } from '../features/transactions/TransactionDescription'
-import type { TransactionFiltersProps } from '../features/transactions/TransactionFilters'
 import type { TransactionRowProps } from '../features/transactions/TransactionRow'
 import type { SplitCardProps } from '../features/splits/SplitCard'
 import type { SubscriptionStatusBadgeProps } from '../features/subscriptions/SubscriptionStatusBadge'
@@ -42,13 +39,7 @@ import type { WidgetRendererModel } from '../features/reports/widgetRendererMode
 import type { CashFlowChartModel } from '../features/dashboard/cashFlowChartModel'
 import type { ProgressRingProps } from '../ui/atoms/ProgressRing'
 import type { ProgressBarProps } from '../ui/atoms/ProgressBar'
-import type { SkeletonProps } from '../ui/atoms/Skeleton'
-import type { EmptyStateProps } from '../ui/molecules/EmptyState'
-import type { DetailSectionProps } from '../ui/molecules/DetailSection'
-import type { KeyValueRowProps } from '../ui/molecules/KeyValueRow'
-import type { PaginationProps } from '../ui/components/collections/Pagination'
 import type { ReviewDialogProps } from '../ui/components/overlays/ReviewDialog'
-import type { CollectionHeaderProps } from '../ui/templates/CollectionHeader'
 import type { GuestLayoutProps } from '../ui/templates/GuestLayout'
 import type { WidgetPanelProps } from '../ui/components/WidgetPanel'
 import type { DataTableProps } from '../ui/components/collections/DataTable'
@@ -63,7 +54,6 @@ import type { AccountDrawerModel } from '../features/accounts/useAccountDrawerCo
 import type { BudgetDrawerModel } from '../features/budgets/useBudgetDrawerController'
 import type { PiggyBankDrawerModel } from '../features/piggy-banks/usePiggyBankDrawerController'
 import type { SplitDrawerModel } from '../features/splits/useSplitDrawerController'
-import type { TransactionDrawerModel } from '../features/transactions/useTransactionDrawerController'
 import type { SplitFormModel } from '../features/splits/useSplitFormController'
 import type { PaymentMethodsPanelModel } from '../features/accounts/usePaymentMethodsPanelController'
 import type { EarmarkDrawerModel } from '../features/earmarks/useEarmarkDrawerController'
@@ -111,7 +101,6 @@ import type { SubscriptionFormPageModel } from '../features/subscriptions/useSub
 import type { SubscriptionsPageModel } from '../features/subscriptions/useSubscriptionsPageController'
 import type { TagsPageModel } from '../features/tags/useTagsPageController'
 import type { TransactionFormPageModel } from '../features/transactions/useTransactionFormPageController'
-import type { TransactionsPageModel } from '../features/transactions/useTransactionsPageController'
 import type { ComponentType, ReactNode } from 'react'
 import type { PiggyBankFormModel } from '../features/piggy-banks/usePiggyBankFormController'
 import type { SubscriptionFormModel } from '../features/subscriptions/useSubscriptionFormController'
@@ -145,9 +134,6 @@ export interface RendererModels {
   DashboardCard: DashboardCardProps
   ItemRow: ItemRowProps
   ContributionList: ContributionListProps
-  TransactionActions: TransactionActionsProps
-  TransactionDescription: TransactionDescriptionProps
-  TransactionFilters: TransactionFiltersProps
   TransactionRow: TransactionRowProps
   SplitCard: SplitCardProps
   SubscriptionStatusBadge: SubscriptionStatusBadgeProps
@@ -165,13 +151,7 @@ export interface RendererModels {
   CashFlowChart: CashFlowChartModel
   ProgressRing: ProgressRingProps
   ProgressBar: ProgressBarProps
-  Skeleton: SkeletonProps
-  EmptyState: EmptyStateProps
-  DetailSection: DetailSectionProps
-  KeyValueRow: KeyValueRowProps
-  Pagination: PaginationProps
   ReviewDialog: ReviewDialogProps
-  CollectionHeader: CollectionHeaderProps
   GuestLayout: GuestLayoutProps
   WidgetPanel: WidgetPanelProps
   Autocomplete: AutocompleteModel
@@ -184,7 +164,6 @@ export interface RendererModels {
   BudgetDrawer: BudgetDrawerModel
   PiggyBankDrawer: PiggyBankDrawerModel
   SplitDrawer: SplitDrawerModel
-  TransactionDrawer: TransactionDrawerModel
   SplitForm: SplitFormModel
   PaymentMethodsPanel: PaymentMethodsPanelModel
   EarmarkDrawer: EarmarkDrawerModel
@@ -232,7 +211,6 @@ export interface RendererModels {
   SubscriptionsPage: SubscriptionsPageModel
   TagsPage: TagsPageModel
   TransactionFormPage: TransactionFormPageModel
-  TransactionsPage: TransactionsPageModel
   PiggyBankForm: PiggyBankFormModel
   SubscriptionForm: SubscriptionFormModel
   AddContributionForm: AddContributionFormModel

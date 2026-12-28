@@ -1,24 +1,39 @@
-import type { TransactionType } from '../../../../api/transactions'
-import { Button } from '../../../../ui/atoms/Button'
-import { Select } from '../../../../ui/atoms/Select'
-import { MultiSelect } from '../../../../ui/components/collections/MultiSelect'
-import { FormField } from '../../../../ui/molecules/FormField'
+import type { Dispatch,SetStateAction } from 'react'
+import type { FiltersState } from '../../features/transactions/filterState'
+import type { TransactionType } from '../../api/transactions'
+import { Button } from '../../ui/atoms/Button'
+import { Select } from '../../ui/atoms/Select'
+import { MultiSelect } from '../../ui/components/collections/MultiSelect'
+import { FormField } from '../../ui/molecules/FormField'
 
-import type { TransactionFiltersProps } from '../../../../features/transactions/TransactionFilters'
+type FilterOption = { id: string; name: string }
 
-export function ClassicTransactionFilters({ pendingFilters, setPendingFilters, activeAccounts, activePayees, activeCategories, activeTags, applyFilters, clearFilters }: TransactionFiltersProps) {
+interface Props {
+  pendingFilters: FiltersState
+  setPendingFilters: Dispatch<SetStateAction<FiltersState>>
+  activeAccounts: FilterOption[]
+  activePayees: FilterOption[]
+  activeCategories: FilterOption[]
+  activeTags: FilterOption[]
+  applyFilters: () => void
+  clearFilters: () => void
+}
+
+export type TransactionFiltersProps = Props
+
+export function TransactionFilters({ pendingFilters, setPendingFilters, activeAccounts, activePayees, activeCategories, activeTags, applyFilters, clearFilters }: TransactionFiltersProps) {
   const pendingAccountIds = pendingFilters.account_id ? pendingFilters.account_id.split(',').filter(Boolean) : []
   const pendingPayeeIds = pendingFilters.payee_id ? pendingFilters.payee_id.split(',').filter(Boolean) : []
   const pendingTagIds = pendingFilters.tag_id ? pendingFilters.tag_id.split(',').filter(Boolean) : []
 
   return (
-    <div className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4 space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+    <div className="filter-panel">
+      <div className="filter-fields">
         <FormField label="Type" labelVariant="compact">
           <Select variant="unstyled"
             value={pendingFilters.type}
             onChange={(e) => setPendingFilters((f) => ({ ...f, type: e.target.value as TransactionType | '' }))}
-            className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+            className="filter-select"
             aria-label="Filter by type"
           >
             <option value="">All types</option>
@@ -50,7 +65,7 @@ export function ClassicTransactionFilters({ pendingFilters, setPendingFilters, a
           <Select variant="unstyled"
             value={pendingFilters.category_id}
             onChange={(e) => setPendingFilters((f) => ({ ...f, category_id: e.target.value }))}
-            className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+            className="filter-select"
             aria-label="Filter by category"
           >
             <option value="">All categories</option>
@@ -70,16 +85,16 @@ export function ClassicTransactionFilters({ pendingFilters, setPendingFilters, a
         </FormField>
       </div>
 
-      <div className="flex gap-2 pt-1">
+      <div className="filter-actions">
         <Button variant="unstyled"
           onClick={applyFilters}
-          className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="filter-apply"
         >
           Apply
         </Button>
         <Button variant="unstyled"
           onClick={clearFilters}
-          className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50"
+          className="filter-clear"
         >
           Clear
         </Button>

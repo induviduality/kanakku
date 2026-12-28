@@ -1,5 +1,7 @@
 # Kanakku UI overhaul implementation guide
 
+The Classic PR review refined the implementation architecture. [CSS-first component architecture](component-architecture.md) defines the canonical folder structure, stable semantic CSS contracts and migration order. It supersedes the broad renderer-slot strategy for ordinary components described in the earlier phase notes.
+
 ## 1. Objective and release gates
 
 Make the frontend composable enough to support Classic, Whimsy v1, and subsequent design systems while sharing financial logic, forms, screen patterns, and feature components. The reference export is `design-ideas/whimsy-v1/`.

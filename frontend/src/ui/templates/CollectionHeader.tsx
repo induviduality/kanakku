@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import { ClassicCollectionHeader } from '../../designs/classic/components/ClassicCollectionHeader'
-import { useDesign } from '../../designs/context'
 
 export interface CollectionHeaderProps {
   title: ReactNode
@@ -8,8 +6,11 @@ export interface CollectionHeaderProps {
   variant?: 'standard' | 'compact' | 'budget' | 'wrap'
 }
 
-export function CollectionHeader(props: CollectionHeaderProps) {
-  const { renderers } = useDesign()
-  const View = renderers?.CollectionHeader ?? ClassicCollectionHeader
-  return <View {...props} />
+export function CollectionHeader({ title, actions, variant = 'standard' }: CollectionHeaderProps) {
+  return (
+    <div className="collection-header" data-variant={variant}>
+      <h1 className="collection-title">{title}</h1>
+      {actions}
+    </div>
+  )
 }

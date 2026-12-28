@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import type { FieldLabelVariant } from '../../designs/styles'
-import { useDesign } from '../../designs/context'
+
+export type FieldLabelVariant = 'standard' | 'muted' | 'muted-spaced' | 'compact' | 'caption'
 
 interface FormFieldProps {
   label: ReactNode
@@ -10,10 +10,9 @@ interface FormFieldProps {
 }
 
 export function FormField({ label, htmlFor, labelVariant = 'standard', children }: FormFieldProps) {
-  const { styles } = useDesign()
   return (
-    <div>
-      <label htmlFor={htmlFor} className={styles.fieldLabel[labelVariant]}>{label}</label>
+    <div className="form-field">
+      <label htmlFor={htmlFor} className="form-field-label" data-variant={labelVariant}>{label}</label>
       {children}
     </div>
   )

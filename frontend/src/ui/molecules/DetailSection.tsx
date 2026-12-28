@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
-import { ClassicDetailSection } from '../../designs/classic/components/ClassicDetailSection';
-import { useDesign } from '../../designs/context';
 
 export type DetailSectionProps = { label: string; children: ReactNode }
 
-export function DetailSection(props: DetailSectionProps) {
-  const { renderers } = useDesign()
-  const View = renderers?.DetailSection ?? ClassicDetailSection
-  return <View {...props} />
+
+export function DetailSection({ label, children }: DetailSectionProps) {
+  return (
+    <div className="detail-section">
+      <p className="detail-section-label">{label}</p>
+      {children}
+    </div>
+  )
 }

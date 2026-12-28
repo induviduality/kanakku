@@ -27,16 +27,6 @@ import * as Dialog from '@radix-ui/react-dialog'
 const alternative: Design = {
   ...classicDesign,
   id: 'test-design',
-  styles: {
-    ...classicDesign.styles,
-    input: 'test-input',
-    button: { ...classicDesign.styles.button, primary: 'test-action' },
-    shell: { ...classicDesign.styles.shell, root: 'test-shell' },
-    dialog: {
-      ...classicDesign.styles.dialog,
-      compact: { overlay: 'test-overlay', content: 'test-dialog' },
-    },
-  },
 }
 
 function Draft() {
@@ -82,6 +72,12 @@ describe('design switching', () => {
   it('updates native controls, shell and portaled dialog without remounting the draft', () => {
     const tree = (design: Design) => (
       <DesignProvider design={design}>
+        <style>{`
+          :root[data-design="classic"] .input { border-radius: 4px; }
+          :root[data-design="test-design"] .input { border-radius: 0px; }
+          :root[data-design="classic"] .dialog-content { max-width: 384px; }
+          :root[data-design="test-design"] .dialog-content { max-width: 320px; }
+        `}</style>
         <ApplicationShell isGuest><Draft /></ApplicationShell>
       </DesignProvider>
     )
@@ -90,20 +86,25 @@ describe('design switching', () => {
     fireEvent.change(input, { target: { value: 'Unsubmitted draft' } })
     fireEvent.click(screen.getByRole('button', { name: 'Review draft' }))
     const dialog = screen.getByRole('dialog')
+    expect(getComputedStyle(input).borderRadius).toBe('4px')
+    expect(getComputedStyle(dialog).maxWidth).toBe('384px')
     rerender(tree(alternative))
 
     expect(document.documentElement).toHaveAttribute('data-design', 'test-design')
     expect(input).toHaveValue('Unsubmitted draft')
-    expect(input).toHaveClass('test-input')
+    expect(screen.getByRole('textbox', { name: 'Draft name', hidden: true })).toBe(input)
+    expect(input).toHaveClass('input')
     expect(screen.getByRole('dialog')).toBe(dialog)
-    expect(dialog).toHaveClass('test-dialog')
+    expect(dialog).toHaveClass('dialog-content')
+    expect(getComputedStyle(input).borderRadius).toBe('0px')
+    expect(getComputedStyle(dialog).maxWidth).toBe('320px')
     expect(dialog).toHaveTextContent('Unsubmitted draft')
-    expect(screen.getByRole('button', { name: 'Review draft', hidden: true })).toHaveClass('test-action')
-    expect(document.querySelector('.test-shell')).toContainElement(input)
+    expect(screen.getByRole('button', { name: 'Review draft', hidden: true })).toHaveClass('button')
+    expect(document.querySelector('.application-shell')).toContainElement(input)
 
     rerender(tree(classicDesign))
     expect(document.documentElement).toHaveAttribute('data-design', 'classic')
-    expect(input).toHaveClass('kk-input')
+    expect(input).toHaveClass('input')
     expect(input).toHaveValue('Unsubmitted draft')
     expect(screen.getByRole('dialog')).toBe(dialog)
   })
@@ -217,7 +218,6 @@ describe('design switching', () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const design: Design = {
       ...alternative,
-      styles: { ...alternative.styles, drawer: { ...alternative.styles.drawer, body: 'test-drawer-body' } },
       renderers: { SplitsPage: AlternateSplits, SplitForm: AlternateSplitForm },
     }
     const tree = (selected: Design) => (
@@ -237,7 +237,7 @@ describe('design switching', () => {
     expect(screen.getByText('Alternative split collection')).toBeInTheDocument()
     expect(screen.getByRole('dialog', { name: 'Create Split' })).toBe(dialog)
     expect(screen.getByLabelText('Alternate split notes')).toHaveValue('Unsubmitted dinner split')
-    expect(dialog.querySelector('.test-drawer-body')).toBeTruthy()
+    expect(dialog.querySelector('.drawer-body')).toBeTruthy()
     rerender(tree(classicDesign))
     expect(screen.getByLabelText('Notes')).toHaveValue('Unsubmitted dinner split')
   })
@@ -250,7 +250,6 @@ describe('design switching', () => {
     }
     const design: Design = {
       ...alternative,
-      styles: { ...alternative.styles, toast: { ...alternative.styles.toast, root: 'test-toast' } },
     }
     const tree = (selected: Design) => (
       <DesignProvider design={selected}><ToastProvider><Notify /></ToastProvider></DesignProvider>
@@ -261,7 +260,7 @@ describe('design switching', () => {
     expect(toast).toBeInTheDocument()
     rerender(tree(design))
     expect(screen.getByText('Saved draft').closest('li')).toBe(toast)
-    expect(toast).toHaveClass('test-toast')
+    expect(toast).toHaveClass('toast')
   })
 
 })

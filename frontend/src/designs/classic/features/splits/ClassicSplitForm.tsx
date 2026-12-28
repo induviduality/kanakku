@@ -1,6 +1,6 @@
 import { Plus,X } from 'lucide-react'
 import Autocomplete from '../../../../components/Autocomplete'
-import { DrawerSection } from '../../../../components/Drawer'
+import { DrawerSection } from '../../../../ui/components/overlays/Drawer'
 import { TransactionPicker } from '../../../../components/TransactionPicker'
 import type { SplitFormModel } from '../../../../features/splits/useSplitFormController'
 import { Button } from '../../../../ui/atoms/Button'

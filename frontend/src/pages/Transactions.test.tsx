@@ -19,7 +19,7 @@ vi.mock('@tanstack/react-router', async () => {
 describe('Transactions page', () => {
   it('renders loading state initially', () => {
     const { container } = renderWithQuery(<Transactions />)
-    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
+    expect(container.querySelector('.collection-loading-row')).toBeInTheDocument()
   })
 
   it('renders transaction list', async () => {

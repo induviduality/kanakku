@@ -1,5 +1,5 @@
 import { type Payee } from '../../../../api/payees'
-import { Drawer,DrawerRow,DrawerSection } from '../../../../components/Drawer'
+import { Drawer,DrawerRow,DrawerSection } from '../../../../ui/components/overlays/Drawer'
 
 import type { PayeeDrawerProps } from '../../../../components/drawers/PayeeDrawer'
 

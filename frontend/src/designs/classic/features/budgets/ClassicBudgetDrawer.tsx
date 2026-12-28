@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight,Calendar,Clock } from 'lucide-react'
-import { Drawer } from '../../../../components/Drawer'
+import { Drawer } from '../../../../ui/components/overlays/Drawer'
 import { TransactionDrawer } from '../../../../components/drawers/TransactionDrawer'
 import { BudgetTransactionList } from '../../../../features/budgets/BudgetTransactionList'
 import type { BudgetDrawerModel } from '../../../../features/budgets/useBudgetDrawerController'

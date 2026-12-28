@@ -28,7 +28,7 @@
   }
 
   /* Panel — larger content area, no hover lift */
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-panel {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-panel, .card, .linked-entity) {
     background-color: var(--kk-bg-1);
     border: 1px solid var(--kk-border);
     border-radius: var(--kk-radius-xl);
@@ -40,7 +40,7 @@
   /* ── Buttons ───────────────────────────────────────────────────────── */
 
   /* Primary button — accent gradient */
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-primary {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-primary, .button[data-variant="primary"]) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -58,17 +58,17 @@
     box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.05), var(--kk-shadow-accent);
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-primary:hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-primary, .button[data-variant="primary"]):hover {
     background: linear-gradient(180deg, rgba(167, 139, 250, 0.28), rgba(139, 92, 246, 0.18));
     border-color: rgba(167, 139, 250, 0.6);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-primary:focus-visible {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-primary, .button[data-variant="primary"]):focus-visible {
     outline: 2px solid var(--kk-accent);
     outline-offset: 2px;
   }
 
   /* Ghost button — low-emphasis action */
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-ghost {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-ghost, .button[data-variant="ghost"]) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -85,18 +85,18 @@
     transition: border-color 0.2s, color 0.2s, background-color 0.2s;
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-ghost:hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-ghost, .button[data-variant="ghost"]):hover {
     border-color: var(--kk-border-strong);
     color: var(--kk-fg);
     background-color: var(--kk-bg-2);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-ghost:focus-visible {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-ghost, .button[data-variant="ghost"]):focus-visible {
     outline: 2px solid var(--kk-accent);
     outline-offset: 2px;
   }
 
   /* Destructive button */
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-danger {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-danger, .button[data-variant="destructive"]) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -113,14 +113,14 @@
     transition: background 0.2s, border-color 0.2s;
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-btn-danger:hover {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-btn-danger, .button[data-variant="destructive"]):hover {
     background: rgba(239, 68, 68, 0.18);
     border-color: rgba(239, 68, 68, 0.6);
   }
 
   /* ── Semantic chips / badges ───────────────────────────────────────── */
 
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-chip {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip, .badge) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -132,24 +132,24 @@
     line-height: 1.6;
     white-space: nowrap;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-chip-positive {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-positive, .badge[data-tone="positive"]) {
     background: rgba(34, 197, 94, 0.10);
     color: var(--kk-positive-dim);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-chip-negative {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-negative, .badge[data-tone="negative"]) {
     background: rgba(239, 68, 68, 0.10);
     color: var(--kk-negative-dim);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-chip-warning {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-warning, .badge[data-tone="warning"]) {
     background: rgba(245, 158, 11, 0.10);
     color: var(--kk-warning-dim);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-chip-neutral {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-neutral, .badge[data-tone="neutral"]) {
     background: rgba(255, 255, 255, 0.04);
     color: var(--kk-fg-muted);
     border: 1px solid var(--kk-border);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-chip-accent {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-chip-accent, .badge[data-tone="accent"]) {
     background: var(--kk-accent-subtle);
     color: var(--kk-accent);
   }
@@ -219,7 +219,7 @@
 
   /* ── Form inputs ───────────────────────────────────────────────────── */
 
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-input {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-input, :is(.input, .select, .textarea)[data-variant="default"]) {
     width: 100%;
     height: 38px;
     padding: 0 12px;
@@ -232,13 +232,13 @@
     outline: none;
     transition: border-color 0.2s, background 0.2s;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-input:focus {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-input, :is(.input, .select, .textarea)[data-variant="default"]):focus {
     border-color: rgba(167, 139, 250, 0.5);
     background: var(--kk-bg-3);
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-input::placeholder { color: var(--kk-fg-faint); }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-input, :is(.input, .select, .textarea)[data-variant="default"])::placeholder { color: var(--kk-fg-faint); }
 
-  :where(:root[data-design="classic"], :root:not([data-design])) select.kk-input {
+  :where(:root[data-design="classic"], :root:not([data-design])) select:is(.kk-input, :is(.input, .select, .textarea)[data-variant="default"]) {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -246,12 +246,12 @@
     padding-right: 32px;
     cursor: pointer;
   }
-  :where(:root[data-design="classic"], :root:not([data-design])) select.kk-input option {
+  :where(:root[data-design="classic"], :root:not([data-design])) select:is(.kk-input, :is(.input, .select, .textarea)[data-variant="default"]) option {
     background: var(--kk-bg-3);
     color: var(--kk-fg);
   }
 
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-label {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-label, .form-field-label[data-variant="caption"]) {
     display: block;
     font-size: 11.5px;
     font-weight: 500;
@@ -290,7 +290,7 @@
 
   /* ── Section heading within panels ────────────────────────────────── */
 
-  :where(:root[data-design="classic"], :root:not([data-design])) .kk-section-label {
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.kk-section-label, .detail-section-label) {
     font-size: 10.5px;
     font-weight: 600;
     text-transform: uppercase;
@@ -320,4 +320,213 @@
     color: var(--kk-fg-dim);
     flex-shrink: 0;
   }
+}
+
+/* Semantic component contracts shared by all themes. */
+@layer components {
+  :where(:root[data-design="classic"], :root:not([data-design])) .button[data-variant="solid-primary"] {
+    @apply rounded-md px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .button[data-variant="solid-destructive"] {
+    @apply rounded-md px-4 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .button[data-variant="outline"] {
+    @apply rounded-md px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 hover:bg-gray-50;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-field-label[data-variant="standard"] {
+    @apply block text-sm font-medium text-gray-700;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-field-label[data-variant="muted"] {
+    @apply block text-sm font-medium text-fg-muted;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-field-label[data-variant="muted-spaced"] {
+    @apply block text-sm font-medium text-fg-muted mb-1;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-field-label[data-variant="compact"] {
+    @apply block text-xs font-medium text-gray-600 mb-1;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-field-label[data-variant="caption"] {
+    @apply block mb-1;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button {
+    @apply rounded text-fg-muted transition-colors;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-size="compact"] {
+    @apply p-1;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-size="default"] {
+    @apply p-1.5;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-tone="default"] {
+    @apply hover:text-fg hover:bg-surface-2;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-tone="destructive"] {
+    @apply hover:text-negative-dim hover:bg-negative/10;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-overlay {
+    @apply fixed inset-0 bg-black/40 z-40;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-content[data-variant="compact"] {
+    @apply fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-xl p-6 shadow-lg focus:outline-none;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-content[data-variant="entity"] {
+    @apply fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl shadow-lg focus:outline-none flex flex-col max-h-[90vh];
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-overlay[data-variant="drawer"] {
+    @apply fixed inset-0 z-40 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 duration-200;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-content[data-variant="drawer"] {
+    @apply fixed inset-y-0 right-0 z-50 flex w-full max-w-[480px] flex-col border-l border-border bg-surface-1 shadow-2xl focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right duration-300;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .drawer-header {
+    @apply flex shrink-0 items-center justify-between border-b border-border px-5 py-4;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .drawer-title {
+    @apply text-sm font-semibold text-fg;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .drawer-actions {
+    @apply flex items-center gap-1;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .drawer-close {
+    @apply rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .drawer-close-icon {
+    @apply h-4 w-4;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .drawer-body {
+    @apply flex-1 overflow-y-auto;
+  }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-content:is([data-variant="compact"], [data-variant="entity"]) { background-color: var(--kk-bg-1); }
+}
+
+@layer components {
+ :where(:root[data-design="classic"], :root:not([data-design])) .card[data-align="center"] { @apply text-center; }
+ :where(:root[data-design="classic"], :root:not([data-design])) .transaction-drawer { @apply space-y-6 p-5; }
+}
+
+@layer components {
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-container { @apply md:block md:overflow-x-auto md:rounded-xl md:border md:border-border md:bg-surface-1 md:shadow-sm; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table { @apply w-full md:text-sm; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-header { @apply hidden md:table-header-group bg-surface-2/80 border-b border-border; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-header th { @apply px-3 py-2 text-left font-medium text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-header th[data-align="end"] { @apply text-right; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-header th[data-column="actions"] { @apply w-32; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-body { @apply md:divide-y md:divide-border/60; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row { @apply cursor-pointer md:hover:bg-surface-2/50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row td { @apply md:px-3 md:py-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-date { @apply hidden md:table-cell text-gray-500 whitespace-nowrap; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-description-cell { @apply min-w-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-payee { @apply text-xs text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-amount { @apply font-semibold whitespace-nowrap md:text-right md:font-medium; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-type { @apply hidden md:table-cell; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-type-label { @apply text-xs font-medium; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-account { @apply text-xs text-fg-faint md:text-sm md:text-fg-muted; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-account-arrow { @apply text-fg-faint md:mx-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-mobile-date { @apply md:hidden; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-actions-cell { @apply max-md:mt-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-description { @apply flex items-center gap-1.5 flex-wrap; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-description-text { @apply font-medium text-gray-900 cursor-text max-md:truncate; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .inline-edit { @apply w-full rounded border border-indigo-400 px-2 py-0.5 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-indigo-400; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .action-group { @apply flex gap-1.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-size="row"] { @apply p-1.5 text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-tone="accent"] { @apply hover:text-accent hover:bg-accent/10; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-size="row"][data-tone="destructive"] { @apply hover:text-negative-dim hover:bg-negative/10; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .icon-button[data-size="row"] svg { @apply w-3.5 h-3.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .badge[data-size="small"] { @apply text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row[data-type="expense"] :is(.transaction-amount, .transaction-type-label) { @apply text-red-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row[data-type="income"] :is(.transaction-amount, .transaction-type-label) { @apply text-green-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row[data-type="transfer"] :is(.transaction-amount, .transaction-type-label) { @apply text-blue-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row[data-type="opening_balance"] :is(.transaction-amount, .transaction-type-label) { @apply text-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .badge[data-size="small"] { font-family: inherit; line-height: inherit; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .badge[data-size="small"][data-tone="accent"] { @apply bg-accent/15; }
+  @media (min-width: 768px) {
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-payee[data-editing="true"] { display: none; }
+  }
+  @media (max-width: 767px) {
+    :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table, :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-body { display: block; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .responsive-table-body { @apply space-y-2; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-row { @apply grid rounded-lg border border-gray-200 overflow-hidden p-3; background: var(--kk-bg-1); grid-template-columns: minmax(0, 1fr) auto; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-description-cell { grid-column: 1; grid-row: 1; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-amount { grid-column: 2; grid-row: 1; @apply ml-2; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-account { grid-column: 1; grid-row: 2; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-account-arrow::before,
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-account-arrow::after { content: " "; white-space: pre; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .transaction-actions-cell { grid-column: 1 / -1; grid-row: 3; }
+  }
+}
+
+@layer components {
+  :where(:root[data-design="classic"], :root:not([data-design])) .application-shell { @apply relative z-[2] min-h-svh flex flex-col; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .application-shell[data-guest="false"] { @apply pb-14 md:pb-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .application-shell-body { @apply flex flex-1 min-h-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .application-shell-main { @apply flex-1 min-w-0 overflow-y-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toast { @apply flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg text-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)]; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toast[data-tone="error"] { @apply bg-surface border-negative/30 text-negative-dim; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toast[data-tone="default"] { @apply bg-surface border-border/50 text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toast-description { @apply flex-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toast-close { @apply shrink-0 text-fg-faint hover:text-fg transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toast-viewport { @apply fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-[360px] max-w-[calc(100vw-2rem)]; }
+}
+
+@layer components {
+  :where(:root[data-design="classic"], :root:not([data-design])) .transactions-page { @apply p-4 md:p-6 max-w-5xl mx-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-toolbar { @apply flex flex-wrap gap-2 items-center; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .sort-controls { @apply flex items-center gap-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toolbar-select { @apply rounded border border-gray-300 px-2 py-2 text-sm text-gray-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toolbar-sort-direction { @apply rounded border border-gray-300 px-2.5 py-2 text-sm text-gray-700 hover:bg-gray-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .toolbar-create { @apply rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-loading { @apply space-y-3 py-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-loading-row { @apply h-14; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-summary { @apply mb-2 flex items-center justify-between text-xs text-gray-500; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-summary-values { @apply flex items-center gap-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .summary-inflow { @apply text-green-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .summary-outflow { @apply text-red-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-toggle { @apply rounded-md px-3 py-2 text-sm font-medium border; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-toggle[data-active="true"] { @apply bg-indigo-50 border-indigo-400 text-indigo-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-toggle[data-active="false"] { @apply border-gray-300 text-gray-700 hover:bg-gray-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-panel { @apply mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4 space-y-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-fields { @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-select { @apply w-full rounded border border-gray-300 px-2 py-1.5 text-sm; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-actions { @apply flex gap-2 pt-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-apply { @apply rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .filter-clear { @apply rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .amount-currency { @apply ml-1.5 text-sm font-normal text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-hero-badge { @apply mt-2 flex justify-center; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-hero-date { @apply mt-2 text-xs text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .badge-group { @apply flex flex-wrap gap-1.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .detail-currency { @apply ml-1 text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .detail-reference { @apply text-sm; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .detail-id { @apply text-xs text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .linked-entity { @apply w-full text-left hover:border-accent/40 transition-colors cursor-pointer; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .linked-entity-title { @apply text-sm text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .linked-entity-action { @apply text-xs text-accent mt-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .detail-notes { @apply text-sm text-fg-dim; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .key-value-row { @apply flex items-start justify-between gap-4 py-2.5 border-b border-border last:border-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .key-value-label { @apply text-xs text-fg-muted shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .key-value-value { @apply text-xs text-fg text-right; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-header { @apply flex items-center justify-between mb-6; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-header[data-variant="budget"] { @apply mb-5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-header[data-variant="wrap"] { @apply flex-wrap gap-3 mb-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-title { @apply text-2xl font-bold text-gray-900; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .collection-header[data-variant="compact"] .collection-title { @apply text-xl text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-hero-amount { @apply text-2xl font-bold; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-hero-amount[data-tone="negative"] { @apply text-negative-dim; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-hero-amount[data-tone="accent"] { @apply text-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-hero-amount[data-tone="positive"] { @apply text-positive-dim; }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.toolbar-select, .toolbar-sort-direction) { background-color: var(--kk-bg-1); }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.transaction-hero-amount, .detail-reference, .detail-id, .numeric-text) { font-family: var(--kk-font-mono); font-feature-settings: "zero", "tnum"; font-variant-numeric: tabular-nums; }
+}
+
+:where(:root[data-design="classic"], :root:not([data-design])) .toolbar-select { background-color: var(--kk-bg-1); }
+
+@layer components {
+  :where(:root[data-design="classic"], :root:not([data-design])) .empty-state { @apply text-center py-16 text-fg-muted; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .empty-state-title { @apply text-sm font-medium; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .empty-state-description { @apply text-xs mt-1 text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .empty-state-action { @apply mt-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .skeleton { @apply animate-pulse bg-surface-2 rounded-lg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .pagination { @apply mt-4 flex items-center justify-center gap-2 text-sm flex-wrap; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .pagination-button { @apply flex items-center gap-1 rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .pagination-icon { @apply w-4 h-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .pagination-label { @apply text-gray-500 px-1; }
 }

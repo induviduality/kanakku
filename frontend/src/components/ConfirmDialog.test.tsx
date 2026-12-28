@@ -65,7 +65,7 @@ describe('ConfirmDialog component', () => {
 
     const confirmButton = screen.getByRole('button', { name: /wipe clean/i })
     expect(confirmButton).toBeInTheDocument()
-    expect(confirmButton.className).toContain('bg-red-600')
+    expect(confirmButton).toHaveAttribute('data-variant', 'solid-destructive')
   })
 
   it('triggers onCancel when pressing escape key', async () => {

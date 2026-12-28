@@ -1,3 +1,10 @@
+## UI overhaul — CSS-first component composition, initial slice
+
+- Replaced the JavaScript style map with theme-scoped semantic CSS for native controls, form labels, Radix dialogs/drawers, shell and toast. The generic drawer lives in the overlay library. Shared cards, badges, action groups, detail rows, empty/loading states, pagination and responsive table compose independent of theme registration.
+- Transactions list, toolbar, summary, row, filters, actions, description and detail drawer now compose shared components directly; one row is emitted per transaction on desktop/mobile. Transaction form/picker and the remaining domain and generic renderer wrappers are subsequent work.
+- Production build passes; full unit suite 476 passed/60 failed, identical failure identities to the prior Classic milestone. Changed-file lint reports the existing toast fast-refresh export error only. Focused design-switch, shared overlay and drawer tests pass. Mock financial smoke passes; populated list (22 rows) on both viewports verifies drawer, delete confirmation/cancellation and edit route, with desktop inline-edit cancellation. Mobile inline description double-click still opens the detail drawer as in the previous UI.
+- Compared six screenshots against the pre-change commit using populated May fixtures: five are pixel-identical above threshold 8, and mobile list differs by 0.002%. The wider initial snapshot sample had nine of twelve identical states, with a maximum 0.328% difference on desktop dashboard. No Whimsy theme was introduced.
+
 # UI overhaul — A0 Classic baseline
 
 - Recorded starting commit, existing build/test/lint outcomes and representative desktop/mobile mock screenshots before any refactor (`docs/plans/classic-ui-baseline.md`). Build passes; existing unit suite has 222 failures and mobile tests have one pre-existing 36px target-height failure. Full real-API and detail fixtures are pending for the Classic approval gate.

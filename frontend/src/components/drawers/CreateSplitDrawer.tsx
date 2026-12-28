@@ -1,4 +1,4 @@
-import { Drawer } from '../Drawer'
+import { Drawer } from '../../ui/components/overlays/Drawer'
 import { SplitForm } from '../SplitForm'
 
 interface Props {

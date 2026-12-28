@@ -1,4 +1,3 @@
-import { useDesign } from '../designs/context'
 import * as Toast from '@radix-ui/react-toast'
 import { createContext, useCallback, useContext, useRef, useState } from 'react'
 
@@ -23,7 +22,6 @@ export function useToast() {
 }
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const { styles: { toast: presentation } } = useDesign()
   const [items, setItems] = useState<ToastItem[]>([])
   const counter = useRef(0)
 
@@ -46,18 +44,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             open
             onOpenChange={open => { if (!open) dismiss(item.id) }}
             duration={4000}
-            className={presentation.root + ' ' + presentation.tone[item.variant]}
+            className="toast" data-tone={item.variant}
           >
-            <Toast.Description className={presentation.description}>{item.message}</Toast.Description>
+            <Toast.Description className="toast-description">{item.message}</Toast.Description>
             <Toast.Close
               aria-label="close"
-              className={presentation.close}
+              className="toast-close"
             >
               ✕
             </Toast.Close>
           </Toast.Root>
         ))}
-        <Toast.Viewport className={presentation.viewport} />
+        <Toast.Viewport className="toast-viewport" />
       </Toast.Provider>
     </ToastContext.Provider>
   )

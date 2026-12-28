@@ -1,6 +1,6 @@
 import { ChevronRight,Edit,Trash2 } from 'lucide-react'
 import ConfirmDialog from '../../../../components/ConfirmDialog'
-import { Drawer,DrawerSection } from '../../../../components/Drawer'
+import { Drawer,DrawerSection } from '../../../../ui/components/overlays/Drawer'
 import { SplitForm } from '../../../../components/SplitForm'
 import { TransactionDrawer } from '../../../../components/drawers/TransactionDrawer'
 import { DrawerShareRow } from '../../../../features/splits/DrawerShareRow'
