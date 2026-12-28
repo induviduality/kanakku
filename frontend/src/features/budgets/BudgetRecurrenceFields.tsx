@@ -27,7 +27,7 @@ export function BudgetScheduleFields({ scheduleKind, setScheduleKind, predefined
           onChange={setScheduleKind}
         />
       </div>
-    
+
       {scheduleKind === 'predefined' ? (
         <div>
           <label className={LABEL_CLS}>Repeats</label>

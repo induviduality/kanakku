@@ -30,6 +30,11 @@
 - Fixed missing `expense_date`/`expense_dates` in mock split fixtures and added an empty default earmark mock list, enabling the formerly broken mock views without changing real API behavior.
 - Build passes; changed feature/UI lint has zero errors and three existing hook warnings. Full suite 442 passed/88 failed with zero new failure identities versus A3's full run. Mock goal, subscription and custom recurring budget creation, transaction filters, quarter selection, split list and earmark empty state all passed. Financial route screenshots match prior comparable screens within 0.167% excluding the intentional mock fixture correction.
 
+## UI overhaul — A5 review, reporting and dashboard
+
+- Registered the Classic dashboard layout and loading state, preserving the data owner, period query, summary calculations and widget rendering. Extracted dashboard sections, report cards/widgets, import record fields/rows and bulk actions, duplicate/dispute comparison dialogs and deleted-item rows. Existing report query/grid/editor and portability workflows keep their previous logic.
+- Build and targeted lint pass. The full pre-fixture-update result matches A4 at 442 passed/88 failed; restoring the existing application providers and replacement confirmation to review/report tests gives 28/28 targeted passes. Fourteen desktop/mobile comparisons have a maximum of 0.109% changed pixels at the baseline threshold.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.

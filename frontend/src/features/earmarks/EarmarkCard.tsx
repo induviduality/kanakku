@@ -31,7 +31,7 @@ export function EarmarkCard({ earmark: e, onToggle, onEdit, onDelete }: Props) {
               </p>
             </div>
           </div>
-    
+
           <div className="flex items-center gap-1 shrink-0">
             <Button variant="unstyled"
               onClick={() => onToggle(e.id)}
@@ -56,13 +56,13 @@ export function EarmarkCard({ earmark: e, onToggle, onEdit, onDelete }: Props) {
             </Button>
           </div>
         </div>
-    
+
         {/* Notes if any */}
         {e.notes && (
           <p className="text-xs text-fg-muted mt-3 line-clamp-2">{e.notes}</p>
         )}
       </div>
-    
+
       {/* Footer Tags */}
       <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-border text-[11px]">
         {e.account_name ? (
@@ -75,7 +75,7 @@ export function EarmarkCard({ earmark: e, onToggle, onEdit, onDelete }: Props) {
             General Cash Pool
           </span>
         )}
-    
+
         {e.piggy_bank_name && (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-positive/10 text-positive-dim font-medium">
             <PiggyBank className="w-3 h-3 text-positive" />
@@ -106,7 +106,7 @@ export function EarmarkCard({ earmark: e, onToggle, onEdit, onDelete }: Props) {
               </p>
             </div>
           </div>
-    
+
           <div className="flex items-center gap-1 shrink-0">
             <Button variant="unstyled"
               onClick={() => onToggle(e.id)}

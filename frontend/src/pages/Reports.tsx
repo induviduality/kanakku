@@ -1,41 +1,12 @@
+import { DashboardCard } from '../features/reports/DashboardCard'
 import { CollectionPage } from '../ui/templates/CollectionPage'
 import { Button } from '../ui/atoms/Button'
 import { Input } from '../ui/atoms/Input'
 import { useState } from 'react'
-import { Link } from '@tanstack/react-router'
 import { useGetDashboards, useCreateDashboard, useDeleteDashboard } from '../api/reports'
 import type { Dashboard } from '../api/reports'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { useToast } from '../lib/toast'
-
-function DashboardCard({ dashboard, onDelete }: { dashboard: Dashboard; onDelete: () => void }) {
-  return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 flex flex-col gap-3">
-      <div className="flex items-start justify-between">
-        <div>
-          <h3 className="font-semibold text-gray-900">{dashboard.name}</h3>
-          {dashboard.description && (
-            <p className="text-sm text-gray-500 mt-0.5">{dashboard.description}</p>
-          )}
-        </div>
-        <Button variant="unstyled"
-          onClick={onDelete}
-          className="text-gray-400 hover:text-red-500 text-sm ml-2"
-          aria-label={`Delete dashboard ${dashboard.name}`}
-        >
-          ✕
-        </Button>
-      </div>
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-      <Link
-        to={`/reports/${dashboard.id}` as any}
-        className="inline-flex items-center gap-1 text-sm text-indigo-600 hover:underline font-medium"
-      >
-        Open dashboard →
-      </Link>
-    </div>
-  )
-}
 
 export default function Reports() {
   const { data: dashboards, isLoading } = useGetDashboards()

@@ -46,7 +46,7 @@ export function TransactionFilters({ pendingFilters, setPendingFilters, activeAc
             <option value="transfer">Transfer</option>
           </Select>
         </FormField>
-    
+
         <FormField label="Account" labelVariant="compact">
           <MultiSelect
             label="accounts"
@@ -55,7 +55,7 @@ export function TransactionFilters({ pendingFilters, setPendingFilters, activeAc
             onChange={(ids) => setPendingFilters((f) => ({ ...f, account_id: ids.join(',') }))}
           />
         </FormField>
-    
+
         <FormField label="Payee" labelVariant="compact">
           <MultiSelect
             label="payees"
@@ -64,7 +64,7 @@ export function TransactionFilters({ pendingFilters, setPendingFilters, activeAc
             onChange={(ids) => setPendingFilters((f) => ({ ...f, payee_id: ids.join(',') }))}
           />
         </FormField>
-    
+
         <FormField label="Category" labelVariant="compact">
           <Select variant="unstyled"
             value={pendingFilters.category_id}
@@ -78,7 +78,7 @@ export function TransactionFilters({ pendingFilters, setPendingFilters, activeAc
             ))}
           </Select>
         </FormField>
-    
+
         <FormField label="Tag" labelVariant="compact">
           <MultiSelect
             label="tags"
@@ -88,7 +88,7 @@ export function TransactionFilters({ pendingFilters, setPendingFilters, activeAc
           />
         </FormField>
       </div>
-    
+
       <div className="flex gap-2 pt-1">
         <Button variant="unstyled"
           onClick={applyFilters}
