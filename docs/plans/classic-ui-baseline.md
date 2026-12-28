@@ -90,3 +90,7 @@ Compared the 60 baseline screenshot states directly with A6, which uses the same
 The six design-switch tests cover shell and open portal identity, a replacement financial form renderer, a replacement route renderer with a cached query and fixture mutation, an entire goal form page with an unsaved draft, a replacement page and split form behind a persistent open drawer, and active toast styling. No real alternative design is included. The actual Whimsy implementation must exercise its structural overrides against these same contracts and keep nested controller owners stable when changing presentation.
 
 Artifacts are stored in the session's classic-separation-final screenshot directory and classic-separation-foundation/verified-results.json. Real-API validation is still pending because Docker is unavailable on this host. No backend code, dependency lockfile or Whimsy file changes were made.
+
+## Owner approval
+
+The owner ran the isolated Pi branch preview of the completed Classic refactor and confirmed that it works as expected. Classic is approved for the refactor PR. The owner did not report individual results for the outstanding real-API edge cases. Whimsy work begins after the Classic PR is merged.

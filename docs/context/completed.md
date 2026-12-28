@@ -52,6 +52,10 @@
 - Hoisted full-page transaction, subscription, goal and settings drafts, inline goal/subscription drafts and report widget editor state into their route controllers. Entity drawers mount outside replaceable page views to preserve their controller lifetime. The existing Classic workflows, default design, calendar engine and API contracts remain in place. The accounts query gains an optional enabled flag to preserve inline-form query timing.
 - ESLint boundaries prohibit runtime API access in design implementations and presentation dependencies in feature controllers. Six switching tests verify shell/portal identity, form values, route data and mutations, nested full-page and drawer drafts, and active notifications. All 60 A6 screenshot states compare within 0.005%; final full suite 476 passed/60 failed, zero new failures, build passes and lint is 62 errors/11 warnings with no boundary violations. Mobile and mock workflow results recorded in the baseline report. Real-API validation remains pending.
 
+## Classic approval — Pi branch preview
+
+- The owner ran the branch preview at the Classic separation commit and confirmed the application works as expected. Approved proceeding to the Classic refactor PR; Whimsy implementation starts after merge on a new branch.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.
