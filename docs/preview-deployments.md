@@ -27,7 +27,9 @@ KANAKKU_PREVIEW_PORT_END=19119
 
 Use a stable LAN hostname that your client resolves (e.g. mDNS `raspberrypi.local`
 or a router DNS reservation), rather than a changing DHCP address. Confirm the
-name works on your network first. All-interface binding also publishes to
+name works on your network first (for example, run `ping -4 raspberrypi.local`
+from a Windows laptop and verify that it resolves to the Pi's current LAN IP).
+All-interface binding also publishes to
 other host interfaces; do not port-forward these ports or expose them through
 an external tunnel. Restrict access to trusted devices with firewall/tailnet
 policy as appropriate.
