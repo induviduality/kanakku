@@ -37,7 +37,8 @@ class DeployTest(unittest.TestCase):
         docker = bin_dir / "docker"
         docker.write_text(
             '#!/usr/bin/env bash\n'
-            'if [[ "$*" == *"ps -q"* ]]; then echo container-id; fi\n'
+            'printf "%s\\n" "$*" >> "$HOME/docker-commands"\n'
+            'if [[ "$*" == *"ps -q"* || "$*" == *"ps -a -q"* ]]; then echo container-id; fi\n'
             'exit 0\n'
         )
         docker.chmod(0o755)
@@ -49,8 +50,8 @@ class DeployTest(unittest.TestCase):
         return subprocess.run(["git", "-C", str(repo), *args], check=True,
                               capture_output=True, text=True)
 
-    def deploy(self, scope="all", check=True):
-        return subprocess.run(["bash", str(SCRIPT), "production", scope],
+    def deploy(self, scope="all", check=True, operation="production"):
+        return subprocess.run(["bash", str(SCRIPT), operation, scope],
                               env=self.env, check=check, capture_output=True, text=True)
 
     def test_explicit_fast_forward_preserves_env(self):
@@ -67,6 +68,31 @@ class DeployTest(unittest.TestCase):
         self.git(self.checkout, "switch", "-c", "other")
         self.assertNotEqual(self.deploy(check=False).returncode, 0)
         self.assertFalse((self.root / "deploy-scope").exists())
+
+    def test_status_and_down_scope_do_not_fetch_or_remove_volumes(self):
+        self.deploy("all", operation="production-status")
+        self.deploy("api", operation="production-down")
+        self.deploy("frontend", operation="production-down")
+        self.deploy("all", operation="production-down")
+        commands = (self.root / "docker-commands").read_text().splitlines()
+        self.assertTrue(any(line.endswith(" ps -a") for line in commands))
+        self.assertTrue(any(line.endswith(" stop api worker") for line in commands))
+        self.assertTrue(any(line.endswith(" stop frontend") for line in commands))
+        self.assertTrue(any(line.endswith(" stop") for line in commands))
+        self.assertFalse(any(" down" in line or " --volumes" in line for line in commands))
+        self.assertEqual((self.checkout / "version").read_text(), "1")
+        self.assertFalse((self.root / "deploy-scope").exists())
+
+    def test_up_starts_existing_services_without_fetch(self):
+        self.deploy("all", operation="production-up")
+        self.assertTrue(any(line.endswith(" start") for line in
+                            (self.root / "docker-commands").read_text().splitlines()))
+        self.assertEqual((self.checkout / "version").read_text(), "1")
+
+    def test_redeploy_api_invokes_existing_backend_scope(self):
+        self.deploy("api", operation="production-redeploy")
+        self.assertEqual((self.root / "deploy-scope").read_text().strip(), "backend")
+        self.assertEqual((self.checkout / "version").read_text(), "2")
 
 
 if __name__ == "__main__":

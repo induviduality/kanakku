@@ -81,7 +81,7 @@ restrict,command="/bin/bash /opt/kanakku-deploy/infra/scripts/deploy-ssh.sh" ssh
 ```
 
 Keep existing keys. This key cannot request an interactive shell or forwarding;
-the forced command parses only `kanakku-deploy production <scope>` and
+the forced command parses only `kanakku-deploy production-{up,down,status,redeploy} <scope>` and
 `kanakku-deploy preview-{up,down,status} <branch>`. No shell eval, no arbitrary
 checkout on production, and no automatic deployment based on a push.
 Only deploy branches you trust: Docker builds execute their Dockerfiles/code.
@@ -127,13 +127,21 @@ GitHub → private repo → Actions → **Deploy Kanakku** → Run workflow.
 | `preview-up` | `feature/my-theme` (latest branch commit) |
 | `preview-down` | `feature/my-theme` |
 | `preview-status` | `feature/my-theme` |
-| `production` | `all`, `frontend` or `backend` |
+| `production-status` | `all`, `api` or `frontend` in Production scope |
+| `production-up` | `all`, `api` or `frontend` in Production scope |
+| `production-down` | `all`, `api` or `frontend` in Production scope |
+| `production-redeploy` | `all`, `api` or `frontend` in Production scope |
 
 Choose only the private repo's default branch in the workflow's branch selector.
-Production always fetches **master**, refuses a dirty/diverged checkout, checks
-that the existing production containers are present, and invokes the unchanged
-`redeploy.sh`. Rebuilding containers preserves production volumes, but migrations
-can change the live schema: take a normal backup before production changes.
+Production operations use the existing Compose project. Status lists running and
+stopped containers, down stops containers while preserving volumes, and up starts
+existing containers. The `api` scope includes the API and worker. For status,
+up and down, `all` includes the entire production stack. Redeploy with `all`
+rebuilds the frontend, API and worker using the existing `redeploy.sh`. Redeploy
+fetches **master**, requires a clean, fast-forwardable checkout and running database
+and Redis containers. After stopping the entire stack, run `production-up all`
+before redeploying. Rebuilding preserves production volumes, but migrations can
+change the live schema, so take a normal backup before production changes.
 
 Local use (from a trusted checkout with the appropriate configuration exported)
 is still possible:
@@ -142,7 +150,10 @@ is still possible:
 bash infra/scripts/preview.sh up feature/my-theme
 bash infra/scripts/preview.sh status feature/my-theme
 bash infra/scripts/preview.sh down feature/my-theme
-KANAKKU_PROD_DIR=/path/to/kanakku bash infra/scripts/deploy.sh production all
+KANAKKU_PROD_DIR=/path/to/kanakku bash infra/scripts/deploy.sh production-status all
+KANAKKU_PROD_DIR=/path/to/kanakku bash infra/scripts/deploy.sh production-down all
+KANAKKU_PROD_DIR=/path/to/kanakku bash infra/scripts/deploy.sh production-up all
+KANAKKU_PROD_DIR=/path/to/kanakku bash infra/scripts/deploy.sh production-redeploy api
 ```
 
 See [preview configuration](../../docs/preview-deployments.md) for lifecycle,

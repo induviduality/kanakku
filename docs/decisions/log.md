@@ -8,6 +8,10 @@
 
 **Affects:** `infra/scripts/preview.sh`, `deploy.sh`, `deploy-ssh.sh`, `infra/docker-compose.preview.yml`, `infra/Caddyfile.preview`, `infra/github-actions/` and `docs/preview-deployments.md`.
 
+## Production lifecycle operations
+
+Expose production status, stop, start and redeploy as explicit manual operations with an all/API/frontend scope. API includes the worker. Stop and start act on existing containers to preserve production volumes and allow the same stack to resume. Only redeploy fetches master and invokes the existing app image rebuild script. All scopes refer to the configured production Compose project.
+
 ## 2026-09-04 — Earmarks: declarative soft cash reservations, dashboard available cash, and piggy bank direct funding
 
 **Context:** User requested an "Earmarks" feature allowing specific amounts of money to be earmarked for purposes (e.g. emergency fund, vacation, savings goals) without moving money or recording transactions. Key constraints and rules agreed:

@@ -4,7 +4,8 @@
 - Explicit production fast-forward/redeploy wrapper and allowlisted SSH dispatcher — DONE
 - Private GitHub Actions deployment workflow template + one-time Tailscale/SSH setup docs — DONE
 - Bash syntax validation, actionlint and four lifecycle/production-guard tests (actual Compose config, mock Docker execution) — DONE
-- Pending: end-to-end container startup on Pi, configure the private control repo + Tailscale identity/SSH key, and confirm first real preview smoke test. No production deployment performed.
+- Added production status, stop, start and scoped redeploy commands to the SSH controller and workflow. Local mocked production lifecycle tests pass.
+- Private control repo and restricted Tailscale identity configured. Pending: install the updated controller, set SSH secrets, and confirm first real preview smoke test. No production deployment performed.
 
 # Earmarks Feature Sprint (2026-09-04) — COMPLETE
 

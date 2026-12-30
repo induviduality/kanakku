@@ -16,8 +16,8 @@ set +a
 read -r -a args <<< "${SSH_ORIGINAL_COMMAND:-}"
 [[ "${#args[@]}" == 3 && "${args[0]}" == kanakku-deploy ]] || die "expected kanakku-deploy <operation> <target>"
 case "${args[1]}" in
-    production)
-        case "${args[2]}" in all|frontend|backend) ;; *) die "invalid production target" ;; esac
+    production|production-up|production-down|production-status|production-redeploy)
+        case "${args[2]}" in all|frontend|api|backend) ;; *) die "invalid production target" ;; esac
         ;;
     preview-up|preview-down|preview-status)
         [[ "${args[2]}" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$ ]] || die "invalid preview branch"
