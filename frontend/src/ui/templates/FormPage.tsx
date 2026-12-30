@@ -7,5 +7,5 @@ interface FormPageProps extends PageFrameProps {
 }
 
 export function FormPage({ back, heading, children, ...frame }: FormPageProps) {
-  return <PageFrame {...frame}>{back}{heading}{children}</PageFrame>
+  return <PageFrame {...frame} kind="form">{back}{heading}{children}</PageFrame>
 }

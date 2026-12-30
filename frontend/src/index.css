@@ -18,6 +18,7 @@
 @import "./styles/animations.css";
 @import "./designs/classic/styles/components.css";
 @import "./designs/classic/styles/shared.css";
+@import "./designs/classic/styles/application.css";
 @import "./designs/classic/styles/financial.css";
 
 /* ── Map theme tokens → Tailwind utilities ────────────────────────────

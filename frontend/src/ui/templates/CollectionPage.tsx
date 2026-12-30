@@ -10,7 +10,7 @@ interface CollectionPageProps extends PageFrameProps {
 
 export function CollectionPage({ header, summary, toolbar, pagination, children, ...frame }: CollectionPageProps) {
   return (
-    <PageFrame {...frame}>
+    <PageFrame {...frame} kind="collection">
       {header}
       {summary}
       {toolbar}

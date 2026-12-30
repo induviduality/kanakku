@@ -24,7 +24,7 @@ describe('Imports', () => {
   it('shows loading state', async () => {
     renderWithRouter()
     await waitFor(() => {
-      expect(document.querySelector('.animate-pulse')).toBeInTheDocument()
+      expect(document.querySelector('.imports-loading')).toBeInTheDocument()
     })
   })
 

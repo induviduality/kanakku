@@ -1,3 +1,11 @@
+## UI overhaul — Classic CSS-first refactor completed
+
+- Consolidated the remaining 45 ordinary application renderer slots: reports, reviews, imports, recovery, settings/guest screens, navigation and dashboard widgets. Retired the renderer registry. Only the dashboard layout, its loading/error compositions and decorative backdrop remain design registrations. Shared UI has no domain/theme imports; all feature JSX lives in canonical domain modules or route compositions.
+- Added reusable ImportBatchCard and LLMActivityRow, stable page template and shell contracts, semantic status and navigation state attributes, and theme-provided chart palette tokens. Canonical overlay shell and detail molecules are independent. Added lint boundaries for generic UI and domain presentation.
+- Final production build and the full unit suite retain 476 passes and identical 60 baseline failures. Lint has 60 errors/four warnings with zero new boundary violations. Mobile Playwright retains four passes and the existing login target-size failure. Mock financial, transaction, report, tag and import flows pass.
+- Final 64-state visual sample against Classic: 57 exact above intensity 8, six within 0.199%, and one transient confirmation screenshot differed by 2.557%. Stable selected/confirmed import states captured in both versions show zero pixel difference for all four viewport/state comparisons, with successful API confirmation responses. The prior populated transaction and financial screenshots remain equivalent.
+- Classic refactor is ready for review in PR #9. The owner's Pi preview and approval are the final pre-merge gate before Whimsy.
+
 ## UI overhaul — CSS-first financial domain compositions
 
 - Migrated 45 financial renderer slots across accounts, budgets, categories, earmarks, payees, savings goals, splits, subscriptions and tags into canonical domain modules and route compositions. Extracted reusable AccountRow, BudgetCard, PiggyBankCard, SubscriptionRow, CategoryCard and TagItem with entity data and callbacks. Shared drawer, Card, Badge and ProgressBar provide semantic presentation contracts.

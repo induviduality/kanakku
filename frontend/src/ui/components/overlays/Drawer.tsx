@@ -32,6 +32,3 @@ export function Drawer({ open, onClose, title, children, headerAction }: DrawerP
     </DialogFrame>
   )
 }
-
-export { DetailSection as DrawerSection } from '../../molecules/DetailSection'
-export { KeyValueRow as DrawerRow } from '../../molecules/KeyValueRow'

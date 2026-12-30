@@ -224,14 +224,14 @@ function EarmarkDrawerContent({
             <Button
               type="submit"
               disabled={createEarmarkPending || patchEarmarkPending}
-              className="kk-btn earmark-drawer-action-layout"
+              className="earmark-drawer-action-layout"
             >
               {isEdit ? 'Save changes' : 'Create Earmark'}
             </Button>
             <Button variant="unstyled"
               type="button"
               onClick={onClose}
-              className="kk-btn kk-btn-secondary earmark-drawer-cancel"
+              className="earmark-drawer-cancel"
             >
               Cancel
             </Button>

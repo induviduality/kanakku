@@ -7,6 +7,6 @@ interface MoneyProps extends Omit<ComponentPropsWithRef<'span'>, 'children'> {
   format?: Intl.NumberFormatOptions
 }
 
-export function Money({ value, prefix = '', format, ...props }: MoneyProps) {
-  return <span {...props}>{prefix}{formatMoneyAmount(value, format)}</span>
+export function Money({ value, prefix = '', format, className, ...props }: MoneyProps) {
+  return <span {...props} className={["money", className].filter(Boolean).join(" ")} >{prefix}{formatMoneyAmount(value, format)}</span>
 }

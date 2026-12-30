@@ -1,5 +1,6 @@
-import { ClassicQueryEditor } from '../../designs/classic/features/reports/ClassicQueryEditor'
-import { useDesign } from '../../designs/context'
+import { sql } from '@codemirror/lang-sql'
+import CodeMirror from '@uiw/react-codemirror'
+import { Button } from '../../ui/atoms/Button'
 
 export interface QueryEditorProps {
   value: string
@@ -8,8 +9,31 @@ export interface QueryEditorProps {
   disabled?: boolean
 }
 
-export default function QueryEditor(props: QueryEditorProps) {
-  const { renderers } = useDesign()
-  const View = renderers?.QueryEditor ?? ClassicQueryEditor
-  return <View {...props} />
+export default function QueryEditor({ value, onChange, onRun, disabled }: QueryEditorProps) {
+  return (
+    <div className="query-editor-row">
+      <div className="query-editor-sql-editor" aria-label="SQL editor">
+        <CodeMirror
+          value={value}
+          extensions={[sql()]}
+          onChange={onChange}
+          basicSetup={{ lineNumbers: true, foldGutter: false }}
+          className="query-editor-content"
+          editable={!disabled}
+        />
+      </div>
+      {onRun && (
+        <div className="query-editor-row-end">
+          <Button variant="unstyled"
+            onClick={onRun}
+            disabled={disabled || !value.trim()}
+            className="query-editor-run-query"
+            aria-label="Run query"
+          >
+            Run Query
+          </Button>
+        </div>
+      )}
+    </div>
+  )
 }

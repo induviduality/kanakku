@@ -2,7 +2,8 @@ import { Card } from '../../ui/components/Card'
 import { useSplitDrawerController } from '../../features/splits/useSplitDrawerController'
 import { ChevronRight, Edit, Trash2 } from 'lucide-react'
 import ConfirmDialog from '../../ui/components/overlays/ConfirmDialog'
-import { Drawer, DrawerSection } from '../../ui/components/overlays/Drawer'
+import { Drawer } from '../../ui/components/overlays/Drawer'
+import { DetailSection } from '../../ui/molecules/DetailSection'
 import { SplitForm } from '../forms/SplitForm'
 import { TransactionDrawer } from './TransactionDrawer'
 import { DrawerShareRow } from '../splits/DrawerShareRow'
@@ -87,7 +88,7 @@ function SplitDrawerContent({
                 <span className="muted-caption">Total expense</span>
                 <span className="numeric-text small-heading">₹{fmt(totalAmount)}</span>
               </div>
-              <hr className="kk-divider" />
+              <hr className="separator" />
               <div className="label-value-line">
                 <span className="muted-caption">Your net expense</span>
                 <span className="numeric-text split-drawer-text">₹{fmt(netExpense)}</span>
@@ -95,7 +96,7 @@ function SplitDrawerContent({
             </Card>
 
             {/* Shares */}
-            <DrawerSection label="Shares">
+            <DetailSection label="Shares">
               <Card >
                 {split.shares.map(share => (
                   <DrawerShareRow
@@ -112,13 +113,13 @@ function SplitDrawerContent({
                   />
                 ))}
               </Card>
-            </DrawerSection>
+            </DetailSection>
 
             {/* Notes (only if present — it doubles as the drawer title too) */}
             {split.notes && (
-              <DrawerSection label="Notes">
+              <DetailSection label="Notes">
                 <p className="detail-notes">{split.notes}</p>
-              </DrawerSection>
+              </DetailSection>
             )}
 
             {/* Metadata accordion */}

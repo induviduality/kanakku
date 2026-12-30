@@ -37,6 +37,35 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/ui/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': ['error', {
+        paths: [
+          { name: '@tanstack/react-query', message: 'Query financial data in feature controllers.' },
+        ],
+        patterns: [
+          { group: ['**/api/**', '**/features/**', '**/designs/**', '**/lib/api-client', '**/lib/period-context'], message: 'Shared UI must remain domain and theme independent.' },
+        ],
+      }],
+    },
+  },
+  {
+    files: ['src/components/*/**/*.tsx', 'src/pages/**/*.tsx'],
+    ignores: ['**/*.test.tsx', 'src/pages/Dashboard.tsx'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': ['error', {
+        paths: [
+          { name: '@tanstack/react-query', allowTypeImports: true, message: 'Fetch and mutate in feature controllers.' },
+        ],
+        patterns: [
+          { group: ['**/api/**', '**/lib/api-client'], allowTypeImports: true, message: 'Domain presentation receives data and actions from controllers.' },
+          { group: ['**/designs/**'], message: 'Composition uses semantic classes; only structural layout registration selects a theme renderer.' },
+        ],
+      }],
+    },
+  },
+  {
     files: ['src/features/**/use*Controller.ts', 'src/ui/**/use*Controller.ts'],
     rules: {
       '@typescript-eslint/no-restricted-imports': ['error', {

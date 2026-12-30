@@ -108,7 +108,8 @@ describe('CashFlowChart', () => {
   })
 })
 
-import { formatINR, CustomTooltip } from './CashFlowChart'
+import { CustomTooltip } from './CashFlowChart'
+import { formatINR } from '../../features/dashboard/cashFlowChartModel'
 
 describe('CashFlowChart helpers', () => {
   it('formatINR formats currency correctly', () => {

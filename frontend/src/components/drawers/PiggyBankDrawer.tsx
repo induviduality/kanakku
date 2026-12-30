@@ -3,7 +3,9 @@ import { Card } from '../../ui/components/Card'
 import { usePiggyBankDrawerController } from '../../features/piggy-banks/usePiggyBankDrawerController'
 import { Trash2 } from 'lucide-react'
 import ConfirmDialog from '../../ui/components/overlays/ConfirmDialog'
-import { Drawer, DrawerRow, DrawerSection } from '../../ui/components/overlays/Drawer'
+import { Drawer } from '../../ui/components/overlays/Drawer'
+import { KeyValueRow } from '../../ui/molecules/KeyValueRow'
+import { DetailSection } from '../../ui/molecules/DetailSection'
 import { ContributionList } from '../piggy-banks/ContributionList'
 import type { PiggyBankDrawerModel } from '../../features/piggy-banks/usePiggyBankDrawerController'
 import { Button } from '../../ui/atoms/Button'
@@ -62,32 +64,32 @@ function PiggyBankDrawerContent({
           </Card>
 
           {/* Details */}
-          <DrawerSection label="Details">
+          <DetailSection label="Details">
             <Card >
-              <DrawerRow label="Currency" value={pig.currency} />
-              <DrawerRow
+              <KeyValueRow label="Currency" value={pig.currency} />
+              <KeyValueRow
                 label="Progress"
                 value={<span className="numeric-text">{pig.progress_pct.toFixed(1)}%</span>}
               />
               {parseFloat(pig.amount_from_transactions || '0') > 0 && (
-                <DrawerRow
+                <KeyValueRow
                   label="From transactions"
                   value={<span className="numeric-text">₹{parseFloat(pig.amount_from_transactions || '0').toLocaleString('en-IN')}</span>}
                 />
               )}
               {parseFloat(pig.amount_from_earmarks || '0') > 0 && (
-                <DrawerRow
+                <KeyValueRow
                   label="From earmarks"
                   value={<span className="numeric-text piggy-bank-drawer-text-accent">₹{parseFloat(pig.amount_from_earmarks || '0').toLocaleString('en-IN')} 🏷️</span>}
                 />
               )}
-              {pig.target_date && <DrawerRow label="Target date" value={pig.target_date} />}
-              {pig.notes && <DrawerRow label="Notes" value={pig.notes} />}
+              {pig.target_date && <KeyValueRow label="Target date" value={pig.target_date} />}
+              {pig.notes && <KeyValueRow label="Notes" value={pig.notes} />}
             </Card>
-          </DrawerSection>
+          </DetailSection>
 
           {/* Contributions */}
-          <DrawerSection label={`Contributions (${contributions.length})`}>
+          <DetailSection label={`Contributions (${contributions.length})`}>
             {contribLoading ? (
               <div className="piggy-bank-drawer-loading" />
             ) : contributions.length === 0 ? (
@@ -95,7 +97,7 @@ function PiggyBankDrawerContent({
             ) : (
               <ContributionList contributions={contributions} onRemove={setRemoveTarget} variant="drawer" />
             )}
-          </DrawerSection>
+          </DetailSection>
 
           {/* Danger zone */}
           <div className="piggy-bank-drawer-content-bordered">

@@ -2,7 +2,7 @@ import { Card } from '../../ui/components/Card'
 import { useSplitFormController } from '../../features/splits/useSplitFormController'
 import { Plus, X } from 'lucide-react'
 import Autocomplete from '../../ui/components/selection/Autocomplete'
-import { DrawerSection } from '../../ui/components/overlays/Drawer'
+import { DetailSection } from '../../ui/molecules/DetailSection'
 import { TransactionPicker } from '../transactions/TransactionPicker'
 import type { SplitFormModel } from '../../features/splits/useSplitFormController'
 import { Button } from '../../ui/atoms/Button'
@@ -98,7 +98,7 @@ function SplitFormContent({
   return (
     <div className="drawer-content">
       {/* 1 — Expenses */}
-      <DrawerSection label="Expenses">
+      <DetailSection label="Expenses">
         {/* Selected expenses — always visible, in both create and edit mode */}
         {selectedExpenseIds.length > 0 && (
           <div className="selection-panel">
@@ -144,10 +144,10 @@ function SplitFormContent({
             />
           </div>
         )}
-      </DrawerSection>
+      </DetailSection>
 
       {/* 2 — Shares */}
-      <DrawerSection label="Shares">
+      <DetailSection label="Shares">
         <div className="content-stack">
           {/* Your share — always first, non-removable */}
           <Card className="compact-stack">
@@ -301,7 +301,7 @@ function SplitFormContent({
         >
           <Plus className="icon-standard-alt" /> Add payee
         </Button>
-      </DrawerSection>
+      </DetailSection>
 
       {/* 3 — Balance indicator (only shown once an expense is selected) */}
       {selectedExpenseIds.length > 0 && (
@@ -332,10 +332,10 @@ function SplitFormContent({
         </div>
       )}
 
-      {submitError && <p role="alert" className="split-form-text-danger-text-sm-text-negative-dim">{submitError}</p>}
+      {submitError && <p role="alert" className="split-form-submit-error">{submitError}</p>}
 
       {/* 4 — Notes */}
-      <DrawerSection label="Notes">
+      <DetailSection label="Notes">
         <Input
           type="text"
           value={notes}
@@ -343,7 +343,7 @@ function SplitFormContent({
           placeholder="e.g. Goa trip dinner, May 28"
           aria-label="Notes"
         />
-      </DrawerSection>
+      </DetailSection>
 
       {/* 5 — CTA */}
       <div className="split-form-submit-actions">

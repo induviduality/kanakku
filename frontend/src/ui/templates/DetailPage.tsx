@@ -7,5 +7,5 @@ interface DetailPageProps extends PageFrameProps {
 }
 
 export function DetailPage({ back, heading, children, ...frame }: DetailPageProps) {
-  return <PageFrame {...frame}>{back}{heading}{children}</PageFrame>
+  return <PageFrame {...frame} kind="detail">{back}{heading}{children}</PageFrame>
 }

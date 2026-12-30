@@ -1,37 +1,37 @@
 import { INR_FORMAT, PCT_FORMAT } from '../../../features/dashboard/dashboardFormats'
-import { RecentTransactions, BudgetSummaryList, SavingsGoalList, PendingSplits, AccountBalances } from '../../../features/dashboard/DashboardWidgets'
+import { RecentTransactions, BudgetSummaryList, SavingsGoalList, PendingSplits, AccountBalances } from '../../../components/dashboard/DashboardWidgets'
 import { Link } from '@tanstack/react-router'
 import CashFlowChart from '../../../components/dashboard/CashFlowChart'
 import { Skeleton } from '../../../ui/atoms/Skeleton'
 import { WidgetPanel } from '../../../ui/components/WidgetPanel'
-import { BalanceCard, StatCard } from '../../../features/dashboard/SummaryCards'
+import { BalanceCard, StatCard } from '../../../components/dashboard/SummaryCards'
 import type { DashboardViewProps } from '../../../features/dashboard/dashboardModel'
 
 export function DashboardSkeleton() {
   return (
-    <div className="p-4 md:p-6 space-y-6">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}
+    <div className="dashboard-skeleton-stack">
+      <div className="dashboard-skeleton-grid">
+        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="dashboard-skeleton-statistic" />)}
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Skeleton className="h-72" />
-        <Skeleton className="h-72" />
+      <div className="two-column-content">
+        <Skeleton className="dashboard-skeleton-chart" />
+        <Skeleton className="dashboard-skeleton-chart" />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Skeleton className="h-48" />
-        <Skeleton className="h-48" />
+      <div className="two-column-content">
+        <Skeleton className="dashboard-skeleton-secondary-widget" />
+        <Skeleton className="dashboard-skeleton-secondary-widget" />
       </div>
     </div>
   )
 }
 
 export function DashboardError() {
-  return <div className="p-6 text-center text-negative-dim">Failed to load dashboard. Please refresh.</div>
+  return <div className="dashboard-error-text">Failed to load dashboard. Please refresh.</div>
 }
 
 function Section({ title, linkTo, linkLabel, children }: { title: string; linkTo?: string; linkLabel?: string; children: React.ReactNode }) {
   return (
-    <WidgetPanel title={title} action={linkTo && <Link to={linkTo} className="text-xs text-accent hover:text-accent-dim transition-colors">{linkLabel ?? 'View all →'}</Link>}>
+    <WidgetPanel title={title} action={linkTo && <Link to={linkTo} className="section-action">{linkLabel ?? 'View all →'}</Link>}>
       {children}
     </WidgetPanel>
   )
@@ -49,10 +49,10 @@ export function ClassicDashboard({ data, summary, label, dashboardParams, isFetc
   const { inflow, outflow, netWorth, cash, owed, savingsRateDelta, totalEarmarked, availableCash, isOvercommitted } = summary
 
   return (
-    <div className={`p-4 md:p-6 space-y-6 max-w-5xl mx-auto transition-opacity duration-200 ${isFetching ? 'opacity-50' : 'opacity-100'}`}>
+    <div className={`dashboard-layout ${isFetching ? "dashboard-fetching" : "dashboard-ready"}`}>
 
       {/* Row 1 — summary stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <div className="dashboard-summary-grid">
         <BalanceCard
           hidden={balanceHidden}
           onToggleHidden={onToggleBalance}
@@ -74,7 +74,7 @@ export function ClassicDashboard({ data, summary, label, dashboardParams, isFetc
       </div>
 
       {/* Row 2 — recent transactions + budgets */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="two-column-content">
         <Section title="Recent Transactions" linkTo="/transactions">
           <RecentTransactions items={data.recent_transactions} />
         </Section>
@@ -85,7 +85,7 @@ export function ClassicDashboard({ data, summary, label, dashboardParams, isFetc
       </div>
 
       {/* Row 3 — savings goals + pending splits */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="two-column-content">
         <Section title="Savings Goals" linkTo="/piggy-banks">
           <SavingsGoalList items={data.piggy_banks_summary} />
         </Section>

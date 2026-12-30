@@ -1,3 +1,4 @@
+import { Badge, type BadgeTone } from '../../ui/atoms/Badge'
 import { useDrawerShareRowController } from '../../features/splits/useDrawerShareRowController'
 import { ChevronRight } from 'lucide-react'
 import type { SplitShareStatus } from '../../api/splits'
@@ -16,10 +17,10 @@ export function DrawerShareRow(props: Parameters<typeof useDrawerShareRowControl
   return <DrawerShareRowContent {...model} />
 }
 
-const STATUS_CLS: Record<SplitShareStatus, string> = {
-  pending:  'kk-chip kk-chip-warning',
-  settled:  'kk-chip kk-chip-positive',
-  forgiven: 'kk-chip kk-chip-neutral',
+const STATUS_TONE: Record<SplitShareStatus, BadgeTone> = {
+  pending:  'warning',
+  settled:  'positive',
+  forgiven: 'neutral',
 }
 
 function DrawerShareRowContent({
@@ -77,7 +78,7 @@ function DrawerShareRowContent({
         <p className="row-title">{payeeName}</p>
         <div className="drawer-share-row-row">
           <span className="numeric-text faint-caption">₹{fmt(share.amount)}</span>
-          {!isOwnShare && <span className={STATUS_CLS[share.status]}>{share.status}</span>}
+          {!isOwnShare && <Badge tone={STATUS_TONE[share.status]}>{share.status}</Badge>}
           <ChevronRight className={`drawer-share-row-text ${isExpanded ? "drawer-share-row-content-active" : ""}`} />
         </div>
       </Button>

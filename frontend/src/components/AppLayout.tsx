@@ -1,6 +1,6 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
 import { useDesign } from '../designs/context'
-import { ApplicationShell } from '../designs/ApplicationShell'
+import { ApplicationShell } from './layout/ApplicationShell'
 import AuthGuard from './AuthGuard'
 import { PeriodProvider } from '../lib/period-context'
 import { ToastProvider } from '../lib/toast'

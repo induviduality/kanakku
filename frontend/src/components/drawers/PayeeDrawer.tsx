@@ -1,7 +1,9 @@
 import { Badge } from '../../ui/atoms/Badge'
 import { Card } from '../../ui/components/Card'
 import type { Payee } from '../../api/payees'
-import { Drawer, DrawerRow, DrawerSection } from '../../ui/components/overlays/Drawer'
+import { Drawer } from '../../ui/components/overlays/Drawer'
+import { KeyValueRow } from '../../ui/molecules/KeyValueRow'
+import { DetailSection } from '../../ui/molecules/DetailSection'
 
 interface Props {
   payee: Payee | null
@@ -24,7 +26,7 @@ export function PayeeDrawer({ payee, onClose }: PayeeDrawerProps) {
         <div className="drawer-content">
           {/* Hero */}
           <Card className="payee-drawer-row">
-            <div className="kk-icon-box payee-drawer-content">
+            <div className="icon-box payee-drawer-content">
               <span className="payee-drawer-title">
                 {payee.name.charAt(0).toUpperCase()}
               </span>
@@ -36,22 +38,22 @@ export function PayeeDrawer({ payee, onClose }: PayeeDrawerProps) {
           </Card>
 
           {/* Details */}
-          <DrawerSection label="Details">
+          <DetailSection label="Details">
             <Card >
-              <DrawerRow label="Type" value={TYPE_LABEL[payee.type]} />
-              <DrawerRow label="Status" value={payee.is_active ? 'Active' : 'Inactive'} />
-              {payee.notes && <DrawerRow label="Notes" value={payee.notes} />}
-              <DrawerRow
+              <KeyValueRow label="Type" value={TYPE_LABEL[payee.type]} />
+              <KeyValueRow label="Status" value={payee.is_active ? 'Active' : 'Inactive'} />
+              {payee.notes && <KeyValueRow label="Notes" value={payee.notes} />}
+              <KeyValueRow
                 label="Added"
                 value={new Date(payee.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
               />
             </Card>
-          </DrawerSection>
+          </DetailSection>
 
           {payee.default_category_ids.length > 0 && (
-            <DrawerSection label="Default categories">
+            <DetailSection label="Default categories">
               <p className="faint-caption">{payee.default_category_ids.length} configured</p>
-            </DrawerSection>
+            </DetailSection>
           )}
         </div>
       )}

@@ -837,3 +837,7 @@ Move ordinary generic and transaction renderers into canonical modules and retir
 ## CSS-first financial domain compositions
 
 Canonical domain components consume independent controller data and callback contracts. Financial collections use independent row/card presentations; their shared shell and form primitives stay in the UI library. Progress bars and balance/status tones are semantic data attributes; user-selected entity colors remain dynamic data. Theme tests now verify ordinary financial components remain mounted while the document theme changes.
+
+## Classic CSS-first architecture completion
+
+Retire the application-wide renderer registry once ordinary shared and domain compositions have canonical implementations. Keep the dashboard and decorative backdrop as explicit structural design variants. The stable root theme scope controls all ordinary visual contracts, including chart series colors and semantic status attributes. A shared page-frame kind and canonical application shell provide stable mounting and responsive styling across themes. Enforce domain and theme independence for generic UI and separate fetching from presentation with lint boundaries.

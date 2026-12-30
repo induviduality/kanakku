@@ -73,7 +73,7 @@ function SplitDetailPageContent({
       </div>
 
       {split.notes && (
-        <p className="split-detail-text-text-sm-text-fg-muted">Notes: {split.notes}</p>
+        <p className="split-detail-notes">Notes: {split.notes}</p>
       )}
     </DetailPage>
   )

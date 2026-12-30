@@ -2,7 +2,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderWithQuery } from '../../../test/render-utils'
-import { Drawer, DrawerSection, DrawerRow } from './Drawer'
+import { Drawer } from './Drawer'
+import { KeyValueRow } from '../../molecules/KeyValueRow'
+import { DetailSection } from '../../molecules/DetailSection'
 
 describe('Drawer component', () => {
   it('renders Drawer when open is true', () => {
@@ -42,20 +44,20 @@ describe('Drawer component', () => {
     expect(onClose).toHaveBeenCalledOnce()
   })
 
-  it('renders DrawerSection properly', () => {
+  it('renders DetailSection properly', () => {
     renderWithQuery(
-      <DrawerSection label="Section Label">
+      <DetailSection label="Section Label">
         <p>Section Content</p>
-      </DrawerSection>
+      </DetailSection>
     )
     
     expect(screen.getByText('Section Label')).toBeInTheDocument()
     expect(screen.getByText('Section Content')).toBeInTheDocument()
   })
 
-  it('renders DrawerRow properly', () => {
+  it('renders KeyValueRow properly', () => {
     renderWithQuery(
-      <DrawerRow label="Row Label" value="Row Value" />
+      <KeyValueRow label="Row Label" value="Row Value" />
     )
     
     expect(screen.getByText('Row Label')).toBeInTheDocument()

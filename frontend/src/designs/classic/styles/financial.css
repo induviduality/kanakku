@@ -1,22 +1,15 @@
 /* Semantic component contracts for financial screens. */
 @layer utilities {
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-list-loading { @apply h-8 animate-pulse rounded bg-surface-2; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .faint-caption { @apply text-xs text-fg-faint; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-list-scroll-area { @apply divide-y divide-border p-0 overflow-hidden; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-list-heading-row { @apply flex items-center justify-between px-4 py-3; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-list-text { @apply text-sm font-medium text-fg; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .inline-content { @apply flex items-center gap-2; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .detail-currency { @apply ml-1 text-fg-faint; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-panel-content { @apply mt-4 pl-4 border-l-2 border-indigo-100; }
   :where(:root[data-design="classic"], :root:not([data-design])) .compact-heading-row { @apply flex items-center justify-between mb-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-panel-payment-methods { @apply text-sm font-medium text-gray-600; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-panel-add-payment-method { @apply p-1 rounded text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .icon-standard { @apply w-4 h-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .secondary-caption { @apply text-xs text-gray-400; }
   :where(:root[data-design="classic"], :root:not([data-design])) .action-icon-delete { @apply p-1.5 rounded text-fg-muted hover:text-negative-dim hover:bg-negative/10 transition-colors; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .form-stack { @apply space-y-4; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .field-control-focus { @apply mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .field-label-standard { @apply block text-sm font-medium text-gray-700; }
   :where(:root[data-design="classic"], :root:not([data-design])) .payment-methods-panel-text { @apply text-gray-400 font-normal; }
   :where(:root[data-design="classic"], :root:not([data-design])) .form-actions { @apply flex justify-end gap-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .action-cancel { @apply text-sm text-gray-500 hover:text-gray-700; }
@@ -29,16 +22,12 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-schedule-fields-action-inactive { @apply text-gray-600 border-gray-300 hover:border-indigo-400; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-schedule-fields-row-centered { @apply mt-1 flex items-center gap-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-schedule-fields-budget-custom-days { @apply w-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .secondary-text { @apply text-sm text-gray-500; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-schedule-fields-caption { @apply mt-1.5 text-xs text-indigo-600 font-medium; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-scroll-area { @apply p-0 overflow-hidden; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-action { @apply w-full flex items-center justify-between px-4 py-3 gap-3 text-left hover:bg-surface-2/60 transition-colors; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-action-active { @apply border-b border-border; }
   :where(:root[data-design="classic"], :root:not([data-design])) .shrinkable-content { @apply min-w-0; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .row-title { @apply text-sm font-medium text-fg truncate; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .faint-caption-spaced { @apply text-xs text-fg-faint mt-0.5; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-text-active { @apply text-accent; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .faint-text { @apply text-fg-faint; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-text { @apply text-sm font-semibold text-fg shrink-0; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-card { @apply p-0 overflow-hidden divide-y divide-border/50; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-transaction-list-heading-row { @apply flex items-center justify-between px-4 py-3 hover:bg-surface-2/50 cursor-pointer transition-colors; }
@@ -48,10 +37,7 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .flexible-content { @apply flex-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .category-fields-icon-emoji { @apply block text-sm font-medium text-fg-muted mb-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .drawer-content { @apply space-y-6 p-5; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .content-stack { @apply space-y-3; }
   :where(:root[data-design="classic"], :root:not([data-design])) .account-drawer-heading-row { @apply flex items-start justify-between; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .field-control { @apply mt-1; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .muted-caption { @apply text-xs text-fg-muted; }
   :where(:root[data-design="classic"], :root:not([data-design])) .account-drawer-title { @apply text-2xl font-bold mt-0.5; }
   :where(:root[data-design="classic"], :root:not([data-design])) .account-drawer-text-inactive { @apply text-fg; }
   :where(:root[data-design="classic"], :root:not([data-design])) .account-drawer-action { @apply cursor-pointer transition-opacity disabled:opacity-50; }
@@ -130,10 +116,8 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .split-drawer-edit-split { @apply rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-accent; }
   :where(:root[data-design="classic"], :root:not([data-design])) .icon-standard-alt { @apply h-4 w-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-drawer-delete-split { @apply rounded p-1.5 text-fg-muted transition-colors hover:bg-surface-2 hover:text-negative-dim; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .compact-stack { @apply space-y-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .label-value-line { @apply flex justify-between; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-drawer-text { @apply text-sm font-semibold text-negative-dim; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .detail-notes { @apply text-sm text-fg-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-drawer-content { @apply border-t border-border pt-3; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-drawer-action { @apply flex w-full items-center justify-between text-xs text-fg-muted hover:text-fg transition-colors; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-drawer-content-layout { @apply w-3.5 h-3.5 transition-transform; }
@@ -170,10 +154,8 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-row { @apply flex min-w-0 flex-1 items-baseline gap-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-caption { @apply shrink-0 text-xs text-fg-muted tabular-nums; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-text { @apply min-w-0 truncate text-sm text-fg; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .row-content { @apply min-w-0 flex-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-loading { @apply h-3.5 w-36 animate-pulse rounded bg-surface-3; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-row-centered-fixed { @apply flex shrink-0 items-center gap-2; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .body-text { @apply text-sm; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-text-active { @apply text-positive-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-text-inactive { @apply text-fg; }
   :where(:root[data-design="classic"], :root:not([data-design])) .txn-row-action { @apply rounded p-1 text-fg-muted hover:text-negative-dim; }
@@ -181,12 +163,10 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .selection-panel { @apply rounded-lg border border-border bg-surface overflow-hidden; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-heading-row { @apply flex items-center justify-between bg-surface-2 px-3 py-2 text-xs; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-text { @apply text-fg-muted; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .content-title { @apply font-medium text-fg; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-add-expense { @apply inline-flex items-center gap-1 text-xs text-accent hover:underline; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-add-expense-active { @apply mt-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-icon { @apply h-3.5 w-3.5; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-stack { @apply mt-2 space-y-2; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .content-heading-row { @apply flex items-center justify-between; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-caption { @apply text-xs font-medium text-fg-muted; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-done { @apply text-xs text-fg-muted hover:underline; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-not-part-of-this { @apply flex cursor-pointer items-center gap-1.5 text-xs text-fg-muted; }
@@ -198,7 +178,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-amount-owed { @apply mb-1 block text-xs text-fg-muted; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-caption-small { @apply mb-1 text-xs text-fg-muted; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-link-payments { @apply text-xs text-positive-dim hover:underline; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .danger-caption { @apply text-xs text-negative-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-add-payee { @apply mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-stack-layout { @apply space-y-1.5; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-heading-row-centered-small { @apply flex items-center justify-between text-xs; }
@@ -211,7 +190,7 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-content-active-layout { @apply bg-negative; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-content-inactive { @apply bg-warning; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-text-danger { @apply font-medium text-negative-dim; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .split-form-text-danger-text-sm-text-negative-dim { @apply text-sm text-negative-dim; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .split-form-submit-error { @apply text-sm text-negative-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-submit-actions { @apply flex gap-3 pt-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-cancel { @apply flex-1 justify-center; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-form-action { @apply flex-1 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/90 disabled:opacity-50; }
@@ -241,10 +220,7 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-icon { @apply w-3 h-3; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-cell-right { @apply py-3 px-4 text-sm text-right; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-stack { @apply text-xs text-fg-faint space-y-0.5 mt-0.5; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-text-positive { @apply text-positive-dim; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-text-layout { @apply text-warning-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-cell-center { @apply py-3 px-4 text-center; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-caption { @apply inline-block rounded-full px-2 py-0.5 text-xs font-medium; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-cell-layout { @apply py-3 px-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-list { @apply mb-2 space-y-0.5; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-row-layout { @apply flex flex-wrap gap-2; }
@@ -260,7 +236,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .inline-actions { @apply flex gap-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-cancel { @apply flex-1 rounded-md border border-border px-3 py-1.5 text-sm text-fg; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-action-layout { @apply flex-1 rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .muted-body { @apply text-sm text-fg-muted; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-set-to-full-remaining { @apply text-xs text-accent hover:underline mt-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .detail-share-row-action-bordered-surface { @apply flex-1 rounded-md border border-border bg-surface-3 px-3 py-1.5 text-sm font-medium disabled:opacity-50; }
   :where(:root[data-design="classic"], :root:not([data-design])) .drawer-share-row-content { @apply border-b border-border last:border-0; }
@@ -307,7 +282,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .split-card-row-layout { @apply mt-3 flex flex-wrap gap-1.5; }
   :where(:root[data-design="classic"], :root:not([data-design])) .accounts-content { @apply p-6 max-w-4xl mx-auto; }
   :where(:root[data-design="classic"], :root:not([data-design])) .form-submit-action { @apply rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .muted-text { @apply text-gray-500; }
   :where(:root[data-design="classic"], :root:not([data-design])) .accounts-panel { @apply border border-gray-200 rounded-lg; }
   :where(:root[data-design="classic"], :root:not([data-design])) .accounts-heading-row { @apply flex items-center justify-between p-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .accounts-row { @apply cursor-pointer flex-1 min-w-0 mr-3; }
@@ -318,7 +292,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .accounts-active { @apply text-sm text-gray-700; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-detail-text { @apply p-6 text-gray-500; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-detail-text-danger { @apply p-6 text-red-500; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .collection-page-standard { @apply p-6 max-w-3xl mx-auto; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-detail-row { @apply flex items-center gap-3 mb-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .action-link { @apply text-sm text-indigo-600 hover:underline; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-detail-heading { @apply text-2xl font-bold text-gray-900 mb-1; }
@@ -334,7 +307,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-form-heading { @apply text-2xl font-bold text-gray-900 mb-6; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-form-row { @apply flex gap-4 mt-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-form-label { @apply flex items-center gap-1.5 cursor-pointer text-sm; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .form-error { @apply text-sm text-red-600; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-form-row-layout { @apply flex gap-3 pt-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budget-form-action { @apply rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50; }
   :where(:root[data-design="classic"], :root:not([data-design])) .delete-scope-dialog-overlay { @apply fixed inset-0 z-50 flex items-center justify-center bg-black/40; }
@@ -347,9 +319,7 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .budgets-panel { @apply border border-gray-200 rounded-lg p-4 shadow-sm cursor-pointer hover:border-indigo-200 transition-colors; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budgets-heading-row { @apply flex items-start justify-between mb-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budgets-text { @apply font-semibold text-gray-900; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .compact-actions { @apply flex gap-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .budgets-caption { @apply text-right text-xs text-gray-500 mt-1; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .collection-page-responsive { @apply p-4 md:p-6 max-w-3xl mx-auto; }
   :where(:root[data-design="classic"], :root:not([data-design])) .categories-action { @apply disabled:opacity-50 text-sm; }
   :where(:root[data-design="classic"], :root:not([data-design])) .categories-loading { @apply h-14 animate-pulse bg-surface-2 rounded-xl; }
   :where(:root[data-design="classic"], :root:not([data-design])) .categories-text { @apply py-16 text-center; }
@@ -365,12 +335,10 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .section-header-bordered { @apply px-5 py-4 border-b border-border/50; }
   :where(:root[data-design="classic"], :root:not([data-design])) .categories-add-category { @apply font-semibold text-fg; }
   :where(:root[data-design="classic"], :root:not([data-design])) .categories-form { @apply px-5 py-4 space-y-4; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .form-actions-spaced { @apply flex justify-end gap-2 pt-1; }
   :where(:root[data-design="classic"], :root:not([data-design])) .categories-action-layout { @apply text-sm disabled:opacity-50; }
   :where(:root[data-design="classic"], :root:not([data-design])) .earmarks-stack { @apply p-4 md:p-6 space-y-6 max-w-5xl mx-auto; }
   :where(:root[data-design="classic"], :root:not([data-design])) .earmarks-grid { @apply grid grid-cols-1 md:grid-cols-3 gap-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .earmarks-loading { @apply h-24 animate-pulse rounded-lg bg-surface-2; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .two-column-grid { @apply grid grid-cols-1 md:grid-cols-2 gap-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .earmarks-loading-surface { @apply h-36 animate-pulse rounded-lg bg-surface-2; }
   :where(:root[data-design="classic"], :root:not([data-design])) .earmarks-heading-row { @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4; }
   :where(:root[data-design="classic"], :root:not([data-design])) .earmarks-earmarks { @apply text-xl md:text-2xl font-bold text-fg tracking-tight; }
@@ -402,7 +370,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-text { @apply p-8 text-red-500; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-panel { @apply rounded-lg border border-gray-200 p-6 shadow-sm mb-6; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-row { @apply flex items-center gap-6; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .section-heading { @apply text-2xl font-bold text-gray-900; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-caption { @apply inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-text-layout { @apply mt-1 text-gray-600; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-row-centered-small { @apply flex flex-wrap items-center gap-2 mt-2 text-xs; }
@@ -416,7 +383,6 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-contributions { @apply text-lg font-semibold text-gray-800; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-add-contribution { @apply rounded bg-indigo-600 px-3 py-1.5 text-sm text-white hover:bg-indigo-700; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-detail-text-muted-center { @apply text-gray-500 text-center py-8; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .financial-form-page { @apply p-6 max-w-lg mx-auto; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-form-heading { @apply text-2xl font-bold text-gray-900 mb-6; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-bank-form-cancel { @apply rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-100; }
   :where(:root[data-design="classic"], :root:not([data-design])) .piggy-banks-add-piggy-bank { @apply rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700; }
@@ -443,7 +409,7 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .split-detail-column-heading { @apply py-2 px-4 text-left text-xs font-medium text-fg-muted uppercase tracking-wide; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-detail-column-heading-right-small { @apply py-2 px-4 text-right text-xs font-medium text-fg-muted uppercase tracking-wide; }
   :where(:root[data-design="classic"], :root:not([data-design])) .split-detail-column-heading-center-small { @apply py-2 px-4 text-center text-xs font-medium text-fg-muted uppercase tracking-wide; }
-  :where(:root[data-design="classic"], :root:not([data-design])) .split-detail-text-text-sm-text-fg-muted { @apply text-sm text-fg-muted italic; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .split-detail-notes { @apply text-sm text-fg-muted italic; }
   :where(:root[data-design="classic"], :root:not([data-design])) .section-header-heading { @apply text-sm font-semibold text-fg-muted uppercase tracking-wide; }
   :where(:root[data-design="classic"], :root:not([data-design])) .accent-caption-link { @apply text-xs text-accent hover:underline; }
   :where(:root[data-design="classic"], :root:not([data-design])) .splits-stack { @apply p-4 md:p-6 space-y-3 max-w-3xl mx-auto; }
@@ -531,4 +497,10 @@
   :where(:root[data-design="classic"], :root:not([data-design])) .balance-value[data-tone="positive"] { @apply text-positive-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .balance-value[data-tone="negative"] { @apply text-negative-dim; }
   :where(:root[data-design="classic"], :root:not([data-design])) .balance-value[data-tone="neutral"] { @apply text-fg; }
+}
+
+@layer utilities {
+  :where(:root[data-design="classic"], :root:not([data-design])) .status-label[data-status="pending"] { @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .status-label[data-status="settled"] { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .status-label[data-status="forgiven"] { @apply bg-surface-3 text-fg-muted; }
 }

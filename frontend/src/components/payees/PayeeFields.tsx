@@ -13,7 +13,7 @@ export interface PayeeFieldsProps {
   setNotes: (value: string) => void
 }
 
-const controlClass = 'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500'
+const controlClass = 'field-control-focus'
 
 export function PayeeFields({ idPrefix, name, type, notes, setName, setType, setNotes }: PayeeFieldsProps) {
   return (

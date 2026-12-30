@@ -1,6 +1,5 @@
 import { useDetailShareRowController } from '../../features/splits/useDetailShareRowController'
 import { Pencil } from 'lucide-react'
-import type { SplitShareStatus } from '../../api/splits'
 import ConfirmDialog from '../../ui/components/overlays/ConfirmDialog'
 import { EditShareForm } from './EditShareForm'
 import { SettlementItem } from './SettlementItem'
@@ -14,12 +13,6 @@ export function DetailShareRow(props: Parameters<typeof useDetailShareRowControl
   const model = useDetailShareRowController(props)
 
   return <DetailShareRowContent {...model} />
-}
-
-const STATUS_BADGES: Record<SplitShareStatus, string> = {
-  pending: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
-  settled: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  forgiven: 'bg-surface-3 text-fg-muted',
 }
 
 function DetailShareRowContent({
@@ -91,15 +84,15 @@ function DetailShareRowContent({
           <div>₹{fmt(share.amount)}</div>
           {hasActivity && (
             <div className="detail-share-row-stack">
-              {paid > 0 && <div className="detail-share-row-text-positive">Paid ₹{fmt(paid)}</div>}
+              {paid > 0 && <div className="positive-text">Paid ₹{fmt(paid)}</div>}
               {forgiven > 0 && <div>Forgiven ₹{fmt(forgiven)}</div>}
-              {!isResolved && <div className="detail-share-row-text-layout">Due ₹{fmt(remaining)}</div>}
+              {!isResolved && <div className="warning-text">Due ₹{fmt(remaining)}</div>}
             </div>
           )}
         </td>
         {/* Status */}
         <td className="detail-share-row-cell-center">
-          <span className={`detail-share-row-caption ${STATUS_BADGES[share.status]}`}>
+          <span className="status-label" data-status={share.status}>
             {share.status}
           </span>
         </td>

@@ -1,7 +1,9 @@
 import { Badge } from '../../ui/atoms/Badge'
 import { Card } from '../../ui/components/Card'
 import { useAccountDrawerController } from '../../features/accounts/useAccountDrawerController'
-import { Drawer, DrawerRow, DrawerSection } from '../../ui/components/overlays/Drawer'
+import { Drawer } from '../../ui/components/overlays/Drawer'
+import { KeyValueRow } from '../../ui/molecules/KeyValueRow'
+import { DetailSection } from '../../ui/molecules/DetailSection'
 import { PaymentMethodsList } from '../accounts/PaymentMethodsList'
 import type { AccountDrawerModel } from '../../features/accounts/useAccountDrawerController'
 import { Button } from '../../ui/atoms/Button'
@@ -48,11 +50,11 @@ function AccountDrawerContent({
           </Card>
 
           {/* Details */}
-          <DrawerSection label="Details">
+          <DetailSection label="Details">
             <Card >
-              <DrawerRow label="Type"     value={TYPE_LABEL[account.type]} />
-              <DrawerRow label="Currency" value={account.currency} />
-              <DrawerRow
+              <KeyValueRow label="Type"     value={TYPE_LABEL[account.type]} />
+              <KeyValueRow label="Currency" value={account.currency} />
+              <KeyValueRow
               label="Status"
               value={
                 <Button variant="unstyled"
@@ -64,27 +66,27 @@ function AccountDrawerContent({
                 </Button>
               }
             />
-              <DrawerRow
+              <KeyValueRow
                 label={liability ? 'Opening outstanding' : 'Opening balance'}
                 value={<span className="numeric-text">{account.currency} {opening.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>}
               />
-              <DrawerRow
+              <KeyValueRow
                 label="Created"
                 value={new Date(account.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
               />
             </Card>
-          </DrawerSection>
+          </DetailSection>
 
           {/* Payment methods */}
           {account.type !== 'credit_card' && (
-            <DrawerSection label="Payment methods">
+            <DetailSection label="Payment methods">
               <PaymentMethodsList accountId={account.id} />
-            </DrawerSection>
+            </DetailSection>
           )}
 
           {/* Tagged earmarks */}
           {accountEarmarks.length > 0 && (
-            <DrawerSection label={`Tagged Earmarks (${accountEarmarks.length})`}>
+            <DetailSection label={`Tagged Earmarks (${accountEarmarks.length})`}>
               <Card className="account-drawer-scroll-area">
                 {accountEarmarks.map((e) => (
                   <div key={e.id} className="account-drawer-heading-row-centered">
@@ -98,7 +100,7 @@ function AccountDrawerContent({
                   </div>
                 ))}
               </Card>
-            </DrawerSection>
+            </DetailSection>
           )}
         </div>
       )}

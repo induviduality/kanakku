@@ -7,5 +7,5 @@ interface ReviewPageProps extends PageFrameProps {
 }
 
 export function ReviewPage({ header, controls, children, ...frame }: ReviewPageProps) {
-  return <PageFrame {...frame}>{header}{controls}{children}</PageFrame>
+  return <PageFrame {...frame} kind="review">{header}{controls}{children}</PageFrame>
 }

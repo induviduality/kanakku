@@ -75,7 +75,7 @@ function EarmarksPageContent({
           </div>
           <Button
             onClick={handleCreate}
-            className="kk-btn earmarks-new-earmark"
+            className="earmarks-new-earmark"
           >
             <Plus className="icon-standard" /> New Earmark
           </Button>
@@ -137,7 +137,7 @@ function EarmarksPageContent({
           action={
             <Button
               onClick={handleCreate}
-              className="kk-btn earmarks-create-earmark"
+              className="earmarks-create-earmark"
             >
               <Plus className="icon-standard" /> Create Earmark
             </Button>

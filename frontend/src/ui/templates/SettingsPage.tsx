@@ -6,5 +6,5 @@ interface SettingsPageProps extends PageFrameProps {
 }
 
 export function SettingsPage({ heading, children, ...frame }: SettingsPageProps) {
-  return <PageFrame {...frame}>{heading}{children}</PageFrame>
+  return <PageFrame {...frame} kind="settings">{heading}{children}</PageFrame>
 }

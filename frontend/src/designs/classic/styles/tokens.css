@@ -89,4 +89,16 @@
   --kk-orange-tint-15: rgba(249, 115, 22, 0.15);
   --kk-pulse-glow-transparent: rgba(167, 139, 250, 0);
   --kk-pulse-glow-color: rgba(167, 139, 250, 0.15);
+  /* Series colors for shared chart widgets. */
+  --kk-chart-blue: #3b82f6;
+  --kk-chart-green: #22c55e;
+  --kk-chart-orange: #f97316;
+  --kk-chart-purple: #a855f7;
+  --kk-chart-pink: #ec4899;
+  --kk-chart-teal: #14b8a6;
+  --kk-chart-cyan: #06b6d4;
+  --kk-chart-lime: #84cc16;
+  --kk-chart-violet: #8b5cf6;
+  --kk-chart-amber: #f59e0b;
+  --kk-chart-emerald: #10b981;
 }

@@ -23,7 +23,7 @@ vi.mock('@tanstack/react-router', () => ({
 
 vi.mock('./nav/TopNav', () => ({ default: () => <div data-testid="top-nav" /> }))
 vi.mock('./nav/SideNav', () => ({ default: () => <div data-testid="side-nav" /> }))
-vi.mock('./MobileNav', () => ({ default: () => <div data-testid="mobile-nav" /> }))
+vi.mock('./nav/MobileNav', () => ({ default: () => <div data-testid="mobile-nav" /> }))
 vi.mock('../lib/period-context', () => ({
   PeriodProvider: ({ children }: { children: ReactNode }) => <div data-testid="period-provider">{children}</div>,
   usePeriod: () => ({ dashboardParams: {}, setPeriod: vi.fn() }),

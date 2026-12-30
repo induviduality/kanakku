@@ -6,13 +6,8 @@ import { Button } from '../../ui/atoms/Button'
 export type SplitCardProps = { split: Split; onSelect: (id: string) => void; onDelete: (id: string) => void }
 
 function StatusBadge({ status }: { status: SplitShareStatus }) {
-  const styles: Record<SplitShareStatus, string> = {
-    pending:  'bg-warning/15 text-warning-dim',
-    settled:  'bg-positive/10 text-positive-dim',
-    forgiven: 'bg-surface-3 text-fg-muted',
-  }
   return (
-    <span className={`status-badge-caption ${styles[status]}`}>
+    <span className="status-badge-caption" data-status={status}>
       {status}
     </span>
   )
