@@ -4,6 +4,7 @@
 - New production wrapper preserves the existing redeploy script/volumes; only runs after an explicit trigger and clean master fast-forward.
 - Restricted SSH command and GitHub-hosted/Tailscale manual workflow template for a private control repo.
 - Validation: Bash syntax, actionlint, four Python regression tests; Compose v2.39.4 resolved real merged configs. Docker engine and Pi not available in the validation environment; full stack runtime verification remains pending.
+- Added scoped production status, stop, start and redeploy to the controller and workflow. Stop and start retain existing containers and volumes. Five mocked production controller tests pass, including the existing fast-forward and clean-checkout guards.
 
 # Completed Milestones
 
