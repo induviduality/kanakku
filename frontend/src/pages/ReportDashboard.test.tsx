@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { screen, fireEvent, waitFor } from '@testing-library/react'
+import { renderWithQuery } from '../test/render-utils'
 import ReportDashboard from './ReportDashboard'
 
 vi.mock('@tanstack/react-router', async () => {
@@ -13,11 +13,8 @@ vi.mock('@tanstack/react-router', async () => {
 })
 
 function renderPage() {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(
-    <QueryClientProvider client={qc}>
-      <ReportDashboard />
-    </QueryClientProvider>,
+  return renderWithQuery(
+    <ReportDashboard />,
   )
 }
 

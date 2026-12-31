@@ -1,9 +1,14 @@
+import { Badge, type BadgeTone } from '../../ui/atoms/Badge'
 import type { ActiveSubscriptionItem } from '../../api/dashboard'
 
-const STATUS_STYLES: Record<string, string> = {
-  upcoming: 'kk-chip kk-chip-positive',
-  due_soon: 'kk-chip kk-chip-warning',
-  overdue: 'kk-chip kk-chip-negative',
+export interface DashboardSubscriptionStatusBadgeProps {
+  subscription: ActiveSubscriptionItem
+}
+
+const STATUS_TONES: Record<string, BadgeTone> = {
+  upcoming: 'positive',
+  due_soon: 'warning',
+  overdue: 'negative',
 }
 
 const STATUS_LABEL: Record<string, string> = {
@@ -12,16 +17,16 @@ const STATUS_LABEL: Record<string, string> = {
   overdue: 'Overdue',
 }
 
-export default function SubscriptionStatusBadge({ subscription }: { subscription: ActiveSubscriptionItem }) {
-  const style = STATUS_STYLES[subscription.status] ?? STATUS_STYLES.upcoming
+export default function SubscriptionStatusBadge({ subscription }: DashboardSubscriptionStatusBadgeProps) {
+  const tone = STATUS_TONES[subscription.status] ?? STATUS_TONES.upcoming
   const label = STATUS_LABEL[subscription.status] ?? subscription.status
 
   return (
-    <span
+    <Badge
       aria-label={`status: ${subscription.status}`}
-      className={style}
+      tone={tone}
     >
       {label}
-    </span>
+    </Badge>
   )
 }

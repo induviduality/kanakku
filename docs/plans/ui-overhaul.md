@@ -1,5 +1,7 @@
 # Kanakku UI overhaul implementation guide
 
+The Classic PR review refined the implementation architecture. [CSS-first component architecture](component-architecture.md) defines the canonical folder structure, stable semantic CSS contracts and migration order. It supersedes the broad renderer-slot strategy for ordinary components described in the earlier phase notes.
+
 ## 1. Objective and release gates
 
 Make the frontend composable enough to support Classic, Whimsy v1, and subsequent design systems while sharing financial logic, forms, screen patterns, and feature components. The reference export is `design-ideas/whimsy-v1/`.
@@ -209,6 +211,20 @@ Exit: all route families use the shared architecture where suitable. Classic ren
 - [ ] Verify desktop and mobile navigation, authentication/idle logout, periodic filtering, CRUD, drawer/page parity, form validation, error/empty/loading states, confirmations, toast feedback and report/import workflows.
 - [ ] Test financial edge cases: income, expense, transfer, opening balance, liabilities, earmarked cash, split own/forgiven shares, recurrence boundaries, deleted/restored entities, timezone boundaries and currency formatting.
 - [ ] Complete milestone notes and review the Classic-only changes. Stop at this gate for user validation before beginning Whimsy implementation.
+
+### A7 — Design separation and hot-swap readiness
+
+Additional Classic-only phase requested before Milestone B.
+
+- Keep API reads, mutations, financial calculations, validation, routing state and form drafts under feature controllers. Route pages are stable owners and delegate rendering to Classic views using typed models.
+- Keep application providers, routed content, native field instances, Radix overlay behavior and toast state mounted across design changes. Scope Classic tokens, compatibility styles and decorative layers to the active root design attribute.
+- Expose a typed optional renderer map for structurally distinct pages, features, charts and UI controls. The default Classic renderers remain available so a new design can override individual compositions incrementally. Design-owned style contracts cover common native controls, form labels, shell, dialog/drawer frames, and notifications.
+- Keep full-page and inline form/editor models in route controllers where a page renderer can be replaced. Mount entity drawers as stable route siblings, separate from the replaceable page view. A nested controller owns its own state; a structurally different parent renderer must retain the controller owner or hoist its draft into the parent model before replacing that subtree.
+- Keep local rendering state with the presentation when appropriate, such as chart animation, expanded schema rows and calendar browsing. Date-period selection and financial semantics remain in shared logic.
+- Enforce the boundary with ESLint: design views accept types and controller data/actions, and controllers cannot import presentation implementations. Test-only renderers exercise changes in both directions, including draft, active overlay, query and notification state.
+- Run the complete Classic validation suite before moving to Milestone B.
+
+The production default remains Classic. Registering a real alternative design, persisting the selection, and implementing the redesigned period picker remain part of Milestone B. User and isolated real-API approval are still required at the gate.
 
 ## 5. Milestone B — Introduce Whimsy v1
 

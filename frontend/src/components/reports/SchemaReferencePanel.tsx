@@ -1,35 +1,40 @@
+import { useSchemaReferencePanelController } from '../../features/reports/useSchemaReferencePanelController'
 import { useState } from 'react'
-import { useGetSchema } from '../../api/reports'
 import type { TableInfo } from '../../api/reports'
+import type { SchemaReferencePanelModel } from '../../features/reports/useSchemaReferencePanelController'
+import { Button } from '../../ui/atoms/Button'
+import { Input } from '../../ui/atoms/Input'
 
-interface SchemaReferencePanelProps {
-  onColumnClick?: (column: string, table: string) => void
+export default function SchemaReferencePanel(props: Parameters<typeof useSchemaReferencePanelController>[0]) {
+  const model = useSchemaReferencePanelController(props)
+
+  return <SchemaReferencePanelContent {...model} />
 }
 
 function TableEntry({ table, onColumnClick }: { table: TableInfo; onColumnClick?: (col: string, tbl: string) => void }) {
   const [expanded, setExpanded] = useState(false)
   return (
-    <div className="border-b border-gray-100 last:border-0">
-      <button
-        className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50"
+    <div className="table-entry-content">
+      <Button variant="unstyled"
+        className="table-entry-action"
         onClick={() => setExpanded((p) => !p)}
         aria-expanded={expanded}
       >
-        <span className="font-mono text-indigo-700">{table.name}</span>
-        <span className="text-gray-400 text-xs">{expanded ? '▲' : '▼'}</span>
-      </button>
+        <span className="table-entry-text">{table.name}</span>
+        <span className="table-entry-caption">{expanded ? '▲' : '▼'}</span>
+      </Button>
       {expanded && (
-        <ul className="px-3 pb-2 space-y-0.5" aria-label={`Columns of ${table.name}`}>
+        <ul className="table-entry-list" aria-label={`Columns of ${table.name}`}>
           {table.columns.map((col) => (
             <li key={col.name}>
-              <button
-                className="w-full flex items-center justify-between text-xs py-0.5 hover:text-indigo-600 text-left group"
+              <Button variant="unstyled"
+                className="group schema-table-toggle"
                 onClick={() => onColumnClick?.(col.name, table.name)}
                 title={col.description}
               >
-                <span className="font-mono text-gray-700 group-hover:text-indigo-600">{col.name}</span>
-                <span className="text-gray-400 ml-2 truncate">{col.type}</span>
-              </button>
+                <span className="table-entry-text-accent-interactive">{col.name}</span>
+                <span className="table-entry-text-muted-truncated">{col.type}</span>
+              </Button>
             </li>
           ))}
         </ul>
@@ -38,32 +43,30 @@ function TableEntry({ table, onColumnClick }: { table: TableInfo; onColumnClick?
   )
 }
 
-export default function SchemaReferencePanel({ onColumnClick }: SchemaReferencePanelProps) {
-  const { data, isLoading } = useGetSchema()
-  const [search, setSearch] = useState('')
-
-  const filtered = (data?.tables ?? []).filter(
-    (t) =>
-      t.name.includes(search.toLowerCase()) ||
-      t.columns.some((c) => c.name.includes(search.toLowerCase())),
-  )
+function SchemaReferencePanelContent({
+  search,
+  setSearch,
+  isLoading,
+  filtered,
+  onColumnClick,
+}: SchemaReferencePanelModel) {
 
   return (
-    <div className="flex flex-col h-full" aria-label="Schema reference panel">
-      <div className="p-3 border-b border-gray-200">
-        <h3 className="text-sm font-semibold text-gray-900 mb-2">Schema Reference</h3>
-        <input
+    <div className="schema-reference-panel-schema-reference-panel" aria-label="Schema reference panel">
+      <div className="schema-reference-panel-content">
+        <h3 className="schema-reference-panel-schema-reference">Schema Reference</h3>
+        <Input variant="unstyled"
           type="text"
           placeholder="Search tables / columns…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="schema-reference-panel-search-schema"
           aria-label="Search schema"
         />
       </div>
-      <div className="flex-1 overflow-y-auto">
+      <div className="schema-reference-panel-row">
         {isLoading && (
-          <p className="p-3 text-xs text-gray-500">Loading schema…</p>
+          <p className="schema-reference-panel-caption">Loading schema…</p>
         )}
         {filtered.map((table) => (
           <TableEntry key={table.name} table={table} onColumnClick={onColumnClick} />

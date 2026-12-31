@@ -16,26 +16,26 @@ describe('SubscriptionStatusBadge', () => {
   it('upcoming renders green', () => {
     renderWithQuery(<SubscriptionStatusBadge subscription={base} />)
     const badge = screen.getByLabelText('status: upcoming')
-    expect(badge).toHaveClass('kk-chip-positive')
+    expect(badge).toHaveAttribute('data-tone', 'positive')
   })
 
   it('due_soon renders amber', () => {
     renderWithQuery(<SubscriptionStatusBadge subscription={{ ...base, status: 'due_soon' }} />)
     const badge = screen.getByLabelText('status: due_soon')
-    expect(badge).toHaveClass('kk-chip-warning')
+    expect(badge).toHaveAttribute('data-tone', 'warning')
   })
 
   it('overdue renders red', () => {
     renderWithQuery(<SubscriptionStatusBadge subscription={{ ...base, status: 'overdue' }} />)
     const badge = screen.getByLabelText('status: overdue')
-    expect(badge).toHaveClass('kk-chip-negative')
+    expect(badge).toHaveAttribute('data-tone', 'negative')
   })
 
   it('unknown status fallbacks gracefully', () => {
     // @ts-ignore testing invalid state
     renderWithQuery(<SubscriptionStatusBadge subscription={{ ...base, status: 'unknown' }} />)
     const badge = screen.getByLabelText('status: unknown')
-    expect(badge).toHaveClass('kk-chip-positive')
+    expect(badge).toHaveAttribute('data-tone', 'positive')
     expect(badge).toHaveTextContent('unknown')
   })
 })

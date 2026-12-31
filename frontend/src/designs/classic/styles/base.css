@@ -1,0 +1,177 @@
+/* Classic body, controls, legacy compatibility and decorative styles. */
+
+html:where([data-design="classic"], :not([data-design])),
+:where(:root[data-design="classic"], :root:not([data-design])) body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--kk-bg-0);
+  color: var(--kk-fg);
+  font-family: var(--kk-font-sans);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100svh;
+}
+
+:where(:root[data-design="classic"], :root:not([data-design]))::selection,
+:where(:root[data-design="classic"], :root:not([data-design])) ::selection {
+  background: rgba(167, 139, 250, 0.35);
+  color: #fff;
+}
+
+/* ── Scrollbars ────────────────────────────────────────────────────────── */
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar-track,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar-thumb,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar-thumb {
+  background: var(--kk-border);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+:where(:root[data-design="classic"], :root:not([data-design]))::-webkit-scrollbar-thumb:hover,
+:where(:root[data-design="classic"], :root:not([data-design])) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+
+/* ── bg-white override ──────────────────────────────────────────────────
+ * bg-white is used as a surface color throughout the codebase but we can't
+ * remap --color-white in @theme inline because text-white is used on dark
+ * buttons and must remain literal white. This rule sits outside @layer so
+ * it wins over Tailwind's utility layer without specificity tricks. */
+:where(:root[data-design="classic"], :root:not([data-design])) .bg-white {
+  background-color: var(--kk-bg-1);
+}
+
+/* ── Form element dark-theme baseline ───────────────────────────────────
+ * Browsers render <select>, <input>, <textarea> with a hardcoded white
+ * background that bypasses Tailwind's color remapping.  These rules give
+ * every form element a sensible dark-themed default so pages that don't
+ * apply kk-input still look correct. */
+:where(:root[data-design="classic"], :root:not([data-design])) select,
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="text"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="number"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="email"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="password"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="date"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="datetime-local"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="search"],
+:where(:root[data-design="classic"], :root:not([data-design])) input[type="url"],
+:where(:root[data-design="classic"], :root:not([data-design])) textarea {
+  background-color: var(--kk-bg-2);
+  color: var(--kk-fg);
+  border-color: var(--kk-border);
+}
+
+:where(:root[data-design="classic"], :root:not([data-design])) select:focus,
+:where(:root[data-design="classic"], :root:not([data-design])) input:focus,
+:where(:root[data-design="classic"], :root:not([data-design])) textarea:focus {
+  outline-color: var(--kk-accent);
+  border-color: rgba(167, 139, 250, 0.5);
+  background-color: var(--kk-bg-3);
+}
+
+:where(:root[data-design="classic"], :root:not([data-design])) select option {
+  background-color: var(--kk-bg-3);
+  color: var(--kk-fg);
+}
+
+/* Placeholder text */
+:where(:root[data-design="classic"], :root:not([data-design])) ::placeholder {
+  color: var(--kk-fg-faint);
+  opacity: 1;
+}
+
+/* ── Atmospheric layers ─────────────────────────────────────────────────
+ * These are rendered by AppLayout for authenticated pages.
+ * Purely decorative. Controlled by .kk-ambient and .kk-grain classes. */
+
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient-glow {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  left: 18%;
+  top: -260px;
+  background: radial-gradient(
+    closest-side,
+    rgba(139, 92, 246, 0.22),
+    rgba(139, 92, 246, 0.06) 45%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  animation: kk-drift-a 22s ease-in-out infinite alternate;
+}
+
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient-glow--b {
+  left: 60%;
+  top: 30%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    closest-side,
+    rgba(99, 102, 241, 0.10),
+    rgba(99, 102, 241, 0.03) 45%,
+    transparent 70%
+  );
+  animation-duration: 32s;
+  animation-delay: -8s;
+}
+
+@keyframes kk-drift-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(40px, 30px, 0) scale(1.04); }
+  100% { transform: translate3d(-30px, 20px, 0) scale(0.98); }
+}
+
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-grain {
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  /* SVG fractal noise — theme-neutral, works on any dark background */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  animation: kk-grain-shift 2.2s steps(6) infinite;
+}
+
+@keyframes kk-grain-shift {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-2%, 1%); }
+  40%  { transform: translate(1%, -2%); }
+  60%  { transform: translate(-1%, 2%); }
+  80%  { transform: translate(2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root[data-design="classic"], :root:not([data-design])) .kk-ambient-glow,
+  :where(:root[data-design="classic"], :root:not([data-design])) .kk-grain {
+    animation: none;
+  }
+}
+
+/* ── Mono numeric helper ─────────────────────────────────────────────── */
+:where(:root[data-design="classic"], :root:not([data-design])) .kk-mono {
+  font-family: var(--kk-font-mono);
+  font-feature-settings: 'zero', 'tnum';
+  font-variant-numeric: tabular-nums;
+}

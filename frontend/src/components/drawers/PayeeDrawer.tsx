@@ -1,5 +1,16 @@
-import { Drawer, DrawerSection, DrawerRow } from '../Drawer'
-import { type Payee } from '../../api/payees'
+import { Badge } from '../../ui/atoms/Badge'
+import { Card } from '../../ui/components/Card'
+import type { Payee } from '../../api/payees'
+import { Drawer } from '../../ui/components/overlays/Drawer'
+import { KeyValueRow } from '../../ui/molecules/KeyValueRow'
+import { DetailSection } from '../../ui/molecules/DetailSection'
+
+interface Props {
+  payee: Payee | null
+  onClose: () => void
+}
+
+export type PayeeDrawerProps = Props
 
 const TYPE_LABEL: Record<Payee['type'], string> = {
   merchant: 'Merchant',
@@ -8,46 +19,41 @@ const TYPE_LABEL: Record<Payee['type'], string> = {
   other:    'Other',
 }
 
-interface Props {
-  payee: Payee | null
-  onClose: () => void
-}
-
-export function PayeeDrawer({ payee, onClose }: Props) {
+export function PayeeDrawer({ payee, onClose }: PayeeDrawerProps) {
   return (
     <Drawer open={!!payee} onClose={onClose} title={payee?.name ?? 'Payee'}>
       {payee && (
-        <div className="space-y-6 p-5">
+        <div className="drawer-content">
           {/* Hero */}
-          <div className="kk-panel flex items-center gap-4">
-            <div className="kk-icon-box h-10 w-10 rounded-lg">
-              <span className="text-lg font-bold text-fg-dim">
+          <Card className="payee-drawer-row">
+            <div className="icon-box payee-drawer-content">
+              <span className="payee-drawer-title">
                 {payee.name.charAt(0).toUpperCase()}
               </span>
             </div>
             <div>
-              <p className="text-sm font-semibold text-fg">{payee.name}</p>
-              <span className="kk-chip kk-chip-neutral mt-1">{TYPE_LABEL[payee.type]}</span>
+              <p className="small-heading">{payee.name}</p>
+              <Badge className="field-control" tone="neutral">{TYPE_LABEL[payee.type]}</Badge>
             </div>
-          </div>
+          </Card>
 
           {/* Details */}
-          <DrawerSection label="Details">
-            <div className="kk-panel">
-              <DrawerRow label="Type" value={TYPE_LABEL[payee.type]} />
-              <DrawerRow label="Status" value={payee.is_active ? 'Active' : 'Inactive'} />
-              {payee.notes && <DrawerRow label="Notes" value={payee.notes} />}
-              <DrawerRow
+          <DetailSection label="Details">
+            <Card >
+              <KeyValueRow label="Type" value={TYPE_LABEL[payee.type]} />
+              <KeyValueRow label="Status" value={payee.is_active ? 'Active' : 'Inactive'} />
+              {payee.notes && <KeyValueRow label="Notes" value={payee.notes} />}
+              <KeyValueRow
                 label="Added"
                 value={new Date(payee.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
               />
-            </div>
-          </DrawerSection>
+            </Card>
+          </DetailSection>
 
           {payee.default_category_ids.length > 0 && (
-            <DrawerSection label="Default categories">
-              <p className="text-xs text-fg-faint">{payee.default_category_ids.length} configured</p>
-            </DrawerSection>
+            <DetailSection label="Default categories">
+              <p className="faint-caption">{payee.default_category_ids.length} configured</p>
+            </DetailSection>
           )}
         </div>
       )}

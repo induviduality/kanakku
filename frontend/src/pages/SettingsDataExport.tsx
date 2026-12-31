@@ -1,48 +1,55 @@
-import { useState } from 'react'
-import { useTriggerExport, useGetExportJob } from '../api/portability'
+import { useSettingsDataExportPageController } from '../features/settings/useSettingsDataExportPageController'
+import type { SettingsDataExportPageModel } from '../features/settings/useSettingsDataExportPageController'
+import { Button } from '../ui/atoms/Button'
+import { SettingsPage } from '../ui/templates/SettingsPage'
 
 export default function SettingsDataExport() {
-  const [jobId, setJobId] = useState<string | null>(null)
-  const trigger = useTriggerExport()
-  const { data: job } = useGetExportJob(jobId)
+  const model = useSettingsDataExportPageController()
 
-  const status = job?.status ?? null
+  return <SettingsDataExportPageContent {...model} />
+}
 
-  async function handleExport() {
-    const result = await trigger.mutateAsync()
-    setJobId(result.id)
-  }
-
-  const downloadUrl = jobId ? `/api/v1/export/${jobId}/download` : null
+function SettingsDataExportPageContent({
+  handleExport,
+  triggerPending,
+  status,
+  downloadUrl,
+  job,
+}: SettingsDataExportPageModel) {
 
   return (
-    <div className="p-4 md:p-6 max-w-xl space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-gray-900">Export Data</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Download all your data as a portable JSON archive (tar.gz).
-          UUIDs are preserved so the archive can be imported into another Kanakku instance.
-        </p>
-      </div>
+    <SettingsPage
+      as="div"
+      className="settings-data-export-stack"
+      heading={
+        <div>
+          <h1 className="section-heading-compact">Export Data</h1>
+          <p className="settings-data-export-text">
+            Download all your data as a portable JSON archive (tar.gz).
+            UUIDs are preserved so the archive can be imported into another Kanakku instance.
+          </p>
+        </div>
+      }
+    >
 
-      <button
+      <Button variant="unstyled"
         onClick={handleExport}
-        disabled={trigger.isPending || status === 'pending' || status === 'running'}
-        className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50"
+        disabled={triggerPending || status === 'pending' || status === 'running'}
+        className="settings-data-export-start-export"
         aria-label="Start export"
       >
-        {trigger.isPending || status === 'pending' || status === 'running'
+        {triggerPending || status === 'pending' || status === 'running'
           ? 'Exporting…'
           : 'Export My Data'}
-      </button>
+      </Button>
 
       {status === 'done' && downloadUrl && (
-        <div className="rounded-lg border border-green-200 bg-green-50 p-4 space-y-2">
-          <p className="text-sm font-medium text-green-800">Export complete!</p>
+        <div className="settings-data-export-stack-bordered-spaced">
+          <p className="settings-data-export-text-positive">Export complete!</p>
           <a
             href={downloadUrl}
             download
-            className="inline-block px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700"
+            className="settings-data-export-download-archive"
             aria-label="Download archive"
           >
             Download Archive
@@ -51,17 +58,17 @@ export default function SettingsDataExport() {
       )}
 
       {status === 'failed' && (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="form-error" role="alert">
           Export failed: {job?.error ?? 'Unknown error'}
         </p>
       )}
 
       {(status === 'pending' || status === 'running') && (
-        <div className="flex items-center gap-2 text-sm text-gray-500" aria-live="polite">
-          <span className="inline-block w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin" />
+        <div className="settings-data-export-row" aria-live="polite">
+          <span className="settings-data-export-panel" />
           Preparing your archive…
         </div>
       )}
-    </div>
+    </SettingsPage>
   )
 }

@@ -1,7 +1,6 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
-import MobileNav from './MobileNav'
-import TopNav from './nav/TopNav'
-import SideNav from './nav/SideNav'
+import { useDesign } from '../designs/context'
+import { ApplicationShell } from './layout/ApplicationShell'
 import AuthGuard from './AuthGuard'
 import { PeriodProvider } from '../lib/period-context'
 import { ToastProvider } from '../lib/toast'
@@ -19,36 +18,16 @@ function AuthenticatedShell({ children }: { children: React.ReactNode }) {
 }
 
 export default function AppLayout() {
+  const { Backdrop } = useDesign()
   const routerState = useRouterState()
   const path = routerState.location.pathname
   const isGuest = GUEST_PATHS.some((p) => path === p || path.startsWith(p))
 
-  const content = (
-    <div className={`relative z-[2] min-h-svh flex flex-col${isGuest ? '' : ' pb-14 md:pb-0'}`}>
-      {!isGuest && <TopNav />}
-
-      <div className="flex flex-1 min-h-0">
-        {!isGuest && <SideNav />}
-        <main className="flex-1 min-w-0 overflow-y-auto">
-          <Outlet />
-        </main>
-      </div>
-
-      {!isGuest && <MobileNav />}
-    </div>
-  )
+  const content = <ApplicationShell isGuest={isGuest}><Outlet /></ApplicationShell>
 
   return (
     <>
-      {!isGuest && (
-        <>
-          <div className="kk-ambient" aria-hidden="true">
-            <div className="kk-ambient-glow" />
-            <div className="kk-ambient-glow kk-ambient-glow--b" />
-          </div>
-          <div className="kk-grain" aria-hidden="true" />
-        </>
-      )}
+      {!isGuest && <Backdrop />}
 
       <ToastProvider>
       <PeriodProvider>

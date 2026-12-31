@@ -25,8 +25,10 @@ export interface BalanceDisplay {
   tone: BalanceTone
 }
 
+import { formatMoneyAmount } from './money'
+
 const INR = (n: number) =>
-  Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+  formatMoneyAmount(Math.abs(n), { minimumFractionDigits: 0, maximumFractionDigits: 2 })
 
 /**
  * Format an account balance for display. `type` decides whether the
@@ -43,10 +45,4 @@ export function formatAccountBalance(balance: number, type: string): BalanceDisp
 
   // Asset account: plain signed figure, negative in red.
   return { amount, label: amount, tone: balance < 0 ? 'negative' : 'neutral' }
-}
-
-export const TONE_CLASS: Record<BalanceTone, string> = {
-  positive: 'text-positive-dim',
-  negative: 'text-negative-dim',
-  neutral: 'text-fg',
 }

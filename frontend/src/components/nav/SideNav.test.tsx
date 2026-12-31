@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { renderWithQuery } from '../../test/render-utils'
 import SideNav from './SideNav'
 
@@ -12,8 +13,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
     useRouterState: () => ({
       location: { pathname: mockPathname }
     }),
-    Link: ({ children, to, className }: any) => (
-      <a href={to} className={className}>{children}</a>
+    Link: ({ children, to, ...props }: ComponentProps<'a'> & { to: string }) => (
+      <a href={to} {...props}>{children}</a>
     )
   }
 })
@@ -38,10 +39,10 @@ describe('SideNav component', () => {
     renderWithQuery(<SideNav />)
     
     const dashboardLink = screen.getByRole('link', { name: /dashboard/i })
-    expect(dashboardLink).toHaveClass('bg-accent/15')
+    expect(dashboardLink).toHaveAttribute('aria-current', 'page')
     
     const transactionsLink = screen.getByRole('link', { name: /transactions/i })
-    expect(transactionsLink).not.toHaveClass('bg-accent/15')
+    expect(transactionsLink).not.toHaveAttribute('aria-current', 'page')
   })
 
   it('marks Transactions as active when on /transactions or a subroute', () => {
@@ -49,9 +50,9 @@ describe('SideNav component', () => {
     renderWithQuery(<SideNav />)
     
     const dashboardLink = screen.getByRole('link', { name: /dashboard/i })
-    expect(dashboardLink).not.toHaveClass('bg-accent/15')
+    expect(dashboardLink).not.toHaveAttribute('aria-current', 'page')
     
     const transactionsLink = screen.getByRole('link', { name: /transactions/i })
-    expect(transactionsLink).toHaveClass('bg-accent/15')
+    expect(transactionsLink).toHaveAttribute('aria-current', 'page')
   })
 })

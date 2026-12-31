@@ -1,26 +1,20 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { getWidgetRendererModel } from '../../features/reports/widgetRendererModel'
+import type { WidgetRendererProps, WidgetRendererModel } from '../../features/reports/widgetRendererModel'
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+
+export default function WidgetRenderer(props: WidgetRendererProps) {
+
+  return <WidgetRendererContent {...getWidgetRendererModel(props)} />
+}
 
 const CHART_COLORS = [
   'var(--kk-accent)',
-  '#f59e0b',
-  '#10b981',
+  'var(--kk-chart-amber)',
+  'var(--kk-chart-emerald)',
   'var(--kk-negative)',
-  '#3b82f6',
-  '#8b5cf6',
-  '#ec4899',
+  'var(--kk-chart-blue)',
+  'var(--kk-chart-violet)',
+  'var(--kk-chart-pink)',
 ]
 
 const tooltipStyle = {
@@ -33,33 +27,23 @@ const tooltipStyle = {
 
 const axisStyle = { fill: 'var(--kk-fg-faint)', fontSize: 11 }
 
-interface WidgetRendererProps {
-  vizType: 'bar' | 'line' | 'pie' | 'kpi' | 'table'
-  vizConfig: Record<string, unknown> | null
-  data: Record<string, unknown>[]
-  columns: string[]
-}
-
-function KPIWidget({ data, vizConfig }: { data: Record<string, unknown>[]; vizConfig: Record<string, unknown> | null }) {
-  const valueKey = (vizConfig?.value_key as string) ?? ''
-  const label = (vizConfig?.label as string) ?? valueKey
-  const value = data[0]?.[valueKey] ?? '—'
+function KPIWidget({ label, value }: { label: string; value: unknown }) {
   return (
-    <div className="flex flex-col items-center justify-center h-full py-4">
-      <p className="text-3xl font-bold text-fg kk-mono">{String(value)}</p>
-      <p className="text-sm text-fg-muted mt-1">{label}</p>
+    <div className="kpiwidget-row">
+      <p className="numeric-text kpiwidget-title">{String(value)}</p>
+      <p className="kpiwidget-text">{label}</p>
     </div>
   )
 }
 
 function TableWidget({ data, columns }: { data: Record<string, unknown>[]; columns: string[] }) {
   return (
-    <div className="overflow-auto h-full text-xs">
-      <table className="w-full border-collapse">
+    <div className="table-widget-caption">
+      <table className="table-widget-table">
         <thead>
-          <tr className="bg-surface-2">
+          <tr className="table-widget-row">
             {columns.map((col) => (
-              <th key={col} className="px-2 py-1.5 text-left font-medium text-fg-muted border-b border-border">
+              <th key={col} className="table-widget-column-heading">
                 {col}
               </th>
             ))}
@@ -67,9 +51,9 @@ function TableWidget({ data, columns }: { data: Record<string, unknown>[]; colum
         </thead>
         <tbody>
           {data.map((row, i) => (
-            <tr key={i} className="hover:bg-surface-2 transition-colors">
+            <tr key={i} className="table-widget-row-surface-interactive">
               {columns.map((col) => (
-                <td key={col} className="px-2 py-1.5 text-fg-dim border-b border-border">
+                <td key={col} className="table-widget-cell">
                   {String(row[col] ?? '')}
                 </td>
               ))}
@@ -81,14 +65,9 @@ function TableWidget({ data, columns }: { data: Record<string, unknown>[]; colum
   )
 }
 
-export default function WidgetRenderer({ vizType, vizConfig, data, columns }: WidgetRendererProps) {
-  const xKey = (vizConfig?.x_key as string) ?? columns[0] ?? ''
-  const yKey = (vizConfig?.y_key as string) ?? columns[1] ?? ''
-  const nameKey = (vizConfig?.name_key as string) ?? columns[0] ?? ''
-  const valueKey = (vizConfig?.value_key as string) ?? columns[1] ?? ''
-
+function WidgetRendererContent({ vizType, data, columns, xKey, yKey, nameKey, valueKey, kpiLabel, kpiValue }: WidgetRendererModel) {
   if (vizType === 'kpi') {
-    return <KPIWidget data={data} vizConfig={vizConfig} />
+    return <KPIWidget label={kpiLabel} value={kpiValue} />
   }
   if (vizType === 'table') {
     return <TableWidget data={data} columns={columns} />

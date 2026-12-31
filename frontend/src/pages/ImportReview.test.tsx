@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { screen, fireEvent, waitFor } from '@testing-library/react'
+import { renderWithQuery } from '../test/render-utils'
 import { RouterProvider, createRouter, createRootRoute, createRoute, createMemoryHistory } from '@tanstack/react-router'
 import { http, HttpResponse } from 'msw'
 import { server } from '../test/server'
@@ -17,11 +17,8 @@ function renderPage(batchId = 'batch-1') {
     routeTree: rootRoute.addChildren([reviewRoute]),
     history: createMemoryHistory({ initialEntries: [`/imports/${batchId}`] }),
   })
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(
-    <QueryClientProvider client={qc}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
+  return renderWithQuery(
+    <RouterProvider router={router} />,
   )
 }
 
@@ -230,6 +227,7 @@ describe('ImportReview', () => {
     fireEvent.click(resolveBtns[0])
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /replace existing/i }))
+    fireEvent.click(await screen.findByRole('button', { name: /^replace$/i }))
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     
     // Close modal by clicking backdrop

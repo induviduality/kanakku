@@ -1,4 +1,6 @@
-interface StarterQueryLibraryProps {
+import { Button } from '../../ui/atoms/Button'
+
+export interface StarterQueryLibraryProps {
   onSelect: (sql: string) => void
 }
 
@@ -87,18 +89,18 @@ ORDER BY a.current_balance DESC`,
 export default function StarterQueryLibrary({ onSelect }: StarterQueryLibraryProps) {
   return (
     <div aria-label="Starter query library">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+      <h3 className="starter-query-library-starter-queries">
         Starter Queries
       </h3>
-      <ul className="space-y-1">
+      <ul className="starter-query-library-list">
         {STARTER_QUERIES.map((q) => (
           <li key={q.label}>
-            <button
-              className="w-full text-left px-3 py-2 text-sm rounded-lg hover:bg-indigo-50 hover:text-indigo-700 text-gray-700 transition-colors"
+            <Button variant="unstyled"
+              className="starter-query-library-action"
               onClick={() => onSelect(q.sql)}
             >
               {q.label}
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

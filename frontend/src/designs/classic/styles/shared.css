@@ -1,0 +1,183 @@
+/* Shared component styling and transaction form/picker contracts. */
+@layer utilities {
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete { @apply relative; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-control { @apply flex; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-clear { @apply ml-1 text-fg-faint hover:text-fg-muted text-sm px-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-options { @apply absolute z-50 mt-1 w-full rounded-md border border-border-strong bg-surface-3 shadow max-h-48 overflow-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-option { @apply cursor-pointer px-3 py-2 text-sm text-fg hover:bg-accent-subtle aria-selected:bg-accent-subtle; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-create { @apply cursor-pointer px-3 py-2 text-sm text-accent hover:bg-accent-subtle border-t border-border; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-multi-control { @apply min-h-[38px] flex flex-wrap gap-1 items-center cursor-text; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-chip { @apply inline-flex items-center gap-1 rounded-full bg-accent-dim px-2 py-0.5 text-xs font-medium text-white; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-chip-remove { @apply hover:opacity-70 leading-none; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .autocomplete-search { @apply flex-1 min-w-[120px] bg-transparent outline-none text-sm text-fg placeholder:text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select { @apply relative; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-label { @apply truncate; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-chevron { @apply w-3.5 h-3.5 ml-1 flex-shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-options { @apply absolute z-20 mt-1 w-full min-w-[180px] border border-gray-200 rounded-md shadow-lg max-h-48 overflow-y-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-empty { @apply px-3 py-2 text-sm text-gray-400; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-option { @apply flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 cursor-pointer text-sm select-none; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-checkbox { @apply rounded; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-trigger { @apply w-full flex items-center justify-between rounded border px-2 py-1.5 text-sm text-left; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-trigger[data-active="true"] { @apply border-indigo-400 bg-indigo-50 text-indigo-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .multi-select-trigger[data-active="false"] { @apply border-gray-300 text-gray-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .password-field { @apply relative; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .password-control { @apply pr-10; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .password-toggle { @apply absolute right-3 top-1/2 -translate-y-1/2 z-10 text-fg-muted hover:text-fg focus:outline-none; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .password-toggle-icon { @apply w-4 h-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .guest-layout { @apply min-h-screen flex items-center justify-center bg-gray-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .guest-card { @apply w-full max-w-sm space-y-6 p-8 rounded-xl shadow; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .widget-heading { @apply flex items-center justify-between mb-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .widget-title { @apply text-sm font-semibold text-fg tracking-tight; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .review-overlay { @apply fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .review-dialog { @apply bg-surface rounded-xl shadow-xl w-full max-w-lg border border-border/50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .review-header { @apply px-5 py-4 border-b border-border/50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .review-title { @apply font-semibold text-fg text-base; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .review-description { @apply text-xs text-fg-faint mt-0.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-title { @apply text-lg font-semibold text-gray-900; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-description { @apply mt-2 text-sm text-gray-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-confirm-actions { @apply mt-6 flex justify-end gap-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .dialog-info-actions { @apply mt-6 flex justify-end; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .entity-dialog-header { @apply flex items-center justify-between px-6 pt-6 pb-4 shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .entity-dialog-close { @apply text-gray-400 hover:text-gray-600 text-xl leading-none; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .entity-dialog-body { @apply overflow-y-auto px-6 pb-6 flex-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .segmented-control[data-variant="tabs"] { @apply mb-4 self-start inline-flex; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .segmented-control[data-variant="options"] { @apply mt-1 inline-flex rounded-lg border border-gray-200 bg-gray-100 p-0.5 gap-0.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .segmented-control[data-variant="options"] .segmented-option { @apply px-4 py-1.5 rounded-md text-sm font-medium transition-all; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .segmented-control[data-variant="options"] .segmented-option[data-active="true"] { @apply text-gray-900 shadow-sm; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .segmented-control[data-variant="options"] .segmented-option[data-active="false"] { @apply text-gray-500 hover:text-gray-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring[data-variant="budget"] { @apply w-full h-full -rotate-90; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring[data-variant="goal-drawer"] { @apply rotate-[-90deg]; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring[data-variant="dashboard-goal"] { @apply shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-empty { @apply text-gray-500 py-8 text-center; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-container { @apply md:overflow-x-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table { @apply md:min-w-full md:divide-y md:divide-gray-200 text-sm; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-header { @apply hidden md:table-header-group bg-gray-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-heading { @apply px-4 py-3 text-left font-medium text-gray-500 uppercase tracking-wider; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-action-heading { @apply px-4 py-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-body { @apply md:divide-y md:divide-gray-200; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-row { @apply md:hover:bg-gray-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-cell { @apply md:px-4 md:py-3 text-gray-900; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-actions { @apply md:px-4 md:py-3 md:text-right md:whitespace-nowrap; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .data-table-mobile-label { @apply md:hidden font-medium text-gray-500; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-search { @apply px-2 pt-2 pb-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-input { @apply text-sm w-full; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-status { @apply px-3 py-1 text-xs text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-loading { @apply flex items-center gap-2 px-3 py-2 text-xs text-fg-muted; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-spinner { @apply w-3 h-3 border border-fg-muted border-t-transparent rounded-full animate-spin; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-results { @apply max-h-64 overflow-y-auto py-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-search-all { @apply px-3 py-3 text-center space-y-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-message { @apply text-xs text-fg-muted; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-extend { @apply text-xs text-accent hover:underline; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-empty { @apply px-3 py-3 text-center text-xs text-fg-muted; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker { @apply rounded-lg border border-border bg-surface overflow-hidden; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-checkbox { @apply mt-1 shrink-0 accent-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-row-body { @apply min-w-0 flex-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-row-line { @apply flex items-baseline justify-between gap-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-date { @apply text-xs text-fg-muted shrink-0 tabular-nums; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-description { @apply text-sm text-fg truncate flex-1 ml-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-amount { @apply text-sm font-medium text-fg shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-account { @apply text-xs text-fg-muted truncate mt-0.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-row { @apply flex items-start gap-2 px-3 py-2 cursor-pointer hover:bg-surface-2 transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-row[aria-selected="true"] { @apply bg-accent/10 border-l-2 border-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .financial-form { @apply space-y-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .choice-group { @apply flex flex-wrap gap-1.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-field-help { @apply mt-1.5 text-xs text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .field-label { @apply block text-sm font-medium text-fg-muted; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .field-control { @apply mt-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .amount-field { @apply mt-1 flex gap-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .amount-input { @apply flex-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .currency-select { @apply w-20; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-notes { @apply mt-1 w-full rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-fg focus:outline-none focus:border-accent/50 focus:bg-surface-3 resize-none; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-error { @apply text-sm text-red-600; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-submit { @apply w-full rounded-md bg-accent-dim px-4 py-2 text-sm font-semibold text-white hover:bg-accent disabled:opacity-50; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .choice-button { @apply px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .choice-button[aria-pressed="false"] { @apply bg-surface-2 border-border-strong text-fg-muted hover:border-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .choice-button[aria-pressed="true"] { @apply bg-accent-dim border-accent-dim text-white; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .choice-button[aria-pressed="true"][data-type="opening_balance"] { @apply bg-accent/20 border-accent/50 text-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-page-loading { @apply p-8 text-gray-500; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .financial-form-page { @apply p-6 max-w-lg mx-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-page-heading { @apply mb-6 flex items-center gap-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-page-back { @apply text-sm text-gray-500 hover:text-gray-700; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .form-page-title { @apply text-2xl font-bold text-gray-900; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-year-nav { @apply flex items-center justify-between mb-3; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-nav-button { @apply p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-nav-label { @apply text-sm font-semibold text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-week { @apply w-64; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-month-nav { @apply flex items-center justify-between mb-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-weekdays { @apply grid grid-cols-7 mb-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-weekday { @apply text-center text-xs text-fg-faint py-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-grid { @apply w-52; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-options { @apply grid grid-cols-3 gap-1.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-quarter-options { @apply grid grid-cols-2 gap-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-quarter-label { @apply text-sm font-bold; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-range-hint { @apply text-xs text-fg-faint mt-1 text-center; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-trigger { @apply flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface-1 text-sm text-fg hover:bg-surface-2 transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-icon { @apply w-3.5 h-3.5 text-fg-faint shrink-0; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-trigger-label { @apply font-medium; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-chevron { @apply w-3 h-3 text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-popover { @apply z-50 rounded-xl border border-border bg-surface-1 shadow-lg p-4 outline-none animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-mode { @apply mb-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-mode-select { @apply w-full text-sm py-1.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-popover-arrow { @apply fill-border; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-months { @apply flex gap-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-month { @apply space-y-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-month-caption { @apply relative flex justify-center items-center h-7 mb-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-caption-label { @apply text-sm font-semibold text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-nav { @apply absolute inset-x-0 top-0 flex items-center justify-between pointer-events-none; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-button-previous { @apply p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors pointer-events-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-button-next { @apply p-1 rounded hover:bg-surface-2 text-fg-faint hover:text-fg transition-colors pointer-events-auto; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-month-grid { @apply w-full border-collapse; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-weekdays { @apply flex; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-weekday { @apply w-8 text-xs text-fg-faint text-center py-1; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-weeks { @apply space-y-0.5; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-week { @apply flex; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-day { @apply relative; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-day-button { @apply w-8 h-8 text-xs rounded-full flex items-center justify-center hover:bg-surface-2 text-fg transition-colors cursor-pointer; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-selected { @apply [&>button]:bg-accent [&>button]:text-white [&>button]:hover:bg-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-range-start { @apply [&>button]:bg-accent [&>button]:text-white [&>button]:rounded-full; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-range-end { @apply [&>button]:bg-accent [&>button]:text-white [&>button]:rounded-full; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-range-middle { @apply [&>button]:bg-accent/15 [&>button]:rounded-none [&>button]:text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-today { @apply [&>button]:font-bold [&>button]:text-accent; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-outside { @apply [&>button]:text-fg-faint [&>button]:opacity-40; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-disabled { @apply [&>button]:opacity-25 [&>button]:cursor-not-allowed; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-calendar-chevron { @apply fill-fg-faint w-4 h-4; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-week-option { @apply w-full grid grid-cols-7 rounded-md mb-0.5 transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-week-option[data-selected="true"] { @apply bg-accent/20; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-week-option[data-selected="false"] { @apply hover:bg-surface-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-day { @apply text-center text-xs py-1.5 rounded-sm text-fg; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-day[data-outside="true"] { @apply text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-day[data-start="true"] { @apply text-accent font-semibold; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-option { @apply py-2 rounded-lg text-xs font-medium transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-quarter { @apply flex flex-col items-center py-3 rounded-lg transition-colors; }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.period-option, .period-quarter)[data-selected="true"] { @apply bg-accent text-white; }
+  :where(:root[data-design="classic"], :root:not([data-design])) :is(.period-option, .period-quarter)[data-selected="false"] { @apply text-fg hover:bg-surface-2; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-quarter-subtitle { @apply text-xs mt-0.5 text-fg-faint; }
+  :where(:root[data-design="classic"], :root:not([data-design])) .period-quarter[data-selected="true"] .period-quarter-subtitle { @apply text-white/70; }
+}
+:where(:root[data-design="classic"], :root:not([data-design])) .multi-select-options { background-color: var(--kk-bg-1); }
+:where(:root[data-design="classic"], :root:not([data-design])) .multi-select-trigger[data-active="false"] { background-color: var(--kk-bg-1); }
+:where(:root[data-design="classic"], :root:not([data-design])) .guest-card { background-color: var(--kk-bg-1); }
+:where(:root[data-design="classic"], :root:not([data-design])) .segmented-control[data-variant="options"] .segmented-option[data-active="true"] { background-color: var(--kk-bg-1); }
+
+@layer components {
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-track { stroke: rgba(255,255,255,0.06); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-track[data-label="true"] { stroke: var(--kk-border-strong); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-fill { transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring[data-variant="budget"] .progress-ring-fill { transition: stroke-dashoffset 0.6s cubic-bezier(0.4,0,0.2,1); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-fill[data-tone="negative"] { stroke: var(--kk-negative); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-fill[data-tone="warning"] { stroke: var(--kk-warning); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-fill[data-tone="positive"] { stroke: var(--kk-positive); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-fill[data-tone="accent"] { stroke: var(--kk-accent); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .progress-ring-label { fill: var(--kk-fg); font-family: var(--kk-font-mono); }
+  :where(:root[data-design="classic"], :root:not([data-design])) .transaction-picker-amount { font-family: var(--kk-font-mono); font-feature-settings: "zero", "tnum"; font-variant-numeric: tabular-nums; }
+  @media (min-width: 768px) {
+    :where(:root[data-design="classic"], :root:not([data-design])) .data-table-body { background-color: var(--kk-bg-1); }
+  }
+  @media (max-width: 767px) {
+    :where(:root[data-design="classic"], :root:not([data-design])) :is(.data-table, .data-table-body) { display: block; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .data-table-body { @apply space-y-3; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .data-table-row { @apply block rounded-lg border border-gray-200 p-4 space-y-2; background-color: var(--kk-bg-1); }
+    :where(:root[data-design="classic"], :root:not([data-design])) .data-table-cell { @apply flex justify-between; }
+    :where(:root[data-design="classic"], :root:not([data-design])) .data-table-actions { @apply block pt-2 border-t border-gray-100; }
+  }
+}

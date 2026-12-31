@@ -1,124 +1,105 @@
-import { useEffect, useState } from 'react'
-import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useQuery } from '@tanstack/react-query'
-import { fetchInviteInfo, useAcceptInvite } from '../api/auth'
-import { PasswordInput } from '../components/PasswordInput'
+import { useAcceptInvitePageController } from '../features/auth/useAcceptInvitePageController'
+import { PasswordInput } from '../ui/atoms/PasswordInput'
+import type { AcceptInvitePageModel } from '../features/auth/useAcceptInvitePageController'
+import { Button } from '../ui/atoms/Button'
+import { Input } from '../ui/atoms/Input'
+import { FormField } from '../ui/molecules/FormField'
+import { GuestLayout } from '../ui/templates/GuestLayout'
 
 export default function AcceptInvite() {
-  const navigate = useNavigate()
-  // strict: false lets us read search params without a typed route registration
-  const search = useSearch({ strict: false }) as Record<string, string>
-  const token = search.token ?? ''
+  const model = useAcceptInvitePageController()
 
-  const inviteQuery = useQuery({
-    queryKey: ['invite-info', token],
-    queryFn: () => fetchInviteInfo(token),
-    enabled: !!token,
-    retry: false,
-  })
+  return <AcceptInvitePageContent {...model} />
+}
 
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const accept = useAcceptInvite()
-
-  // Pre-fill email once invite info loads
-  useEffect(() => {
-    if (inviteQuery.data?.email) {
-      setEmail(inviteQuery.data.email)
-    }
-  }, [inviteQuery.data?.email])
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    try {
-      await accept.mutateAsync({ token, email, password })
-      await navigate({ to: '/' })
-    } catch {
-      // error displayed via accept.isError
-    }
-  }
+function AcceptInvitePageContent({
+  token,
+  inviteQueryData,
+  inviteQueryError,
+  inviteQueryFailed,
+  inviteQueryLoading,
+  handleSubmit,
+  email,
+  setEmail,
+  password,
+  setPassword,
+  acceptFailed,
+  acceptPending,
+}: AcceptInvitePageModel) {
 
   if (!token) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-gray-600">Missing invite token.</p>
-      </main>
+      <GuestLayout card={false}>
+        <p className="accept-invite-text">Missing invite token.</p>
+      </GuestLayout>
     )
   }
 
-  if (inviteQuery.isLoading) {
+  if (inviteQueryLoading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-gray-500">Loading invite…</p>
-      </main>
+      <GuestLayout card={false}>
+        <p className="muted-text">Loading invite…</p>
+      </GuestLayout>
     )
   }
 
-  if (inviteQuery.isError) {
-    const status = (inviteQuery.error as unknown as { status?: number }).status
+  if (inviteQueryFailed) {
+    const status = (inviteQueryError as unknown as { status?: number }).status
     const message =
       status === 410 ? 'This invite has expired or already been used.' : 'Invite not found.'
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p role="alert" className="text-red-600">
+      <GuestLayout card={false}>
+        <p role="alert" className="accept-invite-text-danger">
           {message}
         </p>
-      </main>
+      </GuestLayout>
     )
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-sm space-y-6 p-8 bg-white rounded-xl shadow">
-        <h1 className="text-2xl font-bold text-gray-900">Accept invite</h1>
+    <GuestLayout>
+      <h1 className="section-heading">Accept invite</h1>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              readOnly={!!inviteQuery.data?.email}
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 read-only:bg-gray-50"
-            />
-          </div>
+      <form onSubmit={handleSubmit} className="form-stack">
+        <FormField label="Email" htmlFor="email">
+          <Input variant="unstyled"
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            readOnly={!!inviteQueryData?.email}
+            className="accept-invite-email"
+          />
+        </FormField>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-              Password
-            </label>
-            <PasswordInput
-              id="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              wrapperClassName="mt-1"
-            />
-          </div>
+        <FormField label="Password" htmlFor="password">
+          <PasswordInput
+            id="password"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="accept-invite-password"
+            wrapperClassName="mt-1"
+          />
+        </FormField>
 
-          {accept.isError && (
-            <p role="alert" className="text-sm text-red-600">
-              Could not accept invite. Please try again.
-            </p>
-          )}
+        {acceptFailed && (
+          <p role="alert" className="form-error">
+            Could not accept invite. Please try again.
+          </p>
+        )}
 
-          <button
-            type="submit"
-            disabled={accept.isPending}
-            className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
-          >
-            {accept.isPending ? 'Creating account…' : 'Create account'}
-          </button>
-        </form>
-      </div>
-    </main>
+        <Button variant="unstyled"
+          type="submit"
+          disabled={acceptPending}
+          className="submit-action-wide"
+        >
+          {acceptPending ? 'Creating account…' : 'Create account'}
+        </Button>
+      </form>
+    </GuestLayout>
   )
 }

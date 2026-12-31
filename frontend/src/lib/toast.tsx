@@ -44,25 +44,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             open
             onOpenChange={open => { if (!open) dismiss(item.id) }}
             duration={4000}
-            className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg text-sm
-              data-[state=open]:animate-in data-[state=closed]:animate-out
-              data-[state=closed]:fade-out data-[state=open]:fade-in
-              data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)]
-              ${item.variant === 'error'
-                ? 'bg-surface border-negative/30 text-negative-dim'
-                : 'bg-surface border-border/50 text-fg'
-              }`}
+            className="toast" data-tone={item.variant}
           >
-            <Toast.Description className="flex-1">{item.message}</Toast.Description>
+            <Toast.Description className="toast-description">{item.message}</Toast.Description>
             <Toast.Close
               aria-label="close"
-              className="shrink-0 text-fg-faint hover:text-fg transition-colors"
+              className="toast-close"
             >
               ✕
             </Toast.Close>
           </Toast.Root>
         ))}
-        <Toast.Viewport className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-[360px] max-w-[calc(100vw-2rem)]" />
+        <Toast.Viewport className="toast-viewport" />
       </Toast.Provider>
     </ToastContext.Provider>
   )

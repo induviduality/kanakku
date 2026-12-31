@@ -1,204 +1,181 @@
-import { useState } from 'react'
-import { Drawer, DrawerSection, DrawerRow } from '../Drawer'
-import { type Transaction, type TransactionType } from '../../api/transactions'
-import { useAccounts } from '../../api/accounts'
-import { usePayees } from '../../api/payees'
-import { useCategories } from '../../api/categories'
-import { useTags } from '../../api/tags'
-import { useGetBudgets } from '../../api/budgets'
-import { useGetSplit } from '../../api/splits'
+import { Card } from '../../ui/components/Card'
+import { Badge, type BadgeTone } from '../../ui/atoms/Badge'
+import type { TransactionType } from '../../api/transactions'
+import { Drawer } from '../../ui/components/overlays/Drawer'
+import { KeyValueRow } from '../../ui/molecules/KeyValueRow'
+import { DetailSection } from '../../ui/molecules/DetailSection'
 import { SplitDrawer } from './SplitDrawer'
+import { useTransactionDrawerController, type TransactionDrawerModel } from '../../features/transactions/useTransactionDrawerController'
+import { Button } from '../../ui/atoms/Button'
 
-const TYPE_CLS: Record<TransactionType, string> = {
-  expense:         'kk-chip kk-chip-negative',
-  income:          'kk-chip kk-chip-positive',
-  transfer:        'kk-chip kk-chip-neutral',
-  opening_balance: 'kk-chip kk-chip-accent',
+const TYPE_TONE: Record<TransactionType, BadgeTone> = {
+  expense:         'negative',
+  income:          'positive',
+  transfer:        'neutral',
+  opening_balance: 'accent',
 }
 
-const TYPE_LABEL: Record<TransactionType, string> = {
-  expense:         'expense',
-  income:          'income',
-  transfer:        'transfer',
-  opening_balance: 'opening balance',
-}
-
-function useLookupMaps() {
-  const { data: accounts   = [] } = useAccounts()
-  const { data: payees     = [] } = usePayees()
-  const { data: categories = [] } = useCategories()
-  const { data: tags       = [] } = useTags()
-  const { data: budgets    = [] } = useGetBudgets(false)
-
-  const accountMap  = Object.fromEntries(accounts.map(a  => [a.id,  a.name]))
-  const payeeMap    = Object.fromEntries(payees.map(p    => [p.id,  p.name]))
-  const categoryMap = Object.fromEntries(categories.map(c => [c.id, c.name]))
-  const tagMap      = Object.fromEntries(tags.map(t      => [t.id,  t.name]))
-  const budgetMap   = Object.fromEntries(budgets.map(b   => [b.id,  b.name]))
-
-  return { accountMap, payeeMap, categoryMap, tagMap, budgetMap }
-}
-
-interface Props {
-  transaction: Transaction | null
-  splitId?: string | null
-  splitTitle?: string | null
-  onClose: () => void
-}
-
-export function TransactionDrawer({ transaction: txn, splitId, splitTitle, onClose }: Props) {
-  const { accountMap, payeeMap, categoryMap, tagMap, budgetMap } = useLookupMaps()
-  const { data: split } = useGetSplit(splitId ?? txn?.split_id ?? null)
-  const [splitDrawerOpen, setSplitDrawerOpen] = useState(false)
-
-  const resolvedSplitId = splitId ?? txn?.split_id ?? null
-
-  const amount = txn ? parseFloat(txn.amount) : 0
-  const isExpense        = txn?.type === 'expense'
-  const isTransfer       = txn?.type === 'transfer'
-  const isOpeningBalance = txn?.type === 'opening_balance'
+function TransactionDrawerContent({
+  txn,
+  onClose,
+  isExpense,
+  isOpeningBalance,
+  isTransfer,
+  amount,
+  TYPE_LABEL,
+  accountMap,
+  payeeMap,
+  categoryMap,
+  tagMap,
+  budgetMap,
+  split,
+  setSplitDrawerOpen,
+  splitTitle,
+  splitDrawerOpen,
+  resolvedSplitId,
+}: TransactionDrawerModel) {
 
   return (
     <Drawer open={!!txn} onClose={onClose} title={txn?.description ?? 'Transaction'}>
       {txn && (
-        <div className="space-y-6 p-5">
+        <div className="transaction-drawer">
           {/* Hero amount */}
-          <div className="kk-panel text-center">
-            <p className={`text-2xl font-bold kk-mono ${isExpense ? 'text-negative-dim' : isOpeningBalance ? 'text-accent' : 'text-positive-dim'}`}>
+          <Card align="center">
+            <p className="transaction-hero-amount" data-tone={isExpense ? "negative" : isOpeningBalance ? "accent" : "positive"}>
               {isExpense ? '−' : isTransfer ? '' : '+'}₹{amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
               {txn.currency !== 'INR' && (
-                <span className="ml-1.5 text-sm font-normal text-fg-faint">{txn.currency}</span>
+                <span className="amount-currency">{txn.currency}</span>
               )}
             </p>
-            <div className="mt-2 flex justify-center">
-              <span className={TYPE_CLS[txn.type]}>{TYPE_LABEL[txn.type]}</span>
+            <div className="transaction-hero-badge">
+              <Badge tone={TYPE_TONE[txn.type]}>{TYPE_LABEL[txn.type]}</Badge>
             </div>
-            <p className="mt-2 text-xs text-fg-faint">
+            <p className="transaction-hero-date">
               {new Date(txn.transacted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}
               {' '}
               {new Date(txn.transacted_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
             </p>
-          </div>
+          </Card>
 
           {/* Core details */}
-          <DrawerSection label="Details">
-            <div className="kk-panel">
-              <DrawerRow label="Account" value={accountMap[txn.account_id] ?? txn.account_id} />
+          <DetailSection label="Details">
+            <Card>
+              <KeyValueRow label="Account" value={accountMap[txn.account_id] ?? txn.account_id} />
               {txn.payee_id && (
-                <DrawerRow label="Payee" value={payeeMap[txn.payee_id] ?? txn.payee_id} />
+                <KeyValueRow label="Payee" value={payeeMap[txn.payee_id] ?? txn.payee_id} />
               )}
               {isTransfer && txn.to_account_id && (
-                <DrawerRow label="To account" value={accountMap[txn.to_account_id] ?? txn.to_account_id} />
+                <KeyValueRow label="To account" value={accountMap[txn.to_account_id] ?? txn.to_account_id} />
               )}
               {isTransfer && txn.to_amount && (
-                <DrawerRow
+                <KeyValueRow
                   label="To amount"
                   value={
-                    <span className="kk-mono">
+                    <span className="numeric-text">
                       ₹{parseFloat(txn.to_amount).toLocaleString('en-IN')}
                       {txn.to_currency && txn.to_currency !== 'INR' && (
-                        <span className="ml-1 text-fg-faint">{txn.to_currency}</span>
+                        <span className="detail-currency">{txn.to_currency}</span>
                       )}
                     </span>
                   }
                 />
               )}
               {txn.payment_method_name && (
-                <DrawerRow label="Payment method" value={txn.payment_method_name} />
+                <KeyValueRow label="Payment method" value={txn.payment_method_name} />
               )}
               {txn.external_ref && (
-                <DrawerRow
+                <KeyValueRow
                   label="Ref / UTR"
-                  value={<span className="kk-mono text-sm">{txn.external_ref}</span>}
+                  value={<span className="detail-reference">{txn.external_ref}</span>}
                 />
               )}
               {txn.description && (
-                <DrawerRow label="Description" value={txn.description} />
+                <KeyValueRow label="Description" value={txn.description} />
               )}
-            </div>
-          </DrawerSection>
+            </Card>
+          </DetailSection>
 
           {/* Categories */}
           {txn.category_ids.length > 0 && (
-            <DrawerSection label="Categories">
-              <div className="flex flex-wrap gap-1.5">
+            <DetailSection label="Categories">
+              <div className="badge-group">
                 {txn.category_ids.map(id => (
-                  <span key={id} className="kk-chip kk-chip-accent">
+                  <Badge key={id} tone="accent">
                     {categoryMap[id] ?? id}
-                  </span>
+                  </Badge>
                 ))}
               </div>
-            </DrawerSection>
+            </DetailSection>
           )}
 
           {/* Tags */}
           {txn.tag_ids.length > 0 && (
-            <DrawerSection label="Tags">
-              <div className="flex flex-wrap gap-1.5">
+            <DetailSection label="Tags">
+              <div className="badge-group">
                 {txn.tag_ids.map(id => (
-                  <span key={id} className="kk-chip kk-chip-neutral">
+                  <Badge key={id} tone="neutral">
                     {tagMap[id] ?? id}
-                  </span>
+                  </Badge>
                 ))}
               </div>
-            </DrawerSection>
+            </DetailSection>
           )}
 
           {/* Linked budgets */}
           {txn.budget_ids.length > 0 && (
-            <DrawerSection label="Budgets">
-              <div className="flex flex-wrap gap-1.5">
+            <DetailSection label="Budgets">
+              <div className="badge-group">
                 {txn.budget_ids.map(id => (
-                  <span key={id} className="kk-chip kk-chip-accent">
+                  <Badge key={id} tone="accent">
                     {budgetMap[id] ?? id.slice(0, 8) + '…'}
-                  </span>
+                  </Badge>
                 ))}
               </div>
-            </DrawerSection>
+            </DetailSection>
           )}
 
           {/* Linked Split */}
           {split && (
-            <DrawerSection label="Linked Split">
-              <button
+            <DetailSection label="Linked Split">
+              <Button variant="unstyled"
                 onClick={() => setSplitDrawerOpen(true)}
-                className="kk-panel w-full text-left hover:border-accent/40 transition-colors cursor-pointer"
+                className="linked-entity"
               >
-                <p className="text-sm text-fg">{splitTitle ?? '—'}</p>
-                <p className="text-xs text-accent mt-1">View split details →</p>
-              </button>
-            </DrawerSection>
+                <p className="linked-entity-title">{splitTitle ?? '—'}</p>
+                <p className="linked-entity-action">View split details →</p>
+              </Button>
+            </DetailSection>
           )}
 
           {/* Notes */}
           {txn.notes && (
-            <DrawerSection label="Notes">
-              <p className="text-sm text-fg-dim">{txn.notes}</p>
-            </DrawerSection>
+            <DetailSection label="Notes">
+              <p className="detail-notes">{txn.notes}</p>
+            </DetailSection>
           )}
 
           {/* Meta */}
-          <DrawerSection label="Meta">
-            <div className="kk-panel">
-              <DrawerRow label="ID" value={<span className="kk-mono text-xs text-fg-faint">{txn.id}</span>} />
-              <DrawerRow
+          <DetailSection label="Meta">
+            <Card>
+              <KeyValueRow label="ID" value={<span className="detail-id">{txn.id}</span>} />
+              <KeyValueRow
                 label="Created"
                 value={new Date(txn.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
               />
               {txn.updated_at !== txn.created_at && (
-                <DrawerRow
+                <KeyValueRow
                   label="Updated"
                   value={new Date(txn.updated_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                 />
               )}
               {txn.subscription_id && (
-                <DrawerRow label="Subscription" value={<span className="kk-mono text-xs text-fg-faint">{txn.subscription_id.slice(0, 8) + '…'}</span>} />
+                <KeyValueRow label="Subscription" value={<span className="detail-id">{txn.subscription_id.slice(0, 8) + '…'}</span>} />
               )}
               {txn.import_record_id && (
-                <DrawerRow label="Import record" value={<span className="kk-mono text-xs text-fg-faint">{txn.import_record_id.slice(0, 8) + '…'}</span>} />
+                <KeyValueRow label="Import record" value={<span className="detail-id">{txn.import_record_id.slice(0, 8) + '…'}</span>} />
               )}
-            </div>
-          </DrawerSection>
+            </Card>
+          </DetailSection>
         </div>
       )}
 
@@ -208,4 +185,8 @@ export function TransactionDrawer({ transaction: txn, splitId, splitTitle, onClo
       />
     </Drawer>
   )
+}
+
+export function TransactionDrawer(props: Parameters<typeof useTransactionDrawerController>[0]) {
+  return <TransactionDrawerContent {...useTransactionDrawerController(props)} />
 }

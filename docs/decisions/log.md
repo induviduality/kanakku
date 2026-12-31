@@ -1,3 +1,13 @@
+## 2026-12-25 — Classic UI foundation and incremental extraction
+
+**Decision:** Register Classic as the sole active design through a lightweight typed design context. Keep auth, idle logout, period, toast and router orchestration in the existing app shell; extract just the visual layout and backdrop behind the design contract. Apply the Classic token scope on the HTML root so Radix portals inherit it, keeping the previous unscoped root as the fallback for standalone consumers. Move Classic body styles into its design folder and retain the shared CSS reset and existing utility/component cascade. Preserve both legacy solid and existing `kk` button variants while migrating callers to typed atoms, because unifying their appearance now would change Classic.
+
+**Validation:** A0 baseline and A1 checks in `docs/plans/classic-ui-baseline.md`. Future design selection, date-picker changes, broader atom extraction and generalized templates are subsequent work.
+
+**Follow-up (A2):** Shared dialog and meter primitives use explicit Classic variants because the existing overlay sizes, animation timing, meter thresholds and geometry differ. Keep those variants during consolidation. FormField extracts exactly matching markup and labeling; retain special fields and their behaviors at the consuming feature. Shared collection controls accept controlled values and callbacks, leaving URL/query/mutation state at feature level.
+
+**Follow-up (A3/A4):** Templates supply header/heading and body slots without adding visual wrappers. Reuse form/controller implementations where payload and interaction contracts match; retain existing inline versus page optional fields and budget recurrence selection differences (including different existing monthly RRULE strings). Preserve the separate split share row layouts and validation behavior while sharing settlement unlink, financial amounts and period scoping. Keep old import paths as forwarding exports while callers and tests transition to shared and feature folders.
+
 ## 2026-12-24 — Disposable branch previews and explicit remote deployment
 
 **Context:** Owner wants to compare non-master designs on the Pi, using real APIs with synthetic data, and deliberately deploy either master or an experimental branch without SSHing manually. Pushing a partial master commit must not deploy it.
@@ -807,3 +817,31 @@ Renamed `AccountBalanceItem.current_balance` → `.balance` (schema + frontend t
 **Decision:** `TransactionFormPage` is only ever entered from the Transactions list (confirmed — its three navigation call sites, "+ New" and the two edit-pencil buttons, all live in `Transactions.tsx`), so returning via `router.history.back()` (TanStack Router's `useRouter().history`) instead of a fresh `navigate({ to: '/transactions' })` naturally restores the exact previous URL — filters, sort, and pagination included — with no need to thread search-param state through the edit flow by hand. Simpler and more robust than the alternative (explicitly carrying the previous page's search params forward through the edit route and back).
 
 **Affects:** `frontend/src/pages/TransactionForm.tsx` (both the "Back" button and post-submit navigation). `frontend/src/pages/TransactionForm.test.tsx` updated to mock `useRouter().history.back` instead of `useNavigate`. `bun run build` clean; full frontend suite unchanged at the pre-existing 64-failure ToastProvider/PeriodProvider baseline (no new failures).
+
+## Classic UI overhaul — A5 dashboard and domain review composition
+
+Register the dashboard layout and skeleton beside the Classic shell with a typed view model. Keep API requests, period selection and derived balances in the shared page/model; the layout consumes the data and composes domain widgets. Extract a comparison dialog that preserves the existing backdrop and confirmation behavior, and retain report-specific presentation and query/grid ownership so the Classic report editor and persistence behave as before. Test fixtures use the application providers and exercise the replacement confirmation.
+
+## Classic design separation — persistent shell and typed renderer slots
+
+Maintain the application shell as a stable controller-owned DOM tree whose class contract and navigation renderers come from the active design. Native actions, inputs, field labels and Radix overlay class contracts are design-owned, allowing styling updates without remounting controlled fields or dialogs. Feature controllers own API state, draft state and mutation callbacks; distinct route/form compositions consume typed renderer models. A design may override individual slots while the existing Classic renderer serves as a fallback. Structural overrides preserve their owning controller state; nested component state must remain in a stable owner when a parent renderer is replaced.
+
+## Classic design separation — stable feature ownership and renderer boundaries
+
+Extend the renderer map across nested forms, drawer features, charts and generic UI components while preserving typed props and fallback Classic implementations. Move route and feature API mutations and validation into headless controllers, and move chart data adaptation into pure models. Full-page and inline financial form drafts and the report editor are owned by route controllers, and independent entity drawers mount outside the replaceable route view. The persistent drawer, dialog, toast and native field styling contracts keep shared input and Radix state mounted while designs change. Six test-only renderer switches exercise controller state, query data, real fixture mutation, full-page and drawer drafts and active notifications. Structural renderer changes must keep nested controller owners stable or hoist their draft models into the persistent parent; arbitrary future compositions still require their own interaction checks. Apply lint import boundaries across future design implementations and controllers.
+
+## Classic PR review — CSS-first reusable composition
+
+The owner requested reusable atoms, molecules and generic components that compose domain components and screens. Ordinary components now expose stable semantic classes and state/variant attributes, with all theme-specific declarations in the Classic stylesheet. The document root selects CSS; it does not select per-button, input, dialog, table or transaction renderer implementations. Radix behavior and state stay in the shared shell. TransactionRow accepts one transaction plus display values and callbacks; ResponsiveTable owns table structure, while responsive CSS arranges the same row as a mobile card. The feature controller remains responsible for query state, URL filters, financial formatting and mutations. Use separate renderers only where distinct layout composition is genuinely necessary. Existing renderer slots for unmigrated features are transitional. The migration tree and sequence are in [component-architecture.md](../plans/component-architecture.md).
+
+## CSS-first shared widgets and transaction forms
+
+Move ordinary generic and transaction renderers into canonical modules and retire forwarding files. Shared selection controls expose selected-state attributes; calendar classNames and progress-ring tones are semantic theme contracts. DataTable emits each row and action once, with responsive CSS providing mobile field labels. Preserve the current period picker behaviors and Classic visual styles.
+
+## CSS-first financial domain compositions
+
+Canonical domain components consume independent controller data and callback contracts. Financial collections use independent row/card presentations; their shared shell and form primitives stay in the UI library. Progress bars and balance/status tones are semantic data attributes; user-selected entity colors remain dynamic data. Theme tests now verify ordinary financial components remain mounted while the document theme changes.
+
+## Classic CSS-first architecture completion
+
+Retire the application-wide renderer registry once ordinary shared and domain compositions have canonical implementations. Keep the dashboard and decorative backdrop as explicit structural design variants. The stable root theme scope controls all ordinary visual contracts, including chart series colors and semantic status attributes. A shared page-frame kind and canonical application shell provide stable mounting and responsive styling across themes. Enforce domain and theme independence for generic UI and separate fetching from presentation with lint boundaries.

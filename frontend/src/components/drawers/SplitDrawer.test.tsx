@@ -10,7 +10,7 @@ import { http, HttpResponse } from 'msw'
 describe('SplitDrawer component', () => {
   it('shows loading state initially', () => {
     renderWithQuery(<SplitDrawer splitId="split-dinner" onClose={vi.fn()} />)
-    const loaders = document.querySelectorAll('.animate-pulse')
+    const loaders = document.querySelectorAll('.loading-row')
     expect(loaders.length).toBeGreaterThan(0)
   })
 

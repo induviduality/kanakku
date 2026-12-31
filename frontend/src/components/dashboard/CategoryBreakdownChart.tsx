@@ -1,18 +1,25 @@
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import type { CategoryBreakdownItem } from '../../api/dashboard'
+import { getCategoryBreakdownChartModel } from '../../features/dashboard/categoryBreakdownChartModel'
+import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import type { CategoryBreakdownChartModel } from '../../features/dashboard/categoryBreakdownChartModel'
+
+export default function CategoryBreakdownChart({ items }: { items: CategoryBreakdownItem[] }) {
+
+  return <CategoryBreakdownChartContent {...getCategoryBreakdownChartModel(items)} />
+}
 
 // Palette chosen for legibility on dark backgrounds — saturated mid-range hues.
 const CHART_COLORS = [
   'var(--kk-accent)',       // purple
-  '#f97316',                // orange
+  'var(--kk-chart-orange)',                // orange
   'var(--kk-positive)',     // green
-  '#3b82f6',                // blue
-  '#ec4899',                // pink
-  '#06b6d4',                // cyan
+  'var(--kk-chart-blue)',                // blue
+  'var(--kk-chart-pink)',                // pink
+  'var(--kk-chart-cyan)',                // cyan
   'var(--kk-warning)',      // amber
   'var(--kk-negative)',     // red
-  '#84cc16',                // lime
-  '#8b5cf6',                // violet
+  'var(--kk-chart-lime)',                // lime
+  'var(--kk-chart-violet)',                // violet
 ]
 
 const tooltipStyle = {
@@ -23,18 +30,12 @@ const tooltipStyle = {
   fontSize: 12,
 }
 
-export default function CategoryBreakdownChart({ items }: { items: CategoryBreakdownItem[] }) {
-  if (items.length === 0) {
+function CategoryBreakdownChartContent({ data }: CategoryBreakdownChartModel) {
+  if (data.length === 0) {
     return (
-      <p className="text-sm text-fg-muted text-center py-6">No expenses this month</p>
+      <p className="category-breakdown-chart-text">No expenses this month</p>
     )
   }
-
-  const data = items.map((item) => ({
-    name: item.name,
-    value: parseFloat(item.amount),
-    percentage: item.percentage,
-  }))
 
   return (
     <div aria-label="category breakdown chart">

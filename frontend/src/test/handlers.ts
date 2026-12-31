@@ -133,6 +133,7 @@ const settlement = (id: string, shareId: string, txnId: string, amount: string, 
 //   - Neel: ₹900 pending (untouched)
 const SPLIT_DINNER = {
   id: 'split-dinner', user_id: 'user-1', expense_transaction_ids: ['txn-split-dinner'],
+  expense_date: '2026-05-07T10:00:00Z', expense_dates: ['2026-05-07T10:00:00Z'],
   notes: 'Dinner at Taj', deleted_at: null,
   created_at: '2026-05-07T10:00:00Z', updated_at: '2026-05-12T10:00:00Z',
   shares: [
@@ -152,6 +153,7 @@ const SPLIT_DINNER = {
 // Scenario: Weekend trip fuel — 3-way, both payees fully settled via linked transactions
 const SPLIT_FUEL = {
   id: 'split-fuel', user_id: 'user-1', expense_transaction_ids: ['txn-split-fuel'],
+  expense_date: '2026-05-14T10:00:00Z', expense_dates: ['2026-05-14T10:00:00Z'],
   notes: 'Weekend trip fuel', deleted_at: null,
   created_at: '2026-05-14T10:00:00Z', updated_at: '2026-05-17T10:00:00Z',
   shares: [
@@ -170,6 +172,7 @@ const SPLIT_FUEL = {
 // Scenario: Movie + dinner — 2-way, Neel fully settled; my ₹900 pending
 const SPLIT_MOVIE = {
   id: 'split-movie', user_id: 'user-1', expense_transaction_ids: ['txn-split-movie'],
+  expense_date: '2026-05-21T10:00:00Z', expense_dates: ['2026-05-21T10:00:00Z'],
   notes: 'Movie + dinner', deleted_at: null,
   created_at: '2026-05-21T10:00:00Z', updated_at: '2026-05-22T10:00:00Z',
   shares: [
@@ -870,6 +873,10 @@ export const handlers = [
   http.get('/api/v1/subscriptions/:subId/history', () =>
     HttpResponse.json(TRANSACTIONS_RESPONSE.items),
   ),
+
+  // Earmarks are empty by default in the mock dataset. This mirrors an account
+  // without reservations while allowing the shared account and goal views to load.
+  http.get('/api/v1/earmarks', () => HttpResponse.json([])),
 
   // Piggy banks
   http.get('/api/v1/piggy-banks', () => HttpResponse.json(PIGGY_BANKS_RESPONSE)),

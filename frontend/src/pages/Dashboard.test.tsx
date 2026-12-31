@@ -44,7 +44,7 @@ function renderDashboard() {
 describe('Dashboard page', () => {
   it('shows skeleton while loading', () => {
     renderDashboard()
-    const skeletons = document.querySelectorAll('.animate-pulse')
+    const skeletons = document.querySelectorAll('.skeleton')
     expect(skeletons.length).toBeGreaterThan(0)
   })
 

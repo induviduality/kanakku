@@ -48,8 +48,9 @@ export interface PaymentMethodCreate {
   upi_app?: string
 }
 
-export function useAccounts() {
+export function useAccounts(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['accounts'],
     queryFn: () => apiGet<Account[]>('/accounts'),
   })

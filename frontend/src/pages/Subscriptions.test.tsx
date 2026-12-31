@@ -33,16 +33,16 @@ describe('Subscriptions page', () => {
     renderWithQuery(<Subscriptions />)
     await waitFor(() => screen.getByText('Netflix'))
     const badge = screen.getByLabelText('status: upcoming')
-    expect(badge).toHaveClass('bg-green-100')
-    expect(badge).toHaveClass('text-green-800')
+    expect(badge).toHaveClass('subscription-status')
+    expect(badge).toHaveAttribute('data-status', 'upcoming')
   })
 
   it('shows overdue status badge in red', async () => {
     renderWithQuery(<Subscriptions />)
     await waitFor(() => screen.getByText('Spotify'))
     const badge = screen.getByLabelText('status: overdue')
-    expect(badge).toHaveClass('bg-red-100')
-    expect(badge).toHaveClass('text-red-800')
+    expect(badge).toHaveClass('subscription-status')
+    expect(badge).toHaveAttribute('data-status', 'overdue')
   })
 
   it('shows due_soon status badge in amber', async () => {
@@ -54,8 +54,8 @@ describe('Subscriptions page', () => {
     renderWithQuery(<Subscriptions />)
     await waitFor(() => screen.getByText('Netflix'))
     const badge = screen.getByLabelText('status: due_soon')
-    expect(badge).toHaveClass('bg-amber-100')
-    expect(badge).toHaveClass('text-amber-800')
+    expect(badge).toHaveClass('subscription-status')
+    expect(badge).toHaveAttribute('data-status', 'due_soon')
   })
 
   it('shows empty state when no subscriptions', async () => {

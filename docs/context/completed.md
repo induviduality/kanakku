@@ -1,3 +1,87 @@
+## UI overhaul — Classic CSS-first refactor completed
+
+- Consolidated the remaining 45 ordinary application renderer slots: reports, reviews, imports, recovery, settings/guest screens, navigation and dashboard widgets. Retired the renderer registry. Only the dashboard layout, its loading/error compositions and decorative backdrop remain design registrations. Shared UI has no domain/theme imports; all feature JSX lives in canonical domain modules or route compositions.
+- Added reusable ImportBatchCard and LLMActivityRow, stable page template and shell contracts, semantic status and navigation state attributes, and theme-provided chart palette tokens. Canonical overlay shell and detail molecules are independent. Added lint boundaries for generic UI and domain presentation.
+- Final production build and the full unit suite retain 476 passes and identical 60 baseline failures. Lint has 60 errors/four warnings with zero new boundary violations. Mobile Playwright retains four passes and the existing login target-size failure. Mock financial, transaction, report, tag and import flows pass.
+- Final 64-state visual sample against Classic: 57 exact above intensity 8, six within 0.199%, and one transient confirmation screenshot differed by 2.557%. Stable selected/confirmed import states captured in both versions show zero pixel difference for all four viewport/state comparisons, with successful API confirmation responses. The prior populated transaction and financial screenshots remain equivalent.
+- Classic refactor is ready for review in PR #9. The owner's Pi preview and approval are the final pre-merge gate before Whimsy.
+
+## UI overhaul — CSS-first financial domain compositions
+
+- Migrated 45 financial renderer slots across accounts, budgets, categories, earmarks, payees, savings goals, splits, subscriptions and tags into canonical domain modules and route compositions. Extracted reusable AccountRow, BudgetCard, PiggyBankCard, SubscriptionRow, CategoryCard and TagItem with entity data and callbacks. Shared drawer, Card, Badge and ProgressBar provide semantic presentation contracts.
+- Moved financial utility chains into scoped Classic CSS, and kept dynamic entity data (such as user-selected category/tag colors) in the domain presentation. Reworked theme-switch tests to assert mounted DOM, draft state and real mutation payload across CSS theme changes.
+- Build passed. Full suite found one loading assertion on the prior utility class, corrected to the semantic loading row. Focused rerun 82 passed and the identical 16 baseline failures. Financial and populated transaction smoke passed. All 24 comparable financial route images plus 12 post-extraction collection comparisons were identical above intensity threshold 8; two splits-all states lacked a prior screenshot.
+
+## UI overhaul — CSS-first shared widgets and transaction form/picker
+
+- Finished the transaction form, transaction picker and selection row; moved generic dialogs, password, autocomplete, multi-select, period picker, progress ring, segmented controls, guest layout and review dialog into canonical UI modules with semantic CSS. DataTable uses one set of rows for desktop and mobile. Removed 19 renderer slots and eight forwarding modules.
+- Production build passed. Mock financial and populated transaction smoke workflows passed. Of 16 desktop/mobile route screenshots, 15 were identical above intensity threshold 8 and the dashboard differed by 0.003%. The suite exposed one assertion tied to the old picker highlight class; the assertion now checks the semantic selected-row state, consistent with the new CSS contract.
+
+## UI overhaul — CSS-first component composition, initial slice
+
+- Replaced the JavaScript style map with theme-scoped semantic CSS for native controls, form labels, Radix dialogs/drawers, shell and toast. The generic drawer lives in the overlay library. Shared cards, badges, action groups, detail rows, empty/loading states, pagination and responsive table compose independent of theme registration.
+- Transactions list, toolbar, summary, row, filters, actions, description and detail drawer now compose shared components directly; one row is emitted per transaction on desktop/mobile. Transaction form/picker and the remaining domain and generic renderer wrappers are subsequent work.
+- Production build passes; full unit suite 476 passed/60 failed, identical failure identities to the prior Classic milestone. Changed-file lint reports the existing toast fast-refresh export error only. Focused design-switch, shared overlay and drawer tests pass. Mock financial smoke passes; populated list (22 rows) on both viewports verifies drawer, delete confirmation/cancellation and edit route, with desktop inline-edit cancellation. Mobile inline description double-click still opens the detail drawer as in the previous UI.
+- Compared six screenshots against the pre-change commit using populated May fixtures: five are pixel-identical above threshold 8, and mobile list differs by 0.002%. The wider initial snapshot sample had nine of twelve identical states, with a maximum 0.328% difference on desktop dashboard. No Whimsy theme was introduced.
+
+# UI overhaul — A0 Classic baseline
+
+- Recorded starting commit, existing build/test/lint outcomes and representative desktop/mobile mock screenshots before any refactor (`docs/plans/classic-ui-baseline.md`). Build passes; existing unit suite has 222 failures and mobile tests have one pre-existing 36px target-height failure. Full real-API and detail fixtures are pending for the Classic approval gate.
+
+## UI overhaul — A1 initial Classic foundation slice
+
+- Introduced typed Classic design registration/provider, extracted the visual shell and backdrop, and moved Classic tokens/body CSS into the design directory while retaining semantic classes and a shared reset.
+- Added native Button/Input/IconButton atoms and migrated Tags, Payees and confirmation/info dialogs where their existing styles match. Added a development-only gallery at `/ui-gallery.html` and corrected the authenticated AppLayout test fixture.
+- Build and changed-file lint pass; full frontend suite 309 passed/221 failed (one baseline failure fixed). Verified mock tag create/delete, confirmation feedback, payee search and drawer. Compared 14 before/after desktop/mobile screenshots; largest pixel change above intensity 8 was 0.051% (dashboard). This is the first slice of A1; remaining atom coverage and full Classic gate are pending.
+
+## UI overhaul — A1 native control migration
+
+- Migrated 320 native controls to typed Button/Input/Select/Textarea atoms across existing screens and components. Existing custom class names, event callbacks, native semantics and refs are preserved; existing `kk` variants use shared styles. No changes to data or period logic.
+- Production build passes. Full test result 309 passed/221 failed, with identical failed test identities to the preceding baseline. Captured 20 mock/guest screenshots; maximum changed pixels at intensity 8 was 0.153% (dashboard/transaction animation areas). Further semantic visual primitives and feature-level consolidation continue in later phases.
+
+## UI overhaul — A2 shared molecules and collections
+
+- Extracted shared Radix dialog frame variants, detail rows/sections, DataTable, EmptyState, PasswordInput, FormField (77 matching fields), progress bars and four ring appearances, money formatting, calendar chevrons, MultiSelect, Pagination and SegmentedControl. Existing public component imports remain compatible; selection, pagination and mutation logic stay with existing owners.
+- Validation: production build and targeted lint pass; 51 existing tests passed across overlay, progress, period, transaction row and authentication suites. Compared 16 representative desktop/mobile screenshots with maximum 0.036% changed pixels above intensity 8.
+
+## UI overhaul — A3 screen templates and CRUD features
+
+- Introduced PageFrame-based collection/header, detail, form, review, settings and guest templates. Mapped existing route layout and header slots without adding DOM elements. Extracted PayeeFields (create/edit), TagFields, CategoryFields and the account payment-method editor/list. Preserved route and mutation ownership.
+- Aligned the shared test render utility with the running app's toast and period providers. Full suite improved from 309/221 to 435/95; 128 previously failing test names resolved, two assertions affected solely by the added toast viewport were then corrected and both targeted suites pass (13 tests). Existing test gaps remain recorded for the full Classic gate.
+- Build and targeted lint pass. 24 desktop/mobile screenshots matched the baseline above intensity 8 after recapturing the initial accounts loading frame.
+
+## UI overhaul — A4 financial feature consolidation
+
+- Shared goal/subscription create and edit forms while preserving the inline versus full-page optional fields, IDs, actions and API payloads. Extracted budget core/date/recurrence fields, budget transaction mapping/list, contribution form/list, transaction filters/descriptions/actions and picker, shared split card/status, period predicate, share balances, settlement confirmation and separate detail/drawer share renderers. Moved EarmarkCard/editor into the feature directory; original active/paused styling remains distinct. PeriodPicker uses its original DayPicker and five-mode behavior in the shared selection folder.
+- Fixed missing `expense_date`/`expense_dates` in mock split fixtures and added an empty default earmark mock list, enabling the formerly broken mock views without changing real API behavior.
+- Build passes; changed feature/UI lint has zero errors and three existing hook warnings. Full suite 442 passed/88 failed with zero new failure identities versus A3's full run. Mock goal, subscription and custom recurring budget creation, transaction filters, quarter selection, split list and earmark empty state all passed. Financial route screenshots match prior comparable screens within 0.167% excluding the intentional mock fixture correction.
+
+## UI overhaul — A5 review, reporting and dashboard
+
+- Registered the Classic dashboard layout and loading state, preserving the data owner, period query, summary calculations and widget rendering. Extracted dashboard sections, report cards/widgets, import record fields/rows and bulk actions, duplicate/dispute comparison dialogs and deleted-item rows. Existing report query/grid/editor and portability workflows keep their previous logic.
+- Build and targeted lint pass. The full pre-fixture-update result matches A4 at 442 passed/88 failed; restoring the existing application providers and replacement confirmation to review/report tests gives 28/28 targeted passes. Fourteen desktop/mobile comparisons have a maximum of 0.109% changed pixels at the baseline threshold.
+
+## UI overhaul — A6 local Classic validation
+
+- Production build succeeds. Full suite improved from A0's 308 passed/222 failed to 470 passed/60 failed; the final failure identities are a subset of initial A1 and A4. Full lint improved from 78 errors/17 warnings to 70/16; targeted A5 checks pass. Mobile Playwright repeats the baseline four passes and the existing 36px versus 44px target-height failure.
+- Compared 60 screenshots under the baseline viewport, timezone and fixture settings. 53 are identical above the intensity-8 threshold; three comparable screenshots differ by at most 0.167%. Four comparisons reflect the documented mock-only split and earmark corrections.
+- Both viewport sizes passed tag create/confirmation, import selection/confirm, and report widget editor mock smoke. Financial mock checks and dashboard, period, recurrence, portability, recovery and review/report unit suites also pass. Real-API persistence and financial/authentication edge cases remain pending on an isolated preview. Classic approval is still required.
+
+## Classic design separation — stable shell, route controllers and shared forms
+
+- Added a design-owned class contract and scoped Classic compatibility CSS. The persistent application shell keeps route/provider state and native controls mounted across a style switch. Added typed renderer overrides for 33 route views and six forms/editors with controller-owned state and actions. Classic remains the production selection; test-only renderers confirm draft preservation and portal styling across switches.
+- Production build succeeds. Full frontend suite 472 passed/60 failed with identical failure names versus the Classic gate and two new passing switch tests. 56 matching route comparisons show at most 0.167% changed pixels excluding the previously documented mock split/earmark differences.
+
+## Classic design separation — feature controllers, renderers and state ownership
+
+- Moved remaining financial drawer, split, import, dispute, transaction selection, chart, navigation and period-picker orchestration into shared controllers/models. Extracted remaining domain and shared UI renderers into Classic, with typed optional override slots, including generic collections. Common native controls, Radix shell/drawer frames, and active notifications retain stable owners with design-specific styles.
+- Hoisted full-page transaction, subscription, goal and settings drafts, inline goal/subscription drafts and report widget editor state into their route controllers. Entity drawers mount outside replaceable page views to preserve their controller lifetime. The existing Classic workflows, default design, calendar engine and API contracts remain in place. The accounts query gains an optional enabled flag to preserve inline-form query timing.
+- ESLint boundaries prohibit runtime API access in design implementations and presentation dependencies in feature controllers. Six switching tests verify shell/portal identity, form values, route data and mutations, nested full-page and drawer drafts, and active notifications. All 60 A6 screenshot states compare within 0.005%; final full suite 476 passed/60 failed, zero new failures, build passes and lint is 62 errors/11 warnings with no boundary violations. Mobile and mock workflow results recorded in the baseline report. Real-API validation remains pending.
+
+## Classic approval — Pi branch preview
+
+- The owner ran the branch preview at the Classic separation commit and confirmed the application works as expected. Approved proceeding to the Classic refactor PR; Whimsy implementation starts after merge on a new branch.
+
 # Ad-hoc Deployment Sprint (2026-12-24) — branch previews and explicit deploy
 
 - New per-branch Docker Compose preview wrapper with disposable fixture DB, Redis, real API/worker/frontend, unique ports, validated project resource isolation and no production data access.
